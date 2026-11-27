@@ -1,0 +1,463 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%  MSR 2027 -- Mining Challenge Track
+%%  Paper: Born Frozen -- lifecycle, origins, and binding of SDD artifacts
+%%
+%%  Dataset: SpecMine, July 2026, Zenodo DOI 10.5281/zenodo.22102779
+%%  Compile: latexmk -pdf main.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[10pt,conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newif\ifanonymous
+\anonymoustrue
+
+\newcommand{\dataset}{SpecMine}
+\newcommand{\datasetdoi}{10.5281/zenodo.22102779}
+\newcommand{\datasetdate}{July 2026}
+
+\title{Born Frozen: A Large-Scale Study of the Lifecycle, Origins, and Binding of\\ Spec-Driven Development Artifacts}
+
+\author{
+\ifanonymous
+  \IEEEauthorblockN{Anonymous Author(s)}
+  \IEEEauthorblockA{Paper submitted to the\\
+  MSR 2027 Mining Challenge Track\\
+  \textit{Double-anonymous review copy}}
+\else
+  \IEEEauthorblockN{First Author\IEEEauthorrefmark{1}}
+  \IEEEauthorblockA{\IEEEauthorrefmark{1}Department, University, City, Country\\
+  \{first\}@example.edu}
+\fi
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Spec-driven development (SDD) promotes natural-language specifications to
+first-class artifacts: developers write them before code, AI agents consume
+them, and tools archive them as projects evolve. Yet we know little about how
+long these specs remain editable, which creation practices produce them, and
+whether a frozen spec signals completion or abandonment. We mine \dataset{}
+(\datasetdate{}; 470,795 specs from 73,031 repositories; 780,335 commit-file
+links), reconstruct per-file edit histories, and trace 435,401 task-to-code
+references plus archived changes into canonical capability specs. We find that
+80.7\% of specs are never edited after creation; Kaplan--Meier estimates put
+re-editing at 19.8\% within 90 days and 22.2\% within a year, and the first-day
+hazard is 208$\times$ the 30--90-day window. 53.1\% of specs are born in
+commits that create at least five specs, but batch-born specs are not more
+likely to freeze. Among frozen specs, 10.0\% of checked task references point
+to code that does not exist, and although 80.5\% of archived changes accrete
+into canonical specs, only 56.6\% do so atomically. We discuss implications
+for tool builders and for measurement.
+\end{abstract}
+
+\begin{IEEEkeywords}
+spec-driven development, mining software repositories, documentation lifecycle,
+requirements traceability, empirical software engineering
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+
+Spec-driven development (SDD) is becoming the default way to drive AI coding
+agents. In OpenSpec~\cite{openspec}, GitHub Spec Kit~\cite{speckit}, or
+Kiro~\cite{kiro}, a developer first writes a specification---requirements, or a
+delta over an existing capability---then asks the agent to implement it, and
+finally archives the change into a canonical specification set. The
+specification, not the prompt, becomes the durable artifact: it is versioned in
+the repository, referenced by tasks, and read by both humans and agents.
+
+Unlike code, a specification has no compiler to fail when it drifts. Prior work
+has studied documentation decay~\cite{aghajani2019,steidl2013}, requirements
+quality~\cite{femmer2017}, and the quality of behaviour-driven development
+specifications~\cite{binamungu2020,solis2011}. None of it measures the lifecycle
+of SDD artifacts at repository scale. The recent \dataset{} dataset makes this
+possible for the first time: 470,795 specs across 73,031 repositories, with
+commit histories, task-to-code references, and archived changes~\cite{specmine2027}.
+
+This paper asks three questions:
+\begin{itemize}
+  \item \textbf{RQ1:} How long does a spec remain editable, and when does it stop changing?
+  \item \textbf{RQ2:} What creation practices produce write-once specs?
+  \item \textbf{RQ3:} When a spec freezes, is its work done and integrated into code and canonical specs?
+\end{itemize}
+
+\noindent Our contributions are:
+\begin{itemize}
+  \item a survival analysis of 440,347 specs showing that 80.7\% are never
+  edited, that only 19.8\% are re-edited within 90 days, and that the first-day
+  hazard is 208$\times$ the 30--90-day window;
+  \item a creation-time account showing that 53.1\% of specs are born in bulk
+  commits, yet the dose--response runs \emph{against} a causal reading of
+  ``scaffolding kills specs'';
+  \item a binding account showing 10.0\% ghost completion in task references and
+  a 4.9$\times$ shorter staleness for atomically archived changes;
+  \item three measurement cautions for mining natural-language artifacts, and a
+  replication package.
+\end{itemize}
+
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Quality and decay of natural-language artifacts.} Aghajani et al.\
+documented how documentation issues arise and persist~\cite{aghajani2019};
+Steidl et al.\ showed that comments are often low-quality and duplicated code
+context~\cite{steidl2013}. In requirements engineering, Femmer et al.\ use
+``requirements smells'' as lightweight quality probes~\cite{femmer2017}, and
+BDD---a refinement of test-driven development~\cite{beck2002tdd,north2006bdd}---has
+been studied in terms of specification quality, ambiguity, and
+coverage~\cite{binamungu2020,solis2011}. These studies measure quality at a
+point in time. We measure the lifecycle: how long an artifact stays editable,
+and what its freeze implies.
+
+\textbf{Specification mining and traceability.} Mining software
+specifications~\cite{lo2011} and traceability research~\cite{gotel1994} ask
+whether a specification can be recovered from, or linked to, code. SDD makes
+both questions operationally measurable because tasks already cite code paths
+and archive steps already target capability files. LLM-agent benchmarks such as
+SWE-bench~\cite{jimenez2024} and SWE-agent~\cite{yang2024sweagent} evaluate
+whether an agent can fix a task, not whether the underlying spec is real. The
+living-documentation literature~\cite{martraire2019,adzic2011} argues that
+specifications must be updated with every change; we test whether that happens.
+
+\section{The \dataset{} Dataset}
+\label{sec:dataset}
+
+\textbf{Provenance.} We use \dataset{} as released in \datasetdate{} and
+archived on Zenodo (DOI~\href{https://doi.org/\datasetdoi}{\texttt{\datasetdoi}}).
+The release is a set of Parquet tables covering ten entities: spec files,
+per-file commit histories, parsed content features, spec-to-code links, OpenSpec artifacts,
+task-to-code references, a curated PR layer, a Kiro census, and repository
+trees~\cite{specmine2027}. We treat the tables as read-only and rebuild every
+derived quantity ourselves.
+
+\textbf{Population and unit of analysis.} The unit is one spec file
+(\path{spec.md} or \path{specs.md}), keyed by a stable hash of its URL. The
+snapshot contains 470,795 such files in 73,031 repositories and 780,335
+commit-file links. Table~\ref{tab:dataset} lists the snapshot and the exact
+population used by each analysis. We set the analysis snapshot to 2026-07-01
+(the fetch date is about ten days later); this is the only date at which the
+three qualification windows (age$\geq$120, age$\geq$365, age$>$0) reproduce the
+sizes reported in the dataset paper.
+
+\begin{table}[!t]
+\caption{\dataset{} Snapshot and Analysis Populations}
+\label{tab:dataset}
+\centering
+\footnotesize
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Value \\
+\midrule
+Spec files (all)                                & 470,795 \\
+Repositories                                    & 73,031 \\
+Commit--file links                              & 780,335 \\
+OpenSpec artifacts (proposal/design/tasks)      & 266,230 \\
+Task $\rightarrow$ code references              & 435,401 \\
+Curated PRs / repositories                      & 5,992 / 581 \\
+Kiro artifacts / repositories                   & 98,574 / 12,910 \\
+\midrule
+With commit history (RQ1--RQ2)                  & 469,322 \\
+Age $>0$ at 2026-07-01 (survival)               & 440,347 \\
+Age $\geq 120$ days (early-freeze window)       & 107,093 \\
+Age $\geq 365$ days (mature cohort)             & 3,854 \\
+Files in changes with checkable refs (RQ3)      & 131,934 \\
+Archived deltas with parseable date (RQ3)       & 155,743 \\
+Files with content features (depth)             & 468,307 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Linkage caveats.} Three properties of the release shape the design.
+(i) Spec files and OpenSpec artifacts have zero file-level overlap, because the
+latter contains only \path{proposal.md}, \path{design.md}, and \path{tasks.md};
+the two must be joined at the change-directory level. (ii) Kiro files are a
+separate census and are not labelled by the path-derived tool taxonomy; merging
+them would add 17.3\% more files, so we keep them out of the tool comparisons.
+(iii) The PR layer covers 581 repositories and contains only merged PRs, so PR
+results describe active, merge-friendly projects rather than a random sample---a
+caveat familiar from GitHub mining~\cite{kalliamvakou2016}.
+
+\section{Methodology}
+\label{sec:method}
+
+\textbf{Lifecycle reconstruction.} For each file we sort its distinct commits,
+take the first ($t_1$) and last ($t_n$) commit, define
+$\mathit{age}=(T_{\mathrm{snap}}-t_1)/86400$ and
+$\mathit{span}=(t_n-t_1)/86400$, and use a Kaplan--Meier estimator~\cite{kaplan1958} with the
+second distinct commit as the event and $T_{\mathrm{snap}}$ as the censoring
+time. We report the hazard in edits per 1,000 file-days over six windows.
+Because 91.6\% of files were born in 2026, we also report a mature cohort with
+$\mathit{age}\geq365$ days and a birth-year breakdown.
+
+\textbf{Creation batch.} The batch size of a file is the number of distinct
+spec files touched by its first commit. We cross-tabulate batch size with the
+probability of an early freeze (no edit after day 30, among files with
+$\mathit{age}\geq120$), and attribute write-once files to four overlapping
+channels: batch ($\geq$5 files), short follow-up ($<$90 days), root commit, and
+merge-only history.
+
+\textbf{Binding.} For every OpenSpec change directory we compute
+$r=|\{ref{:}\ \mathit{exists}{=}1\}|/|\{ref{:}\ \mathit{exists}{\in}\{0,1\}\}|$
+and the ghost rate
+$g=|\{\mathit{done}{=}1 \wedge \mathit{exists}{=}0\}|/|\{\mathit{done}{=}1 \wedge \mathit{exists}{\in}\{0,1\}\}|$,
+where \emph{exists} is evaluated at the change's anchor commit. A reference whose
+anchor is missing is excluded from both denominators.
+
+\textbf{Accretion.} For an archived delta
+\path{openspec/changes/archive/<date>-<id>/specs/<cap>/spec.md}, we locate the
+canonical file \path{openspec/specs/<cap>/spec.md} in the same repository and
+compute $\mathit{lag}$ as the canonical file's last edit minus the archive date.
+We call the accretion \emph{atomic} when $|\mathit{lag}|\leq3$ days, and record
+the share of proliferated changes that are atomic.
+
+\textbf{Statistics.} We report proportions with counts, survival curves, and
+Spearman correlations; confidence intervals for key correlations come from a
+repository-clustered bootstrap~\cite{efron1979,cameron2015} (100 resamples),
+because files are nested in repositories (ICC(1) for commit counts is 0.48). We
+use $\eta^2$ to quantify how much of a construct's variance the tool label
+explains, and follow empirical reporting standards~\cite{ralph2020}. No
+analysis is causal.
+
+\begin{table}[!t]
+\caption{RQ--Metric--Data Source}
+\label{tab:rq}
+\centering
+\footnotesize
+\begin{tabular}{@{}p{0.7cm}p{4.0cm}p{3.3cm}@{}}
+\toprule
+RQ & Metric & Source \\
+\midrule
+RQ1 & write-once share, KM $S(t)$, hazard & \path{spec_file_commits} \\
+RQ2 & batch size, dose--response, attribution & first commit of each file \\
+RQ3 & realization $r$, ghost rate $g$, lag & \path{openspec_code_refs}, archive paths \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}
+\label{sec:results}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.94\textwidth]{fig_lifecycle.pdf}
+\caption{Spec editing is strongly front-loaded. (a) Kaplan--Meier estimate of a
+later edit ($n=440,347$): 17.5\% by day 30, 19.8\% by day 90, 22.2\% by day 365;
+the median time to a next edit is never reached. (b) Hazard per 1,000
+file-days (log scale): 101.0 on day 0, 0.49 in the 30--90-day window.}
+\label{fig:lifecycle}
+\end{figure*}
+
+\subsection{RQ1: How Long Does a Spec Remain Editable?}
+
+\textbf{Most specs are written once.} Of 470,795 files, 80.7\% have exactly one
+commit, 15.5\% have two to four, and 3.6\% have five or more. The Kaplan--Meier
+estimate in Fig.~\ref{fig:lifecycle}(a) shows that the probability of \emph{any}
+later edit is 17.5\% by day 30, 19.8\% by day 90, and 22.2\% by day 365; the
+median time to a next edit is never reached. Two independent estimates agree:
+21.8\% in the complete cohort (age$\geq$90, $n=172{,}422$) and 19.0\% by the
+naive ``at least two commits'' count.
+
+\textbf{The hazard is a cliff, not a slope.} Fig.~\ref{fig:lifecycle}(b) reports
+101.0 edits per 1,000 file-days on day 0, 9.3 in days 1--7, 1.77 in days 7--30,
+0.49 in days 30--90, 0.16 in days 90--180, and 0.08 in days 180--365: a 208$\times$
+drop between day 0 and the second quarter, followed by almost nothing. Half of
+all second commits happen within 24 hours of the first, and 19.1\% within one hour.
+
+\textbf{The snapshot is young, and correction matters.} 91.6\% of files were
+created in 2026. In the mature cohort ($\mathit{age}\geq365$, $n=3{,}854$), the
+single-commit share is 60.1\%, and 36.7\% of mature specs have not been touched
+for more than 90 days. By birth year, the single-commit share rises from 64.6\%
+(2024) to 77.8\% (2025) and 81.2\% (2026). The honest headline is therefore
+``60--65\% in the long run, 81\% today'': the shape (front-loading) survives,
+the level is inflated by the snapshot.
+
+\subsection{RQ2: What Creation Practices Produce Write-Once Specs?}
+
+\textbf{Specs are born in bulk.} The median first commit creates five spec
+files (p90 = 51, max = 1,251); 53.1\% of specs are born in a commit that creates
+at least five, 20.8\% in one that creates at least 20, and 5.9\% in one that
+creates at least 100. Among write-once specs, 55.9\% come from such a batch, and
+49.2\% sit in a same-second cluster of at least five files in the repository.
+
+\textbf{Batch size does not explain freezing.} The dose--response runs in the
+opposite direction to a naive causal story: early-freeze rates are 94.4\% for
+specs created alone, 94.1\% for batches of 2--4, 93.5\% for 5--19, 86.9\% for
+20--99, and 79.1\% for 100+ (Spearman $\rho=-0.092$, $n=107{,}093$). Specs born
+in large scaffolds are, if anything, slightly \emph{more} likely to be edited
+later. Four overlapping channels explain 82.9\% of write-once files---batch
+55.9\%, short follow-up 64.9\%, born at the repository root 9.7\%, merge-only
+history 0.2\%---leaving a 17.1\% residual whose content is not smaller than that
+of other write-once files (median 3,531 vs.\ 3,057 bytes).
+
+\textbf{Interpretation.} Bulk creation is a marker of how a project adopts SDD,
+not the cause of freezing. The dominant fact is the default: 79--94\% of specs
+freeze within a month regardless of how they were created. This distinction
+matters for tooling: suppressing batch creation would not fix the problem;
+making the first version reviewable and easy to revise might.
+
+\subsection{RQ3: When Specs Freeze, Is the Work Done and Integrated?}
+
+\textbf{Completion claims are weakly bound to code.} Across changes with
+checkable references, 70.7\% are fully realized, 19.5\% partially, 7.4\% have
+less than half of their references resolved, and 2.4\% are uncheckable. Of
+340,914 checked task references, 34,227 (10.0\%) are marked done while the cited
+path does not exist at the anchor commit. A checked task is only weakly
+diagnostic: $P(\mathit{done}\mid\mathit{exists})=82.5\%$ versus
+$P(\mathit{done}\mid\neg\mathit{exists})=65.9\%$. The problem is concentrated:
+2,230 repositories have at least 30 checked references, the 20 worst account for
+9.8\% of all ghost references, and the worst repository is 1,880/1,880.
+
+\textbf{Archiving is usually complete but rarely atomic.} 80.5\% of archived
+deltas have a matching capability in \path{openspec/specs/}; among proliferated
+changes, 56.6\% are atomic (canonical file edited within $\pm$3 days of the
+archive date), 15.1\% take more than 30 days, and 3.5\% are already outdated
+when archived. Atomic archiving is associated with a much shorter staleness:
+the median spec is left behind for 14.7 days after an atomic archive versus
+71.9 days after a delayed one. Repository-level behaviour is bimodal: the
+median repository proliferates 93.8\% of its archived changes, 44.4\% of
+repositories are perfect, and 9.0\% never proliferate.
+
+\textbf{Integration has a fast lane.} Among 5,992 merged PRs, 81.1\% mix spec
+and code, 18.8\% are pure spec, and 0.08\% are pure code. Pure-spec PRs merge in
+a median of 9.8 minutes versus 87.4 minutes for mixed PRs, and 44.0\% of
+spec-directory changes are archive bookkeeping. Tool labels explain little of
+this: $\eta^2(\text{tool})\leq0.177$ for every construct, while
+$\eta^2(\text{repository})=0.427$ for spec--code coupling and the file-commit
+ICC is 0.482. The practice is a repository property, not a tool property.
+
+\section{Discussion and Implications}
+
+\textbf{For tool builders.} Make the archive step atomic: when a change is
+archived, update the canonical capability file in the same commit; our data show
+this is associated with a 4.9$\times$ shorter gap. Validate task checkboxes
+against the cited paths at commit time rather than trusting authors, because
+one in ten checked tasks is a ghost. Finally, do not sell bulk scaffolding as a
+productivity feature without a revision path: bulk creation is the modal origin
+of write-once specs, and the freeze rate is high in every batch-size bucket.
+
+\textbf{For teams.} A spec that has not changed for 30 days is effectively
+final: the probability of a later edit is 19.8\% at 90 days and only 2.4
+percentage points higher at one year. Treat creation as the review point, put
+pure-spec PRs through code-owner review (they currently merge nine times
+faster), and make the 90-day decision explicit (keep, revise, or delete).
+
+\textbf{For researchers: three measurement cautions.} (i) \emph{Outcome
+circularity:} the natural ``front-loading'' indicator $N_{30}/n$ is
+definitionally equivalent to ``frozen within 30 days'' (agreement 100\% in our
+data); correlating it with a freeze outcome is tautological. Use survival
+estimates and pre-horizon predictors: a model using only the first 30 days
+predicts a later edit with AUC 0.686, far below the 0.86 we obtain with
+full-life features. (ii) \emph{Non-monotonic ordinals:} our four-level accretion
+scale is not monotone; ``never proliferated'' and ``3--30-day proliferation''
+have nearly identical staleness (27.4 vs.\ 27.7 days), while only ``>30 days''
+is clearly worse (71.9 days). Treat such scales as nominal. (iii)
+\emph{Length is not depth:} the five-feature depth score correlates at 0.94 with
+file bytes, and its partial correlation with survival after controlling for
+bytes is 0.013. Table~\ref{tab:practice} turns these findings into concrete actions.
+
+\begin{table}[!h]
+\caption{From Findings to Practice}
+\label{tab:practice}
+\centering
+\footnotesize
+\begin{tabular}{@{}p{4.2cm}p{4.2cm}@{}}
+\toprule
+Finding & Action \\
+\midrule
+80.7\% are never edited; 19.8\% by 90 days &
+Review at creation; make the 30/90-day keep--revise--delete decision explicit \\
+53.1\% born in bulk, but no causal effect &
+Do not ban batch creation; make the first draft reviewable and cheap to revise \\
+10.0\% of checked tasks cite missing code &
+Validate checkbox paths at commit time, not at review time \\
+80.5\% accretion, only 56.6\% atomic &
+Update the canonical capability file in the same commit as the archive \\
+Pure-spec PRs merge 9$\times$ faster &
+Require code-owner review for spec-only PRs \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Threats to Validity}
+\label{sec:threats}
+
+\emph{Construct.} Tool and role labels are path-derived; we therefore treat
+them as descriptive, not explanatory. Ghost completion depends on anchor
+resolution and excludes uncheckable references, so 10.0\% is a lower bound on
+the checkable subset. Accretion uses the canonical file's last edit as a proxy
+for the archive merge.
+
+\emph{Internal.} The snapshot is cross-sectional; the mature-cohort correction
+mitigates age confounding but cannot remove it, and the batch--freeze relation
+is associational. Repository clustering is handled with cluster bootstrap, but
+unobserved project-level factors remain.
+
+\emph{External.} The snapshot covers public GitHub repositories in July 2026
+and the SDD tools present then; the PR layer covers 581 repositories and only
+merged PRs. Results may not transfer to private repositories, non-GitHub
+hosting, or future agent workflows.
+
+\section{Ethics Considerations}
+\label{sec:ethics}
+
+\emph{Data provenance and consent.} We analyse only artifacts that were already
+public on GitHub at the snapshot date; we did not scrape additional personal
+data, contact repository owners, or interact with any repository.
+
+\emph{Personal data.} The release attributes files to repositories and
+accounts. We report results in aggregate, name no individual, and do not attempt
+re-identification.
+
+\emph{Dual use.} We did not execute any code referenced by specs, and we report
+no exploitable weakness. Ghost completion is presented as a process-quality
+signal, not as a security claim.
+
+\emph{Use of AI tools.} We used an LLM-based coding assistant to draft analysis
+scripts and edit prose. Every reported number is produced by deterministic
+scripts from the released snapshot; the model performed no data annotation, and
+all results were recomputed and checked by the authors.
+
+\section{Data and Code Availability}
+\label{sec:availability}
+
+The replication package---analysis scripts, derived tables behind every number
+and figure, and the exact population definitions---is included as anonymized
+supplementary material and will be archived at a public DOI upon acceptance.
+The \dataset{} dataset itself is archived at
+DOI~\href{https://doi.org/\datasetdoi}{\texttt{\datasetdoi}}.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We set out to measure the lifecycle of spec-driven development artifacts at
+repository scale. Across 470,795 specs, the answer is unusually sharp: a spec is
+a create-once artifact. 80.7\% are never edited, the probability of a later edit
+is 19.8\% at 90 days, and the hazard falls by two orders of magnitude within a
+month. Bulk creation is common but does not cause the freeze; a frozen spec is
+often not a finished one, with 10.0\% of checked tasks pointing at nonexistent
+code, and only 56.6\% of proliferated changes archived atomically.
+
+The next question is causal and design-oriented: which interventions at creation
+time---reviewable first drafts, atomic archives, checkbox validation---actually
+move the 19.8\%? The dataset now makes that trial measurable.
+
+\newpage
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
+
+
+
+
+

@@ -1,0 +1,421 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%  MSR 2027 -- Mining Challenge Track : Paper Template
+%%
+%%  Source of the rules below:
+%%    https://conf.researchr.org/track/msr-2027/msr-2027-mining-challenge
+%%
+%%  HARD REQUIREMENTS (violating these risks DESK REJECTION):
+%%    [1] \documentclass[10pt,conference]{IEEEtran}
+%%        -> do NOT add the "compsoc" or "compsocconf" options.
+%%    [2] Title in 24pt, body text in 10pt. Do not touch margins, line
+%%        spacing, font size, or column width. No geometry / microtype hacks.
+%%    [3] At most 4 pages of content + 1 additional page of REFERENCES ONLY.
+%%        The limit is strict; no extra pages can be bought.
+%%    [4] Double-anonymous: no author names, no affiliations, no
+%%        self-identifying URLs (GitHub/Zenodo accounts, "our earlier work").
+%%        Cite your own prior work in the THIRD PERSON.
+%%    [5] An ETHICS section (or subsection) must appear BEFORE the conclusion.
+%%    [6] You must state the dataset snapshot/version you used, e.g.
+%%        "GitSkills, released July 2026, Zenodo DOI 10.5281/zenodo.21875637".
+%%    [7] Content: problem + motivation, dataset version, approach & tools,
+%%        results & implications, conclusions, and highlight contributions.
+%%    [8] Accepted papers are published as SHORT PAPERS in IEEE Xplore.
+%%
+%%  Compile:  latexmk -pdf main.tex      (or pdflatex -> bibtex -> pdflatex x2)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[10pt,conference]{IEEEtran}
+
+%% ---------------------------------------------------------------------------
+%% Packages. Everything here is safe for the IEEE format. If you add a package,
+%% make sure it does not change font size, line spacing, or margins.
+%% ---------------------------------------------------------------------------
+\usepackage{cite}        % compresses [1],[2],[3] into [1]-[3] (IEEE style)
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}    % professional table rules (\toprule/\midrule/...)
+\usepackage{xcolor}      % used by the \todo marker below
+\usepackage{tikz}        % delete if you do not use TikZ figures
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref} % clickable DOIs/links; harmless for review.
+                                 % If IEEE PDF eXpress complains at camera-ready
+                                 % time, simply comment this line out.
+
+%% ---------------------------------------------------------------------------
+%% ANONYMITY SWITCH
+%%   \anonymoustrue  -> review copy (default)
+%%   \anonymousfalse -> camera-ready only, AFTER acceptance
+%% ---------------------------------------------------------------------------
+\newif\ifanonymous
+\anonymoustrue
+
+%% ---------------------------------------------------------------------------
+%% Helper macros
+%% ---------------------------------------------------------------------------
+% Visible red marker so you never submit a PDF with unfinished prose.
+% Search for "TODO" before submitting; every one of them must be gone.
+\newcommand{\todo}[1]{\textcolor{red}{[\textbf{TODO:} #1]}}
+
+% Use \dataset for the versioned dataset reference, so requirement [6] is
+% satisfied consistently everywhere in the text.
+% Write it as \dataset{} so the trailing space is not swallowed.
+\newcommand{\dataset}{GitSkills}
+\newcommand{\datasetdoi}{10.5281/zenodo.21875637}
+\newcommand{\datasetdate}{July 2026}
+
+%% ---------------------------------------------------------------------------
+%% Title / authors
+%% Keep the title informative but not a full sentence. 24pt is produced
+%% automatically by IEEEtran -- do not override \maketitle.
+%% ---------------------------------------------------------------------------
+\title{Your Title Here: \\ A Mining Study of Agent Skills on GitHub}
+
+\author{
+\ifanonymous
+  % ---- DOUBLE-ANONYMOUS REVIEW COPY --------------------------------
+  % Do not put real names here. The submission number is optional; keep it
+  % only if the chairs ask you to (HotCRP assigns it automatically).
+  \IEEEauthorblockN{Anonymous Author(s)}
+  \IEEEauthorblockA{Paper submitted to the\\
+  MSR 2027 Mining Challenge Track\\
+  \textit{Double-anonymous review copy}}
+\else
+  % ---- CAMERA-READY ONLY ------------------------------------------
+  \IEEEauthorblockN{First Author\IEEEauthorrefmark{1},
+                    Second Author\IEEEauthorrefmark{2},
+                    and Third Author\IEEEauthorrefmark{1}}
+  \IEEEauthorblockA{\IEEEauthorrefmark{1}Department, University, City, Country\\
+  \IEEEauthorrefmark{2}Department, University, City, Country\\
+  \{first,second,third\}@example.edu}
+\fi
+}
+
+% If you need funding notes, uncomment the next line and put them in \thanks.
+% WARNING: \thanks must be ANONYMIZED in the review copy (or left empty).
+% \IEEEoverridecommandlockouts
+
+\begin{document}
+
+\maketitle
+
+%% ---------------------------------------------------------------------------
+%% Abstract: about 120-150 words. Four moves: context -> gap -> what you did on
+%% which dataset version -> headline finding + implication.
+%% ---------------------------------------------------------------------------
+\begin{abstract}
+Agent skills are a new kind of software artefact: a folder containing a
+\path{SKILL.md} file with natural-language instructions that an AI coding agent
+loads at run time when it judges a task to match the skill description.
+\todo{one sentence of context}. Because skills have no package manager and are
+propagated by copying folders between repositories, how developers write,
+reuse, and maintain them is an open empirical question. This paper mines
+the \dataset{} dataset to \todo{your research goal, e.g.\ characterise the
+structure and reuse of agent skills}. Across \todo{N} skills in \todo{M}
+repositories, we find that \todo{headline result 1}, and that
+\todo{headline result 2}. Our results imply that \todo{take-away for
+researchers and practitioners}. We release our analysis scripts and derived
+data to support replication.
+\end{abstract}
+
+\begin{IEEEkeywords}
+mining software repositories, agent skills, dataset, empirical study,
+replication
+\end{IEEEkeywords}
+
+%% ===========================================================================
+\section{Introduction}
+\label{sec:intro}
+%% Budget: ~0.6 page. Four paragraphs, in this order:
+%%   (a) the artefact and why it is new,
+%%   (b) the gap: nobody has measured X at scale,
+%%   (c) what this paper does + the RQs,
+%%   (d) contributions as a bullet list (reviewers look for this).
+%% ===========================================================================
+
+Paragraph~1: introduce the artefact. Modern AI coding agents are increasingly
+extended through \emph{skills} rather than through code, and a skill is a
+folder with a \path{SKILL.md} instruction file plus optional scripts and
+reference material~\cite{gitskills2027}. Unlike the code the community usually
+mines, a skill is mostly natural language, is selected probabilistically at run
+time, and is verified by no compiler or type checker.
+
+Paragraph~2: state the gap. \todo{What is not yet known, and why would a
+practitioner or reviewer care?} Skills spread by copying rather than through a
+registry, which makes their evolution and their security posture genuinely
+different from dependency ecosystems.
+
+Paragraph~3: this paper. We mine \dataset{} (\datasetdate{},
+DOI~\href{https://doi.org/\datasetdoi}{\texttt{\datasetdoi}}) and ask:
+\begin{itemize}
+  \item \textbf{RQ1:} \todo{question about adoption / structure}
+  \item \textbf{RQ2:} \todo{question about reuse / duplication}
+  \item \textbf{RQ3:} \todo{question about maintenance or trust signals}
+\end{itemize}
+
+Paragraph~4: contributions. Our contributions are:
+\begin{itemize}
+  \item A \todo{quantified} characterisation of \todo{what} over \todo{N}
+        skills extracted from \todo{M} repositories;
+  \item an operationalisation of \todo{the construct you measure} for
+        natural-language instruction artefacts, with the corresponding
+        measurement procedure;
+  \item an empirically grounded discussion of implications for
+        \todo{researchers / tool builders / reviewers};
+  \item a replication package with all analysis code and derived data.
+\end{itemize}
+
+%% ===========================================================================
+\section{Related Work}
+\label{sec:related}
+%% Budget: ~0.35 page, or merge into the introduction if you are tight.
+%% Reminder [4]: cite your own prior work in the THIRD PERSON.
+%%   "... has been studied by \citet{yourpaper} as ..."  (never "our work")
+%% ===========================================================================
+\todo{Two short paragraphs: (i) mining natural-language artefacts in SE
+(commit messages, prompts, documentation), (ii) what the two community
+datasets enable and what studies have used them so far in other tracks.}
+
+%% ===========================================================================
+\section{The \dataset{} Dataset}
+\label{sec:dataset}
+%% Budget: ~0.6 page INCLUDING Table I. Requirement [6] lives here: be explicit
+%% about the snapshot, the DOI, and the filters you applied on top of it.
+%% ===========================================================================
+
+\textbf{Provenance.} We use \dataset{} as released in \datasetdate{} and
+archived on Zenodo (DOI~\href{https://doi.org/\datasetdoi}{\texttt{\datasetdoi}}).
+The dataset is distributed as a single SQLite file, with a per-table Parquet
+mirror. \todo{Add one sentence on the extraction pipeline of the dataset
+itself, citing the dataset paper, so readers know what the snapshot contains.}
+
+\textbf{Population and unit of analysis.} Our unit of analysis is the
+\todo{skill / repository / author account}. Table~\ref{tab:dataset} summarises
+the snapshot as we used it, including every filter we applied.
+
+\begin{table}[!t]
+\caption{\dataset{} Snapshot and Derived Analysis Population}
+\label{tab:dataset}
+\centering
+\footnotesize
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Value \\
+\midrule
+\path{SKILL.md} file occurrences        & \todo{3{,}797{,}117} \\
+Distinct skill contents                 & \todo{1{,}877{,}981} \\
+Repositories                            & \todo{282{,}200} \\
+Owner accounts                          & \todo{195{,}841} \\
+Bundled files                           & \todo{7{,}264{,}865} \\
+Sampled commit histories                & \todo{458{,}548} \\
+\midrule
+Our analysis population (after filtering) & \todo{N} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Filters and reproducibility.} We exclude \todo{e.g.\ repositories
+with fewer than N commits}. Every filter is implemented as a single SQL view
+in the replication package, and \path{make data} regenerates the exact
+population reported in Table~\ref{tab:dataset}.
+
+%% ===========================================================================
+\section{Methodology}
+\label{sec:method}
+%% Budget: ~0.9 page INCLUDING Figure 1 and Table II.
+%% Reviewers of a mining-challenge paper want: the operationalisation, the
+%% statistics, and the stopping rule. Be concrete about tools and versions.
+%% ===========================================================================
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[
+  node distance=5mm and 6mm,
+  box/.style={draw, rounded corners=2pt, align=center,
+              font=\footnotesize, inner sep=4pt, minimum height=9mm},
+  arr/.style={-{Latex[length=1.8mm]}, semithick}
+]
+\node[box] (a) {\dataset{} snapshot\\SQLite / Parquet};
+\node[box, right=of a] (b) {Filtering\\SQL views};
+\node[box, right=of b] (c) {Feature extraction\\parsers + metrics};
+\node[box, right=of c] (d) {Analysis\\statistics + plots};
+\node[box, right=of d] (e) {Derived data\\\& replication package};
+\draw[arr] (a) -- (b);
+\draw[arr] (b) -- (c);
+\draw[arr] (c) -- (d);
+\draw[arr] (d) -- (e);
+\node[below=3mm of b, font=\scriptsize, align=center] {unit of analysis};
+\node[below=3mm of c, font=\scriptsize, align=center] {RQ1--RQ3 variables};
+\end{tikzpicture}
+\caption{Analysis pipeline. Each stage is a separate, re-runnable step of the
+replication package; arrows denote a materialised artefact on disk.}
+\label{fig:pipeline}
+\end{figure*}
+
+\textbf{Operationalisation.} Table~\ref{tab:rq} maps every RQ to the metric
+that answers it and to the place in the dataset where the metric is computed.
+This table is the fastest way to convince a reviewer that your answers are
+falsifiable, so keep it.
+
+\begin{table}[!t]
+\caption{RQ -- Metric -- Data Source}
+\label{tab:rq}
+\centering
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+RQ & Metric & Source \\
+\midrule
+RQ1 & \todo{size, structure}     & \path{skills} \\
+RQ2 & \todo{copy distance}       & \path{contents} \\
+RQ3 & \todo{churn, age}          & \path{commits} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Statistical procedure.} For each RQ we report \todo{effect sizes
+with 95\% bootstrap confidence intervals (B=1000)} and avoid relying on
+p-values alone. Because \todo{skills are nested in repositories}, we use
+\todo{cluster-robust standard errors / per-repository aggregation} to avoid
+pseudo-replication.
+
+\textbf{Tools.} All analyses run in \todo{Python 3.12 with pandas 2.x and
+DuckDB 1.x}; text metrics use \todo{spaCy 3.x}. Exact versions are pinned in
+the replication package.
+
+%% ===========================================================================
+\section{Results}
+\label{sec:results}
+%% Budget: ~1.3 pages -- the core of the paper. One subsection per RQ.
+%% Pattern per subsection: (1) restate the question, (2) report the number,
+%% (3) one sentence of interpretation, (4) point at the figure/table.
+%% ===========================================================================
+
+\subsection{RQ1: \todo{Short Restatement}}
+\todo{Answer in one sentence, then evidence.} As shown in Table~\ref{tab:rq}, \todo{the key number}. \todo{Interpretation: what does
+this mean for someone deciding whether to write a skill?}
+
+\subsection{RQ2: \todo{Short Restatement}}
+\todo{Answer, evidence, interpretation.} About \todo{50.5\%} of the collected
+file occurrences in the snapshot are verbatim copies, so we distinguish
+\todo{verbatim copies} from \todo{near copies} using \todo{the
+Jaccard similarity threshold $\tau = 0.9$}.
+
+\subsection{RQ3: \todo{Short Restatement}}
+\todo{Answer, evidence, interpretation.} We find that \todo{the effect}, with
+an estimated difference of \todo{X} percentage points
+(95\% CI \todo{[a, b]}).
+
+%% ---------------------------------------------------------------------------
+%% RESULTS FIGURE -- replace the placeholder bars with real numbers, or swap the
+%% whole block for \includegraphics if you export your plot from Python/R.
+%% Keep bar charts readable: label the axis with the metric, not "value".
+%% ---------------------------------------------------------------------------
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+  \draw[->] (0,0) -- (4.6,0) node[right] {share (\%)};
+  \draw[->] (0,0) -- (0,3.0);
+  %% Placeholder heights: replace with your real percentages.
+  \foreach \h/\i/\lab in {2.4/0/{low}, 1.6/1/{mid}, 0.9/2/{high}, 0.4/3/{v.\ high}} {
+    \fill[black!70] (\i+0.1,0) rectangle (\i+0.8,\h);
+    \node[below] at (\i+0.45,0) {\lab};
+    \node[above] at (\i+0.45,\h) {\todo{X}};
+  }
+\end{tikzpicture}
+\caption{Placeholder distribution for RQ\todo{n}. Replace with the real
+distribution, and state the finding in the caption rather than describing the
+chart.}
+\label{fig:results}
+\end{figure}
+
+%% ===========================================================================
+\section{Discussion and Implications}
+\label{sec:discussion}
+%% Budget: ~0.3 page. Do NOT repeat the numbers; say what they mean and what a
+%% reader should do differently. One implication per stakeholder group works
+%% well: researchers / tool builders / reviewers or maintainers.
+%% ===========================================================================
+\todo{Implication for researchers: which measurement instrument should others
+reuse? Implication for tool builders: what should scaffolding tools emit?
+Implication for practitioners: what should a team check before copying a
+skill?}
+
+%% ===========================================================================
+\section{Threats to Validity}
+\label{sec:threats}
+%% Budget: ~0.25 page. Name the threat, then the mitigation. Keep it honest:
+%% reviewers penalise a missing threat more than an acknowledged one.
+%% ===========================================================================
+\emph{Construct validity.} \todo{Does your metric actually measure the
+construct? E.g.\ a textual similarity threshold conflates templating with
+copying.}
+
+\emph{Internal validity.} \todo{Confounders, e.g.\ repository age and size.}
+
+\emph{External validity.} \todo{The snapshot covers public GitHub repositories
+in \datasetdate{} only; conclusions may not transfer to private or
+non-GitHub skills.}
+
+%% ===========================================================================
+%% REQUIRED BY THE CFP: the ethics discussion must come BEFORE the conclusion.
+\section{Ethics Considerations}
+\label{sec:ethics}
+%% Budget: ~0.2 page. Keep the four points below; replace the placeholders with
+%% what is actually true for your study. Do not delete the section.
+%% ===========================================================================
+\emph{Data provenance and consent.} We analyse only artefacts that were
+already public on GitHub at the time of the dataset snapshot; we did not
+scrape additional personal data, contact repository owners, or interact with
+any repository.
+
+\emph{Personal data.} The dataset attributes skills to GitHub accounts. We
+report results in aggregate and, where individual accounts must be named,
+we \todo{anonymise them as A1, A2, \ldots}. We do not attempt to re-identify
+accounts or to link them to real-world identities.
+
+\emph{Dual use and security.} \todo{If you study scripts, network access, or
+supply-chain risk, state that you did not execute untrusted skills and did not
+disclose exploitable findings publicly before a coordinated fix.}
+
+\emph{Use of AI tools.} \todo{Disclose any LLM used for annotation or coding,
+including the model, the version, and how its output was validated by humans.}
+
+%% ===========================================================================
+\section{Data and Code Availability}
+\label{sec:availability}
+%% Not mandatory, but the Best Mining Challenge Paper Award only considers
+%% papers whose code and data are on a preserved archive. ~0.15 page.
+%% ===========================================================================
+Our replication package contains the extraction and analysis code, the derived
+tables behind every number and figure in this paper, and the exact SQL views
+defining the analysis population of Table~\ref{tab:dataset}. It is available at
+\todo{an anonymised archive (e.g.\ an \url{anonymous.4open.science} link or a
+Zenodo DOI created for the review)}. The \dataset{} dataset itself is
+archived at DOI~\href{https://doi.org/\datasetdoi}{\texttt{\datasetdoi}}.
+
+%% ===========================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+%% Budget: ~0.15 page. Two short paragraphs: what you found, what comes next.
+%% No new citations, no new numbers.
+%% ===========================================================================
+\todo{One paragraph: what we set out to do, what we found, why it matters.}
+\todo{One paragraph: the next question this opens.}
+
+%% ---------------------------------------------------------------------------
+%% Anonymity checklist for this file (requirement [4]):
+%%   - no \thanks, no \IEEEoverridecommandlockouts block with a grant number
+%%   - no GitHub/Zenodo URL containing a username
+%%   - self-citations written in the third person
+%%   - PDF metadata: the "Author" field is empty when \anonymoustrue
+%% ---------------------------------------------------------------------------
+
+%\section*{Acknowledgment}
+% Camera-ready only. Remove for the review copy.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
