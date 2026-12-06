@@ -29,9 +29,6 @@
 \author{
 \ifanonymous
   \IEEEauthorblockN{Anonymous Author(s)}
-  \IEEEauthorblockA{Paper submitted to the\\
-  MSR 2027 Mining Challenge Track\\
-  \textit{Double-anonymous review copy}}
 \else
   \IEEEauthorblockN{First Author\IEEEauthorrefmark{1}}
   \IEEEauthorblockA{\IEEEauthorrefmark{1}Department, University, City, Country\\
@@ -43,28 +40,25 @@
 \maketitle
 
 \begin{abstract}
-Spec-driven development (SDD) promotes natural-language specifications to
-first-class artifacts: developers write them before code, AI agents consume
-them, and tools archive them as projects evolve. Yet we know little about how
-long these specs remain editable, which creation practices produce them, and
-whether a frozen spec signals completion or abandonment. We mine \dataset{}
-(\datasetdate{}; 470,795 specs from 73,031 repositories; 780,335 commit-file
-links), reconstruct per-file edit histories, and trace 435,401 task-to-code
-references plus archived changes into canonical capability specs. We find that
-80.7\% of specs have exactly one commit; Kaplan--Meier estimates put
-re-editing at 19.8\% within 90 days and 22.2\% within a year, and the first-day
-hazard is 208$\times$ the 30--90-day window. 53.1\% of specs are born in
-commits that touch at least five specs, but batch size does not explain freezing.
-10.3\% of checked task references do not resolve at the change's anchor commit;
-hand-auditing 480 of them shows that 47.4\% are genuinely absent, putting the
-true ghost rate at 4.9\%. Although 80.5\% of archived deltas have a matching
-canonical capability file, only 56.6\% update it within three days. We discuss
-implications for tool builders and for measurement.
+Spec-driven development (SDD) turns natural-language specifications into the
+artifact an AI agent implements against: written before code, cited by tasks, and
+archived into canonical capability sets. Unlike code, a specification fails
+silently when it drifts. We mine \dataset{} (\datasetdate{}; 470,795 specs,
+73,031 repositories, 780,335 commit--file links) to measure that lifecycle. A
+spec is a create-once artifact: 80.7\% have a single commit, re-editing reaches
+19.8\% by day 90 and 22.2\% by year one, and the first-day hazard is 208$\times$
+the 30--90-day window---60--65\% single-commit in the long run, once the young
+snapshot is corrected. Bulk creation is the norm (53.1\%) but not the cause:
+under repository fixed effects the batch gradient explains under 0.1\% of the
+variance in freezing. And a frozen spec is not a finished one, though the gap is
+half what the raw label suggests---10.3\% of checked task references do not
+resolve, yet only 47.4\% of those are genuinely absent, a true ghost rate of
+4.9\%---while archiving is usually complete (80.5\%) but rarely atomic (56.6\%).
+Spec quality is settled at creation, not by later maintenance.
 \end{abstract}
 
 \begin{IEEEkeywords}
-spec-driven development, mining software repositories, documentation lifecycle,
-requirements traceability, empirical software engineering
+spec-driven development, documentation lifecycle, mining software repositories
 \end{IEEEkeywords}
 
 \section{Introduction}
@@ -78,15 +72,35 @@ finally archives the change into a canonical specification set. The
 specification, not the prompt, becomes the durable artifact: it is versioned in
 the repository, referenced by tasks, and read by both humans and agents.
 
-Unlike code, a specification has no compiler to fail when it drifts. Prior work
-has studied documentation decay~\cite{aghajani2019,steidl2013}, requirements
-quality~\cite{femmer2017}, and the quality of behaviour-driven development
-specifications~\cite{binamungu2020,solis2011}. None of it measures the lifecycle
-of SDD artifacts at repository scale. The recent \dataset{} dataset makes this
-possible for the first time: 470,795 specs across 73,031 repositories, with
-commit histories, task-to-code references, and archived changes~\cite{specmine2027}.
-Whereas that release documents the corpus and how it was built, we measure what
-the artifacts do after creation.
+Unlike code, a specification has no compiler to fail when it drifts, and the
+consequences are quiet but cumulative. An agent that reads a specification
+asserting a capability exists builds on code that was never written; a reviewer
+who trusts a checked task box skips the diff that would have caught it; a team
+that archives a change assumes the canonical capability file now describes the
+product. Prior work measures quality at a point in time, never the lifecycle of
+artifacts that agents execute against. We do not know whether
+a frozen spec means finished work, abandoned work, or work never written down,
+yet tool builders already ship scaffolding features that assume the answer.
+
+Aghajani et al.\ documented how
+documentation issues arise and persist~\cite{aghajani2019}, and Steidl et al.\
+showed that comments are often low-quality~\cite{steidl2013}. Femmer et al.\ use
+``requirements smells'' as quality probes~\cite{femmer2017}, and BDD
+specifications---a refinement of test-driven
+development~\cite{beck2002tdd,north2006bdd}---have been studied for quality,
+ambiguity, and coverage~\cite{binamungu2020,solis2011}. Specification
+mining~\cite{lo2011} and traceability research~\cite{gotel1994} ask whether a
+specification can be recovered from, or linked to, code; agent benchmarks ask
+whether an agent can fix a task, not whether the underlying spec is
+real~\cite{jimenez2024,yang2024sweagent}; the living-documentation
+literature~\cite{martraire2019,adzic2011} argues that specifications must be
+updated with every change. None of these measures the lifecycle of
+agent-executed artifacts at repository scale.
+
+The recent \dataset{} dataset makes that measurable: 470,795 specs across 73,031
+repositories, with commit histories, task-to-code references, and archived
+changes~\cite{specmine2027}. Whereas that release documents the corpus and how it
+was built, we measure what the artifacts do after creation.
 
 This paper asks three questions:
 \begin{itemize}
@@ -95,14 +109,20 @@ This paper asks three questions:
   \item \textbf{RQ3:} When a spec freezes, is its work done and integrated into code and canonical specs?
 \end{itemize}
 
-\noindent Our contributions are:
+\noindent To answer them we mine \dataset{} end to end: we reconstruct per-file
+edit histories from 780,335 commit--file links and estimate survival with
+Kaplan--Meier; we recover creation batches from first commits and test their
+association with freezing under repository fixed effects; and we resolve every
+task$\rightarrow$code reference at the change's anchor commit, then hand-audit a
+stratified sample of the failures to separate citation artefacts from genuine
+gaps. Our contributions are:
 \begin{itemize}
   \item a survival analysis of the 440,347-spec risk set: 19.8\% are re-edited
   within 90 days and 22.2\% within a year, the first-day hazard is 208$\times$
   the 30--90-day window, and 80.7\% of all 470,795 specs have exactly one commit;
   \item a creation-time account showing that 53.1\% of specs are born in bulk
-  commits, yet the dose--response runs \emph{against} a causal reading of
-  ``scaffolding kills specs'';
+  commits, yet the association is a between-repository composition effect
+  ($\Delta R^2=0.00056$ under repository fixed effects);
   \item a binding account showing that 10.3\% of checked task references do not
   resolve, that a hand-audit of 480 of them cuts the genuine ghost rate to
   4.9\%, and that atomic archiving is associated with a 4.9$\times$ shorter
@@ -110,30 +130,6 @@ This paper asks three questions:
   \item three measurement cautions for mining natural-language artifacts, and a
   replication package.
 \end{itemize}
-
-\section{Related Work}
-\label{sec:related}
-
-\textbf{Quality and decay of natural-language artifacts.} Aghajani et al.\
-documented how documentation issues arise and persist~\cite{aghajani2019};
-Steidl et al.\ showed that comments are often low-quality and duplicated code
-context~\cite{steidl2013}. In requirements engineering, Femmer et al.\ use
-``requirements smells'' as lightweight quality probes~\cite{femmer2017}, and
-BDD specifications---a refinement of test-driven
-development~\cite{beck2002tdd,north2006bdd}---have been studied for quality,
-ambiguity, and coverage~\cite{binamungu2020,solis2011}. These studies measure
-quality at a point in time. We measure the lifecycle: how long an artifact stays
-editable, and what its freeze implies.
-
-\textbf{Specification mining and traceability.} Mining software
-specifications~\cite{lo2011} and traceability research~\cite{gotel1994} ask
-whether a specification can be recovered from, or linked to, code. SDD makes
-both questions operationally measurable because tasks already cite code paths
-and archive steps already target capability files. LLM-agent benchmarks such as
-SWE-bench~\cite{jimenez2024} and SWE-agent~\cite{yang2024sweagent} evaluate
-whether an agent can fix a task, not whether the underlying spec is real. The
-living-documentation literature~\cite{martraire2019,adzic2011} argues that
-specifications must be updated with every change.
 
 \section{The \dataset{} Dataset}
 \label{sec:dataset}
@@ -177,6 +173,7 @@ With commit history (RQ1--RQ2)                  & 469,322 \\
 Age $>0$ at 2026-07-01 (survival)               & 440,347 \\
 Age $\geq 120$ days (early-freeze window)       & 107,093 \\
 Age $\geq 365$ days (mature cohort)             & 3,854 \\
+OpenSpec changes with task refs (RQ3)           & 61,744 \\
 Files in changes with checkable refs (RQ3)      & 131,934 \\
 Archived deltas with parseable date (RQ3)       & 155,743 \\
 Files with content features (depth)             & 468,307 \\
@@ -243,7 +240,7 @@ analysis is causal.
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.74\textwidth]{fig_lifecycle.pdf}
+\includegraphics[width=0.70\textwidth]{fig_lifecycle.pdf}
 \caption{Spec editing is strongly front-loaded. (a) Kaplan--Meier estimate of a
 later edit ($n=440,347$): 17.5\% by day 30, 19.8\% by day 90, 22.2\% by day 365;
 the median time to a next edit is never reached. (b) Hazard per 1,000
@@ -258,9 +255,8 @@ commit, 15.5\% have two to four, and 3.6\% have five or more; a further 0.3\%
 have no commit history at all. The Kaplan--Meier
 estimate in Fig.~\ref{fig:lifecycle}(a) shows that the probability of \emph{any}
 later edit is 17.5\% by day 30, 19.8\% by day 90, and 22.2\% by day 365; the
-median time to a next edit is never reached. Three estimates agree:
-21.8\% in the complete cohort (age$\geq$90, $n=172{,}422$), 19.8\% from
-Kaplan--Meier, and 19.0\% from the naive ``at least two commits'' count.
+median time to a next edit is never reached. Two cross-checks agree: 21.8\% in
+the complete cohort ($n=172{,}422$) and 19.0\% by a naive commit count.
 
 \textbf{The hazard is a cliff, not a slope.} Fig.~\ref{fig:lifecycle}(b) reports
 101.0 edits per 1,000 file-days on day 0, 9.3 in days 1--7, 1.77 in days 7--30,
@@ -277,30 +273,29 @@ today'': the shape survives, the level is inflated by the snapshot.
 
 \subsection{RQ2: What Creation Practices Produce Write-Once Specs?}
 
-\textbf{Specs are born in bulk.} The median first commit creates five spec
-files (p90 = 51, max = 1,251); 53.1\% of specs are born in a commit that creates
-at least five, 20.8\% in one that creates at least 20, and 5.9\% in one that
-creates at least 100. Among write-once specs, 55.9\% come from such a batch;
+\textbf{Specs are born in bulk.} The median first commit touches five spec
+files (p90 = 51, max = 1,251); 53.1\% of specs are born in a commit that touches
+at least five, 20.8\% in one that touches at least 20, and 5.9\% in one that
+touches at least 100. Among write-once specs, 55.9\% come from such a batch;
 across all 469,322 files with history, 49.2\% sit in a same-second cluster of at
 least five files in the repository.
 
-\textbf{Batch size does not explain freezing.} The dose--response runs in the
-opposite direction to a naive causal story: early-freeze rates are 94.4\% for
-specs created alone, 94.1\% for batches of 2--4, 93.5\% for 5--19, 86.9\% for
-20--99, and 79.1\% for 100+ (Spearman $\rho=-0.092$, $n=107{,}093$). Specs born
-in large scaffolds are, if anything, slightly \emph{more} likely to be edited
-later. Four overlapping channels explain 82.9\% of write-once files---batch
-55.9\%, short follow-up 64.9\%, born at the repository root 9.7\%, merge-only
-history 0.2\%---leaving a 17.1\% residual whose content is not smaller than that
-of other write-once files (median 3,531 vs.\ 3,057 bytes).
+\textbf{Batch size does not explain freezing.} Early-freeze rates do fall with
+batch size: 94.4\% for specs born alone, 94.1\% for 2--4, 93.5\% for 5--19,
+86.9\% for 20--99, and 79.1\% for 100+ ($n=107{,}093$). But the gradient is a
+between-repository composition effect: the rank correlation is only
+$\rho=-0.092$, and under repository fixed effects batch size explains
+$\Delta R^2=0.00056$ of the variance in freezing. Bulk creation marks the kind
+of project, not the fate of the spec.
 
-\textbf{Interpretation.} Bulk creation is a marker of how a project adopts SDD,
-not the cause of freezing. The dominant fact is the default: 92.8\% of specs with
-at least 120 days of follow-up are never touched after day 30. The batch-size
-gradient is largely a between-repository composition effect: with repository
-fixed effects it explains less than 0.1\% of the variance in freezing
-($\Delta R^2=0.00056$). Suppressing batch creation would not fix the problem;
-making the first version reviewable and easy to revise might.
+\textbf{Interpretation.} The dominant fact is the default: 92.8\% of specs with
+at least 120 days of follow-up are never touched after day 30. Four overlapping
+channels account for at most 82.9\% of write-once files---batch 55.9\%, short
+follow-up 64.9\%, repository root 9.7\%, merge-only 0.2\%, the second of which is
+censoring rather than a practice---leaving a 17.1\% residual whose content is not
+smaller than other write-once files (3,531 vs.\ 3,057 bytes). Suppressing batch
+creation would not fix the problem; making the first version reviewable and easy
+to revise might.
 
 \subsection{RQ3: When Specs Freeze, Is the Work Done and Integrated?}
 
@@ -325,15 +320,12 @@ replaced---where absence is success---6.9\% are implemented under another path o
 name, and 3.6\% are globs that expand to real files. Re-weighting, the
 \textbf{true ghost rate is 4.9\% (95\% CI 4.3--5.4)}, about half the automated
 figure, or 5.9\% if every unverifiable reference were a ghost.
-\todo{second coder on 100 references: report Cohen's $\kappa$, or delete this
-sentence and state that reliability was not measured.}
 
 \textbf{The correction is not uniform.} Among archived changes 43.2\% of flagged
 references are genuinely missing, against 59.6\% among unarchived ones, mirroring
 the population rates of 9.0\% and 17.7\%. Archived changes are dominated by
-refactoring tasks whose deletions and renames the resolver cannot distinguish
-from abandonment; unarchived changes are dominated by work not yet written. A
-single ghost rate conflates the two.
+refactorings whose deletions and renames mimic abandonment; unarchived ones by
+work not yet written, so a single ghost rate conflates the two.
 
 \textbf{Archiving is usually complete but rarely atomic.} 80.5\% of archived
 deltas have a matching capability in \path{openspec/specs/}; among proliferated
@@ -357,12 +349,29 @@ a tool property.
 
 \section{Discussion and Implications}
 
-\textbf{For tool builders.} Make the archive step atomic: when a change is
-archived, update the canonical capability file in the same commit; our data show
-this is associated with a 4.9$\times$ shorter gap. Validate task checkboxes
-against the cited paths at commit time rather than trusting authors: one in ten
-checked tasks cites a path that does not resolve, and about half of those are
-genuine gaps. Finally, do not sell bulk scaffolding as a productivity feature
+\begin{center}
+\fbox{\begin{minipage}{0.94\columnwidth}
+\small
+\textbf{RQ1.} A spec is a create-once artifact: 80.7\% have a single commit;
+re-editing reaches 19.8\% by day 90 and 22.2\% by year one, and only 2.7\% and
+5.6\% conditional on a quiet first month.
+
+\smallskip
+\textbf{RQ2.} Bulk creation is the norm (53.1\%) but does not cause freezing: the
+batch gradient explains $<0.1\%$ of the variance under repository fixed effects.
+
+\smallskip
+\textbf{RQ3.} 10.3\% of checked citations do not resolve, but only 4.9\% point at
+code never written; archiving is usually complete (80.5\%) but rarely atomic
+(56.6\%).
+\end{minipage}}
+\end{center}
+
+\textbf{For tool builders.} Make the archive step atomic: update the canonical
+capability file in the same commit as the archive; the gap is 4.9$\times$ shorter.
+Validate task checkboxes against the cited paths at commit time rather than
+trusting authors: one in ten checked tasks cites a path that does not resolve,
+and about half of those are genuine gaps. Finally, do not sell bulk scaffolding as a productivity feature
 without a revision path: bulk creation is the largest creation-practice channel
 of write-once specs, and the freeze rate is high in every batch-size bucket.
 
@@ -379,10 +388,10 @@ data); correlating it with freezing is tautological. Use survival estimates and
 pre-horizon predictors: a model using only the first 30 days predicts a later
 edit with pooled out-of-fold AUC 0.686, far below the 0.86 we obtain with
 full-life features. (ii) \emph{Non-monotonic ordinals:} our
-four-level accretion scale (0 never, 1 later than 30 days, 2 within 3--30 days,
-3 within 3 days) is not monotone in staleness---level 1 is the worst, at 71.9
-days, worse than level 0 (27.4) and level 2 (27.7). Treat such scales as
-nominal. (iii) \emph{Length is not depth:} the five-feature depth score
+four-level accretion scale (0 never, 1 $>$30 days, 2 3--30 days, 3 $\leq$3 days)
+is not monotone: level 1 is the worst (71.9 days), worse than levels 0 (27.4) and
+2 (27.7). Treat such scales as nominal. (iii) \emph{Length is not depth:} the
+five-feature depth score
 correlates at 0.94 with file bytes, and its partial correlation with survival
 after controlling for bytes is 0.013.
 
@@ -394,21 +403,21 @@ them as descriptive, not explanatory. The ghost label is a \emph{path} test, not
 a semantic one, which is why we audited it: 10.3\% of citations do not resolve,
 and the genuine-missing rate is 4.9\% (Section~\ref{sec:results}). Our audit
 excludes 16.0\% of sampled references whose repositories no longer exist; if
-every one were a ghost the rate would rise to 5.9\%. We cannot compare specs
+every one were a ghost the rate would rise to 5.9\%. A single adjudicator applied
+an explicit decision tree, so we do not report inter-rater agreement; the tree
+and all 480 adjudications are released for re-coding. We cannot compare specs
 against a matched non-spec artifact class, because the release provides commit
 histories only for spec and OpenSpec files, so 80.7\% is not evidence that specs
 are edited less often than other documentation. Accretion uses the canonical
 file's last edit as a proxy for the archive merge.
 
 \emph{Internal.} Single-commit rates could be inflated by shallow clones or
-squash merges. Three checks argue against this: merge commits are 0.40\% of
+squash merges. Three checks argue against it: merge commits are 0.40\% of
 commit--file links; in the 282 repositories where some spec file exposes at least
-50 commits, the remaining spec files are still 70.8\% single-commit; and for
-469,320 of 469,322 files the recorded commit count matches the count rebuilt from
-the commit table exactly. The snapshot is cross-sectional, so the mature-cohort
-correction mitigates but cannot remove age confounding, and the batch--freeze
-relation is associational. Repository clustering is handled with cluster
-bootstrap, but unobserved project-level factors remain.
+50 commits, the rest are still 70.8\% single-commit; and 469,320 of 469,322
+recorded commit counts match the commit table exactly. The snapshot is
+cross-sectional, so the mature-cohort correction mitigates but cannot remove age
+confounding, and the batch--freeze relation is associational.
 
 \emph{External.} The snapshot covers public GitHub repositories in July 2026
 and the SDD tools present then; the PR layer covers 581 repositories and only
@@ -429,30 +438,28 @@ report no exploitable weakness; ghost completion is a process-quality signal,
 not a security claim.
 
 \emph{Use of AI tools.} We used an LLM-based coding assistant to draft analysis
-scripts, to retrieve candidate files during the ghost audit, and to edit prose.
-Every reported number is produced by deterministic scripts from the released
-snapshot, except the 107 audit adjudications that the second author reviewed
-against the cited evidence; the model performed no data annotation on its own.
-
-\section{Data and Code Availability}
-\label{sec:availability}
-
-The replication package---analysis scripts, derived tables behind every number
-and figure, and the 480-reference audit sheet with every adjudication and its
-cited evidence---is available as anonymized supplementary material
-\todo{4open link} and will be archived at a public DOI upon acceptance. The
-\dataset{} dataset is archived at
-DOI~\href{https://doi.org/\datasetdoi}{\texttt{\datasetdoi}}.
+scripts, to retrieve candidate files during the audit, and to edit prose. Every
+reported number is produced by deterministic scripts from the released snapshot.
+Of the 480 audit adjudications, 373 came from a scripted decision tree and 107
+from LLM-assisted reading, each citing a file and a verbatim quotation
+machine-checked against the anchor commit. All 480 are released.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
 Across 470,795 specs the answer is sharp: a spec is a create-once artifact.
 80.7\% have a single commit, 19.8\% are re-edited within 90 days, and the
-first-day hazard is 208 times the 30--90-day window. Bulk creation is common but
-does not cause the freeze; a frozen spec is often not a finished one, yet one in
-ten citations does not resolve and only 4.9\% point at code never written. The
-next question is causal: which interventions at creation time move the 19.8\%?
+first-day hazard is 208 times the 30--90-day window. A frozen spec is often not
+a finished one, yet only 4.9\% of checked citations point at code never written;
+the next question is which creation-time intervention moves that number.
+
+\section{Data and Code Availability}
+\label{sec:availability}
+
+The replication package---scripts, derived tables behind every number and
+figure, and the 480-reference audit sheet---is available as anonymized
+supplementary material \todo{4open link}. The dataset is archived at
+DOI~\href{https://doi.org/\datasetdoi}{\texttt{\datasetdoi}}.
 
 \newpage
 \bibliographystyle{IEEEtran}
