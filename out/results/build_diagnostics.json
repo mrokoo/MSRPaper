@@ -1,0 +1,24 @@
+{
+  "spec_files": 470795,
+  "history_ok": 469322,
+  "dated_age_gt0": 440347,
+  "age_ge120": 107093,
+  "age_ge365": 3854,
+  "multi_commit": 89566,
+  "single_commit": 379756,
+  "empty_history": 1473,
+  "path_kind": {
+    "other": 194709,
+    "openspec_archived_delta": 158358,
+    "openspec_living": 75189,
+    "openspec_proposed_delta": 42535,
+    "kiro": 4
+  },
+  "content_join": 468307,
+  "v3_files": 131934,
+  "v4_files": 155743,
+  "change_level_rows": 60811,
+  "pr_rows": 5992,
+  "span_vs_file_gt1d": 5090,
+  "span_vs_file_gt1d_share": 0.01081149969732049
+}

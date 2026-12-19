@@ -1,0 +1,688 @@
+{
+  "metrics": {
+    "decile_alive": {
+      "d1": 0.128787,
+      "d10": 0.402359
+    },
+    "decile_words_median": {
+      "d1": 105,
+      "d10": 2750
+    },
+    "decile_alive90": {
+      "d1": 0.066236,
+      "d10": 0.292143
+    },
+    "decile_alive365": {
+      "d1": 0.123945,
+      "d10": 0.398876
+    },
+    "decile_spearman": 0.915152,
+    "by_tool_alive": {
+      "openspec": [
+        0.069743,
+        0.279418
+      ],
+      "speckit": [
+        0.137232,
+        0.327112
+      ]
+    },
+    "paired_n": 20253,
+    "paired_diff": 0.073268,
+    "paired_ci_low": 0.068937,
+    "paired_ci_high": 0.077553,
+    "paired_changed_share": 0.423345,
+    "paired_changed_diff": 0.173069,
+    "paired_pos_share": 0.322619,
+    "paired_neg_share": 0.100726,
+    "paired_zero_share": 0.576655,
+    "rho_bytes_file_content": 0.93757,
+    "rho_bytes_n_bytes": 0.93757,
+    "rho_bytes": 0.93757,
+    "rho_bytes_n": 468307,
+    "file_content_bytes_eq_n_bytes": true,
+    "partial_rho_v5_alive_given_bytes": 0.012611,
+    "structural_coverage": {
+      "acceptance": 0.060672,
+      "user_scenarios": 0.121057,
+      "success": 0.116174,
+      "edge": 0.104694,
+      "non_goals": 0.032472,
+      "open_questions": 0.029353,
+      "dependencies": 0.072685
+    },
+    "structural_n": 468307,
+    "ears_share": 0.546957,
+    "gherkin_share": 0.668749,
+    "four_sections_share": 0.651784,
+    "template_signature_share": 0.615699,
+    "heading_char_share": 0.054646,
+    "heading_char_share_median": 0.047745,
+    "template_line_char_share": 0.037508,
+    "template_line_char_median": 0.033532,
+    "fill_template_share": 0.006312,
+    "form_share": {
+      "A": 0.393209,
+      "B": 0.458413,
+      "C": 0.148377
+    },
+    "form_words": {
+      "A": 255,
+      "B": 1512
+    },
+    "form_files_C": 15,
+    "archive_ratio_C": 0.403677,
+    "form_tool_top": {
+      "A": "caffeine 46%",
+      "B": "root_bare 36%",
+      "C": "openspec 55%"
+    }
+  },
+  "tables": {
+    "v5_pca": [
+      {
+        "alpha": 0.816195,
+        "v5_1": 0.526772,
+        "v5_2": 0.514143,
+        "v5_3": 0.467402,
+        "v5_4": 0.356427,
+        "v5_5": 0.335654,
+        "n": 468307
+      }
+    ],
+    "decile_table": [
+      {
+        "decile": 1,
+        "n": 47497,
+        "words_min": 1,
+        "words_median": 105,
+        "words_max": 142,
+        "alive": 0.128787,
+        "alive_se": 0.001537,
+        "alive365": 0.123945,
+        "alive90": 0.066236
+      },
+      {
+        "decile": 2,
+        "n": 46315,
+        "words_min": 143,
+        "words_median": 176,
+        "words_max": 208,
+        "alive": 0.115276,
+        "alive_se": 0.001484,
+        "alive365": 0.112901,
+        "alive90": 0.058512
+      },
+      {
+        "decile": 3,
+        "n": 46702,
+        "words_min": 209,
+        "words_median": 242,
+        "words_max": 276,
+        "alive": 0.112907,
+        "alive_se": 0.001464,
+        "alive365": 0.111644,
+        "alive90": 0.069248
+      },
+      {
+        "decile": 4,
+        "n": 46819,
+        "words_min": 277,
+        "words_median": 314,
+        "words_max": 354,
+        "alive": 0.123924,
+        "alive_se": 0.001523,
+        "alive365": 0.122472,
+        "alive90": 0.076443
+      },
+      {
+        "decile": 5,
+        "n": 47097,
+        "words_min": 355,
+        "words_median": 401,
+        "words_max": 452,
+        "alive": 0.139053,
+        "alive_se": 0.001594,
+        "alive365": 0.137036,
+        "alive90": 0.093658
+      },
+      {
+        "decile": 6,
+        "n": 46785,
+        "words_min": 453,
+        "words_median": 513,
+        "words_max": 584,
+        "alive": 0.162317,
+        "alive_se": 0.001705,
+        "alive365": 0.1605,
+        "alive90": 0.116554
+      },
+      {
+        "decile": 7,
+        "n": 46734,
+        "words_min": 585,
+        "words_median": 669,
+        "words_max": 783,
+        "alive": 0.188,
+        "alive_se": 0.001807,
+        "alive365": 0.18601,
+        "alive90": 0.136624
+      },
+      {
+        "decile": 8,
+        "n": 46733,
+        "words_min": 784,
+        "words_median": 934,
+        "words_max": 1137,
+        "alive": 0.239124,
+        "alive_se": 0.001973,
+        "alive365": 0.236599,
+        "alive90": 0.173475
+      },
+      {
+        "decile": 9,
+        "n": 46826,
+        "words_min": 1138,
+        "words_median": 1430,
+        "words_max": 1880,
+        "alive": 0.287212,
+        "alive_se": 0.002091,
+        "alive365": 0.284351,
+        "alive90": 0.204246
+      },
+      {
+        "decile": 10,
+        "n": 46799,
+        "words_min": 1881,
+        "words_median": 2750,
+        "words_max": 48816,
+        "alive": 0.402359,
+        "alive_se": 0.002267,
+        "alive365": 0.398876,
+        "alive90": 0.292143
+      }
+    ],
+    "tool_dose": [
+      {
+        "tool": "openspec",
+        "n_files": 273953,
+        "repos": 8886,
+        "alive_overall": 0.135202,
+        "q1": 0.069743,
+        "q5": 0.279418,
+        "ordinal_q": "0.0697 -> 0.2794",
+        "ordinal_dec": "0.0677 -> 0.3581"
+      },
+      {
+        "tool": "speckit",
+        "n_files": 54421,
+        "repos": 10576,
+        "alive_overall": 0.215101,
+        "q1": 0.137232,
+        "q5": 0.327112,
+        "ordinal_q": "0.1372 -> 0.3271",
+        "ordinal_dec": "0.1218 -> 0.3784"
+      }
+    ],
+    "paired_summary": [
+      {
+        "repos_paired": 20253,
+        "mean_diff": 0.073268,
+        "ci_low": 0.068937,
+        "ci_high": 0.077553,
+        "sd": 0.3093,
+        "changed_share": 0.423345,
+        "changed_diff": 0.173069,
+        "pos_share": 0.322619,
+        "neg_share": 0.100726
+      }
+    ],
+    "paired_robustness": [
+      {
+        "split": "n_words_median(alive=multi)",
+        "repos": 20253,
+        "mean_diff": 0.073268,
+        "changed_share": 0.423345
+      },
+      {
+        "split": "V5_median(alive=multi)",
+        "repos": 20268,
+        "mean_diff": 0.07157,
+        "changed_share": 0.423475
+      },
+      {
+        "split": "n_words_median(alive365)",
+        "repos": 20253,
+        "mean_diff": 0.073084
+      },
+      {
+        "split": "n_words_median(alive90)",
+        "repos": 20253,
+        "mean_diff": 0.050484
+      }
+    ],
+    "rho_bytes": [
+      {
+        "pair": "V5 ~ file_content_bytes",
+        "rho": 0.93757,
+        "n": 468307
+      },
+      {
+        "pair": "V5 ~ n_bytes",
+        "rho": 0.93757,
+        "n": 468307
+      },
+      {
+        "pair": "V5 ~ n_words",
+        "rho": 0.931462,
+        "n": 468307
+      }
+    ],
+    "partial_corr": [
+      {
+        "x": "V5",
+        "y": "alive",
+        "control": "log(file_content_bytes)",
+        "rho_raw": 0.205886,
+        "rho_partial": 0.012611,
+        "n": 468307
+      },
+      {
+        "x": "n_headings",
+        "y": "alive",
+        "control": "log(file_content_bytes)",
+        "rho_raw": 0.171104,
+        "rho_partial": -0.009499,
+        "n": 468307
+      },
+      {
+        "x": "n_list_items",
+        "y": "alive",
+        "control": "log(file_content_bytes)",
+        "rho_raw": 0.165378,
+        "rho_partial": -0.019852,
+        "n": 468307
+      },
+      {
+        "x": "n_code_fences",
+        "y": "alive",
+        "control": "log(file_content_bytes)",
+        "rho_raw": 0.136955,
+        "rho_partial": 0.065667,
+        "n": 468307
+      },
+      {
+        "x": "n_tables",
+        "y": "alive",
+        "control": "log(file_content_bytes)",
+        "rho_raw": 0.145569,
+        "rho_partial": 0.075285,
+        "n": 468307
+      },
+      {
+        "x": "n_checkboxes",
+        "y": "alive",
+        "control": "log(file_content_bytes)",
+        "rho_raw": 0.025184,
+        "rho_partial": -0.007094,
+        "n": 468307
+      },
+      {
+        "x": "V5",
+        "y": "file_content_bytes",
+        "control": "n_headings",
+        "rho_partial": 0.800813,
+        "n": 468307
+      }
+    ],
+    "structural_coverage": [
+      {
+        "feature": "acceptance",
+        "source_col": "has_acceptance_criteria",
+        "share": 0.060672,
+        "n_true": 28413,
+        "n": 468307
+      },
+      {
+        "feature": "user_scenarios",
+        "source_col": "has_user_scenarios",
+        "share": 0.121057,
+        "n_true": 56692,
+        "n": 468307
+      },
+      {
+        "feature": "success",
+        "source_col": "has_success_criteria",
+        "share": 0.116174,
+        "n_true": 54405,
+        "n": 468307
+      },
+      {
+        "feature": "edge",
+        "source_col": "has_edge_cases",
+        "share": 0.104694,
+        "n_true": 49029,
+        "n": 468307
+      },
+      {
+        "feature": "non_goals",
+        "source_col": "has_non_goals",
+        "share": 0.032472,
+        "n_true": 15207,
+        "n": 468307
+      },
+      {
+        "feature": "open_questions",
+        "source_col": "has_open_questions",
+        "share": 0.029353,
+        "n_true": 13746,
+        "n": 468307
+      },
+      {
+        "feature": "dependencies",
+        "source_col": "has_dependencies",
+        "share": 0.072685,
+        "n_true": 34039,
+        "n": 468307
+      }
+    ],
+    "template_lines": [
+      {
+        "n_docs": 93307,
+        "df_threshold": 4665,
+        "n_template_lines": 10,
+        "mean_char_share": 0.037508,
+        "median_char_share": 0.033532,
+        "alt_heading_char_share": 0.054646
+      }
+    ],
+    "template": [
+      {
+        "metric": "four_sections_share",
+        "definition": "proposal 同时含 ## Why/## What Changes/## Capabilities/## Impact",
+        "value": 0.651784,
+        "n": 93307
+      },
+      {
+        "metric": "template_signature_share",
+        "definition": "四节按序 + ### New Capabilities + ### Modified Capabilities（完整模板签名）",
+        "value": 0.615699,
+        "n": 93307
+      },
+      {
+        "metric": "template_line_char_share",
+        "definition": "在 >=5% 的 proposal 中重复出现的行（模板行）字符 / 全文，逐文档平均",
+        "value": 0.037508,
+        "median": 0.033532,
+        "alt_heading_char_share": 0.054646,
+        "n": 93307
+      },
+      {
+        "metric": "fill_template_share",
+        "definition": "正文（去标题）为空的 proposal 占比（骨架未填）",
+        "value": 0.006312,
+        "n": 93307
+      }
+    ],
+    "forms": [
+      {
+        "form": "A",
+        "share": 0.393209,
+        "n_repos": 28512,
+        "median_files": 1,
+        "median_words_file_level": 255,
+        "mean_arch_ratio_repo": 0.01533,
+        "pooled_arch_ratio_files": 0.035161,
+        "top_tool_repo": "caffeine 46%",
+        "file_tool_shares": {
+          "caffeine": 0.3672,
+          "root_bare": 0.12,
+          "openspec": 0.1509
+        }
+      },
+      {
+        "form": "B",
+        "share": 0.458413,
+        "n_repos": 33240,
+        "median_files": 1,
+        "median_words_file_level": 1512,
+        "mean_arch_ratio_repo": 0.004777,
+        "pooled_arch_ratio_files": 0.010509,
+        "top_tool_repo": "root_bare 36%",
+        "file_tool_shares": {
+          "caffeine": 0.0128,
+          "root_bare": 0.2747,
+          "openspec": 0.0493
+        }
+      },
+      {
+        "form": "C",
+        "share": 0.148377,
+        "n_repos": 10759,
+        "median_files": 15,
+        "median_words_file_level": 428,
+        "mean_arch_ratio_repo": 0.248232,
+        "pooled_arch_ratio_files": 0.403677,
+        "top_tool_repo": "openspec 55%",
+        "file_tool_shares": {
+          "caffeine": 0.0,
+          "root_bare": 0.0004,
+          "openspec": 0.6886
+        }
+      }
+    ],
+    "form_rule": [
+      {
+        "form": "C",
+        "rule": "仓库内 spec 文件数 >= 6（多文件变更集）",
+        "n_repos": 10759
+      },
+      {
+        "form": "B",
+        "rule": "其余仓库中 n_words 中位 >= 600（长规格）",
+        "n_repos": 33240
+      },
+      {
+        "form": "A",
+        "rule": "其余仓库中 n_words 中位 < 600（短 stub）",
+        "n_repos": 28512
+      }
+    ],
+    "check_summary": [
+      {
+        "status": "match",
+        "n": 25
+      },
+      {
+        "status": "diverge",
+        "n": 6
+      },
+      {
+        "status": "near",
+        "n": 3
+      }
+    ]
+  },
+  "notes": [
+    "alive 口径：报告正文的“存活/alive”实测 = file_total_commits>=2（出生后至少再被改过一次），不是 master 的 alive90，也不是 365 天窗。三条独立锚点：① 十分位 d1/d10 = 0.1288/0.4024（报告 0.129/0.403）；② has_tasks × alive = 8.43%/32.64%（报告 M4 目标 8.4%/32.7%）；③ has_design × alive = 4.73%/28.36%（报告 M4 目标 4.7%/28.4%）。alive90（>=2 且 age_last<=90）给 0.0662→0.2921，alive365（>=2 且 age_last<=365）给 0.1239→0.3989，二者均作敏感性对照（tables.decile_table / tables.paired_robustness），主指标未采用。",
+    "同工具内剂量反应：报告写“十分位”，但目标值 7.0%→28.0%（openspec）/13.7%→32.8%（speckit）只有“工具内词数五分位 Q1→Q5”能复现（0.0697→0.2794 / 0.1372→0.3271）；工具内十分位是 6.8%→35.8% / 12.2%→37.8%（见 tables.tool_dose.ordinal_dec）。主指标按可复现口径取数。",
+    "同仓库配对：仓库内按 n_words 中位切分，深半区 = n_words >= 中位、浅半区 < 中位，任一侧为空剔除；等权仓库差分均值 = 0.0733，bootstrap(4000 次按仓库重采样) 95%CI = [0.0689, 0.0776]。入样仓库 n = 20253（报告 20,398，差 0.7%）；changed/pos/neg/changed_diff 四个量与报告逐位吻合，说明切分与加权口径一致，n 的微小差异来自“哪些仓库算合格配对”的未知筛选。V5 切分与 alive365/alive90 敏感性见 tables.paired_robustness。",
+    "ρ(V5, 篇幅)：与 file_content_bytes 的 Spearman = 0.93757，报告 0.941（相对差 0.36%，match）；与 n_bytes = 0.93757。master 中 file_content_bytes 与 n_bytes 逐行相同（True），因此两者只能给同一值；0.9376 vs 0.941 的残差来自 V5/PCA 与报告实现细节（09_constructs.json 亦为 0.9376）。",
+    "结构内容覆盖率直接用 data/spec_content_features.parquet（n=468307）的 has_* 均值，与报告 n=468,307 完全一致，7 项 + EARS/Gherkin 全部逐位吻合。",
+    "模板/骨架三项为 proxy：发布数据中 spec 文件无正文（spec_files 只有 file_content_bytes/content_sha），只能用 openspec_artifact_files 的 proposal.md 全文（n=93,307）做可得文本代理。四节齐全 = 同时含 ## Why/## What Changes/## Capabilities/## Impact → 0.651784（报告 0.6517，match）；完整模板签名（四节按序 + 两个 ### 能力子节）→ 0.615699（报告 0.5216，偏高：报告口径可能只要求更弱的签名，但在无 spec 正文下无法进一步逼近）；模板行字符占比 = 在 >=5% 的 proposal 中重复出现的行（模板行）字符/全文（逐文档平均）→ 0.037508（报告 0.0269；若改用全部标题行则为 0.054646；报告应是对 468k spec 正文按模板行计，proposal 语料的标题/模板密度更高，故 proxy 偏高）；填空模板 = 正文（去标题）为空的 proposal → 0.006312（报告 0.0007，量级 0.1% vs 0.07%，同量级但口径更宽）。四项均标 proxy，不应解读为对报告口径的精确复现。",
+    "A/B/C 形态为仓库级可判定规则（不用工具名）：C = 仓库内 spec >= 6 份（多文件变更集）；其余仓库按 n_words 中位 600 词（≈全样本 p55 的整数阈值）分 A（短 stub）/B（长规格）。占比 = 仓库占比 {'A': 0.393209, 'B': 0.458413, 'C': 0.148377}（报告 0.391/0.469/0.139）；文件级中位词数 A=255、B=1512（报告 247/1584）；C 中位份数 15（报告 14）、归档比 0.403677（报告 0.336）；主导工具 {'A': 'caffeine 46%', 'B': 'root_bare 36%', 'C': 'openspec 55%'}（报告 A caffeine 46%、B root_bare 33%、C openspec 79%）。A 的占比/中位词数/主导工具三项与报告很接近，B 近似；C 的归档比与 openspec 占比偏低，说明报告的 C 判据还叠加了“delta 规格/归档纪律”的更严条件，无法从三个原始字段唯一反推，故标 proxy。",
+    "偏相关（控制 log 字节数后）：V5 与 alive 的偏 Spearman = 0.012611（原始 0.205886）；标题/列表/代码块/表格/复选框控制篇幅后的偏相关见 tables.partial_corr —— 用于判断“写得结构化”在篇幅之外是否还有独立信号（答案：几乎全部信号来自篇幅）。"
+  ],
+  "checks": [
+    {
+      "target": "0.129",
+      "computed": "0.128787",
+      "status": "match"
+    },
+    {
+      "target": "0.403",
+      "computed": "0.402359",
+      "status": "match"
+    },
+    {
+      "target": "0.07",
+      "computed": "0.069743",
+      "status": "match"
+    },
+    {
+      "target": "0.28",
+      "computed": "0.279418",
+      "status": "match"
+    },
+    {
+      "target": "0.137",
+      "computed": "0.137232",
+      "status": "match"
+    },
+    {
+      "target": "0.328",
+      "computed": "0.327112",
+      "status": "match"
+    },
+    {
+      "target": "0.0733",
+      "computed": "0.073268",
+      "status": "match"
+    },
+    {
+      "target": "0.0689",
+      "computed": "0.068937",
+      "status": "match"
+    },
+    {
+      "target": "0.0776",
+      "computed": "0.077553",
+      "status": "match"
+    },
+    {
+      "target": "0.423",
+      "computed": "0.423345",
+      "status": "match"
+    },
+    {
+      "target": "0.173",
+      "computed": "0.173069",
+      "status": "match"
+    },
+    {
+      "target": "0.322",
+      "computed": "0.322619",
+      "status": "match"
+    },
+    {
+      "target": "0.101",
+      "computed": "0.100726",
+      "status": "match"
+    },
+    {
+      "target": "0.941",
+      "computed": "0.93757",
+      "status": "match"
+    },
+    {
+      "target": "0.0607",
+      "computed": "0.060672",
+      "status": "match"
+    },
+    {
+      "target": "0.1211",
+      "computed": "0.121057",
+      "status": "match"
+    },
+    {
+      "target": "0.1162",
+      "computed": "0.116174",
+      "status": "match"
+    },
+    {
+      "target": "0.1047",
+      "computed": "0.104694",
+      "status": "match"
+    },
+    {
+      "target": "0.0325",
+      "computed": "0.032472",
+      "status": "match"
+    },
+    {
+      "target": "0.0294",
+      "computed": "0.029353",
+      "status": "match"
+    },
+    {
+      "target": "0.0727",
+      "computed": "0.072685",
+      "status": "match"
+    },
+    {
+      "target": "0.547",
+      "computed": "0.546957",
+      "status": "match"
+    },
+    {
+      "target": "0.6687",
+      "computed": "0.668749",
+      "status": "match"
+    },
+    {
+      "target": "0.5216",
+      "computed": "0.615699",
+      "status": "diverge"
+    },
+    {
+      "target": "0.6517",
+      "computed": "0.651784",
+      "status": "match"
+    },
+    {
+      "target": "0.0269",
+      "computed": "0.037508",
+      "status": "diverge"
+    },
+    {
+      "target": "0.0007",
+      "computed": "0.006312",
+      "status": "diverge"
+    },
+    {
+      "target": "0.391",
+      "computed": "0.393209",
+      "status": "match"
+    },
+    {
+      "target": "0.469",
+      "computed": "0.458413",
+      "status": "near"
+    },
+    {
+      "target": "0.139",
+      "computed": "0.148377",
+      "status": "diverge"
+    },
+    {
+      "target": "247",
+      "computed": "255",
+      "status": "near"
+    },
+    {
+      "target": "1584",
+      "computed": "1512",
+      "status": "near"
+    },
+    {
+      "target": "14",
+      "computed": "15",
+      "status": "diverge"
+    },
+    {
+      "target": "0.336",
+      "computed": "0.403677",
+      "status": "diverge"
+    }
+  ]
+}

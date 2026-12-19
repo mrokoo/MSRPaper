@@ -1,0 +1,454 @@
+{
+  "metrics": {
+    "pr_n": 5992,
+    "pr_repos": 581,
+    "purity": {
+      "mixed": 0.8112,
+      "pure_spec": 0.1879,
+      "pure_code": 0.0008
+    },
+    "coupling": 0.8119,
+    "coupling_single_author": 0.7606,
+    "coupling_multi_author": 0.8809,
+    "merge_minutes": {
+      "pure_spec": 9.82,
+      "mixed": 87.37
+    },
+    "rename_share": 0.4399,
+    "tool_renamed": {
+      "openspec": 0.1929,
+      "speckit": 0.0363
+    },
+    "eta2_coupling": {
+      "tool": 0.0325,
+      "repo": 0.4273
+    },
+    "openspec_vs_speckit": {
+      "OR": 1.1689,
+      "cliff_delta": 0.0228,
+      "merge_delta": 0.0157,
+      "merge_p": 0.3453
+    },
+    "icc_commits": 0.4817,
+    "between_repo_var": 0.562,
+    "top1pct_commits": 0.3588
+  },
+  "tables": {
+    "purity_by_tool": [
+      {
+        "tool": "openspec",
+        "n": 3849,
+        "mixed": 0.8324,
+        "pure_spec": 0.1668,
+        "pure_code": 0.0008,
+        "coupling_has_spec": 0.8331
+      },
+      {
+        "tool": "speckit",
+        "n": 1740,
+        "mixed": 0.8098,
+        "pure_spec": 0.1897,
+        "pure_code": 0.0006,
+        "coupling_has_spec": 0.8102
+      },
+      {
+        "tool": "moai",
+        "n": 187,
+        "mixed": 0.4385,
+        "pure_spec": 0.5615,
+        "pure_code": 0.0,
+        "coupling_has_spec": 0.4385
+      },
+      {
+        "tool": "claude_code",
+        "n": 95,
+        "mixed": 0.7263,
+        "pure_spec": 0.2632,
+        "pure_code": 0.0105,
+        "coupling_has_spec": 0.734
+      },
+      {
+        "tool": "conductor",
+        "n": 83,
+        "mixed": 0.7349,
+        "pure_spec": 0.2651,
+        "pure_code": 0.0,
+        "coupling_has_spec": 0.7349
+      },
+      {
+        "tool": "codex",
+        "n": 15,
+        "mixed": 1.0,
+        "pure_spec": 0.0,
+        "pure_code": 0.0,
+        "coupling_has_spec": 1.0
+      },
+      {
+        "tool": "trae",
+        "n": 11,
+        "mixed": 0.9091,
+        "pure_spec": 0.0909,
+        "pure_code": 0.0,
+        "coupling_has_spec": 0.9091
+      },
+      {
+        "tool": "agent_os",
+        "n": 7,
+        "mixed": 0.8571,
+        "pure_spec": 0.1429,
+        "pure_code": 0.0,
+        "coupling_has_spec": 0.8571
+      },
+      {
+        "tool": "opencode",
+        "n": 3,
+        "mixed": 1.0,
+        "pure_spec": 0.0,
+        "pure_code": 0.0,
+        "coupling_has_spec": 1.0
+      },
+      {
+        "tool": "cursor",
+        "n": 2,
+        "mixed": 1.0,
+        "pure_spec": 0.0,
+        "pure_code": 0.0,
+        "coupling_has_spec": 1.0
+      }
+    ],
+    "merge_minutes_stats": [
+      {
+        "class": "pure_spec",
+        "n": 1126,
+        "median_min": 9.82,
+        "median_h": 0.164,
+        "mean_min": 1246.2,
+        "mean_h": 20.77,
+        "p75_min": 99.0,
+        "p90_min": 1441.2,
+        "share_lt_1h": 0.6963,
+        "share_lt_10min": 0.5036
+      },
+      {
+        "class": "mixed",
+        "n": 4861,
+        "median_min": 87.37,
+        "median_h": 1.456,
+        "mean_min": 2971.8,
+        "mean_h": 49.53,
+        "p75_min": 1021.5,
+        "p90_min": 5525.0,
+        "share_lt_1h": 0.4462,
+        "share_lt_10min": 0.2263
+      },
+      {
+        "class": "pure_code",
+        "n": 5,
+        "median_min": 128.23,
+        "median_h": 2.137,
+        "mean_min": 2285.3,
+        "mean_h": 38.09,
+        "p75_min": 1559.9,
+        "p90_min": 6444.1,
+        "share_lt_1h": 0.4,
+        "share_lt_10min": 0.2
+      }
+    ],
+    "coupling_by_repo_authors": [
+      {
+        "group": "single_author_repo",
+        "repos": 476,
+        "prs": 3434,
+        "coupling": 0.7606
+      },
+      {
+        "group": "multi_author_repo",
+        "repos": 105,
+        "prs": 2553,
+        "coupling": 0.8809
+      }
+    ],
+    "rename_definitions": [
+      {
+        "definition": "change_status == 'renamed' / is_specdir",
+        "value": 0.1461,
+        "n": 87237
+      },
+      {
+        "definition": "path contains 'archive' / is_specdir",
+        "value": 0.4399,
+        "n": 87237
+      },
+      {
+        "definition": "renamed & archive / is_specdir",
+        "value": 0.1323,
+        "n": 87237
+      },
+      {
+        "definition": "archive / renamed",
+        "value": 0.9058,
+        "n": 12744
+      }
+    ],
+    "tool_rename": [
+      {
+        "tool": "openspec",
+        "n_specdir_files": 60352,
+        "rename_share": 0.1929,
+        "archive_share": 0.625
+      },
+      {
+        "tool": "speckit",
+        "n_specdir_files": 21805,
+        "rename_share": 0.0363,
+        "archive_share": 0.0033
+      }
+    ],
+    "eta2_coupling": [
+      {
+        "grouping": "tool",
+        "eta2_has_spec": 0.0325,
+        "eta2_all_prs": 0.0324,
+        "n_groups": 10
+      },
+      {
+        "grouping": "repo_name",
+        "eta2_has_spec": 0.4273,
+        "eta2_all_prs": 0.4265,
+        "n_groups": 581
+      }
+    ],
+    "openspec_speckit_crosstab": [
+      {
+        "tool": "openspec",
+        "coupled": 3204,
+        "not_coupled": 642,
+        "rate": 0.8331
+      },
+      {
+        "tool": "speckit",
+        "coupled": 1409,
+        "not_coupled": 330,
+        "rate": 0.8102
+      }
+    ],
+    "cliff_scan": [
+      {
+        "var": "mixed2",
+        "delta": 0.0228,
+        "tie_share": 0.7067,
+        "somers_d": 0.0779
+      },
+      {
+        "var": "n_code_files",
+        "delta": -0.0674,
+        "tie_share": 0.0492,
+        "somers_d": -0.0709
+      },
+      {
+        "var": "n_code_outside",
+        "delta": -0.0465,
+        "tie_share": 0.0516,
+        "somers_d": -0.049
+      },
+      {
+        "var": "n_specdir_files",
+        "delta": -0.0786,
+        "tie_share": 0.0565,
+        "somers_d": -0.0833
+      },
+      {
+        "var": "n_files",
+        "delta": -0.1528,
+        "tie_share": 0.0151,
+        "somers_d": -0.1551
+      },
+      {
+        "var": "n_spec_files",
+        "delta": 0.6676,
+        "tie_share": 0.2014,
+        "somers_d": 0.836
+      },
+      {
+        "var": "additions",
+        "delta": -0.3009,
+        "tie_share": 0.0002,
+        "somers_d": -0.301
+      },
+      {
+        "var": "deletions",
+        "delta": -0.0302,
+        "tie_share": 0.013,
+        "somers_d": -0.0306
+      },
+      {
+        "var": "merge_min",
+        "delta": 0.0157,
+        "tie_share": 0.0005,
+        "somers_d": 0.0158
+      },
+      {
+        "var": "n_md_files",
+        "delta": -0.2762,
+        "tie_share": 0.1668,
+        "somers_d": -0.3316
+      }
+    ],
+    "icc": [
+      {
+        "variant": "H (commits>0) raw",
+        "n": 469322,
+        "n_repos": 72844,
+        "icc1": 0.742,
+        "between_var": 0.782
+      },
+      {
+        "variant": "H log1p(commits)",
+        "n": 469322,
+        "n_repos": 72844,
+        "icc1": 0.4817,
+        "between_var": 0.562
+      },
+      {
+        "variant": "ALL log1p(commits)",
+        "n": 470795,
+        "n_repos": 73031,
+        "icc1": 0.4898,
+        "between_var": 0.5688
+      }
+    ]
+  },
+  "notes": [
+    "分母口径：纯度 4861/1126/5 均除以全部 5992 个 PR；coupling=4861/5987=0.8119 只除以“含 spec 的 PR”（5 个不含 spec 的纯代码 PR 被排除）。纯 spec 分母若改用“含 spec 的 PR”，则为 0.188/0.999=0.1882，与报告的 18.8% 同值。",
+    "关键口径：报告用 n_code_outside>0（spec 目录**之外**的代码文件）定义 has_code。pr_level.parquet 自带的 has_code/coupled/pure_spec 用 n_code_files>0（含 spec 目录内的代码文件），会得 81.7%/18.2%/0.08%、coupling 81.7%、eta2(repo) 0.4265 —— 差 33 个 PR（0.55pp）。本模块统一用 n_code_outside：与 pr_level.has_spec 一致 5992/5992、has_code 一致 5959/5992。",
+    "rename_share：报告的 44.0% 不是 GitHub change_status='renamed' 的占比（字面值 0.1461，is_specdir 口径），而是 pr_files 中 is_specdir 且路径含 archive/ 的占比 0.4399（归档簿记口径，含被记录为 add+remove 的归档移动）。佐证：改名文件里 90.6% 位于 archive/ 路径，但 archive/ 下只有 30.1% 被标 renamed（其余被拆成 added/removed），所以字面 rename 率只有 14.6%，无法达到 44%。两种口径都在 tables.rename_definitions 里给出。",
+    "tool_renamed 的 openspec/speckit 数值（0.1929/0.0363）确为字面 renamed 份额，分母是该工具的 spec 目录改动文件数（60352/21805）—— 与报告 19.3%/3.6% 精确一致。顺带：archive 路径占比 openspec=0.6250 vs speckit=0.0033，说明 44% 的差异全部来自 openspec 的归档纪律。",
+    "合并时长：报告用的是**中位数**。纯 spec 中位 9.82 分钟 vs 混合 87.37 分钟（1.46h，比值 8.9×≈报告“快 9 倍”）。均值则完全不可比且被长尾主导：纯 spec 均值 1246 分钟（20.8h）vs 混合 2972 分钟（49.5h），最慢 PR 达 44 万分钟（约 1 年），所以报告口径为稳健中位数。",
+    "merge_minutes.mixed 我算 87.37 分钟（1.456h），报告 88.2 分钟（1.47h），相对差 0.94%（在 1% 内，判 match）。若改用 n_code_files 口径的 mixed 分组中位为 86.56 分钟，偏离更大，佐证 n_code_outside 才是报告口径。",
+    "eta2：y=coupled(0/1)、样本=含 spec 的 PR(n=5987)，tool 单因素 η²=0.0325、repo 单因素 η²=0.4273；用全部 5992 个 PR 时为 0.0324/0.4265，几乎不变。仓库解释力是工具的 13 倍，支持“与工具无关”的结论。",
+    "openspec_vs_speckit：2×2 为 openspec 3204/642、speckit 1409/330，OR=1.1689。同一张表的 Cliff's δ 必然等于 p₁−p₂=+0.0228（二值变量下 δ 就是风险差），报告写 0.070，是其 3 倍；在 2×2 里 OR=1.17 与 δ=0.070 数学上不相容（OR=1.17 且边际 ~0.82 时 δ 上限约 0.03）。我按实算报 0.023，并保留结论“可忽略”（|δ|<0.147 全部属 negligible）。最接近 0.070 的同工具对比变量是每 PR 代码文件数 δ=0.067 与 spec 目录文件数 δ=0.079，都是“体量”而非“耦合”，故不改口径。",
+    "merge_p：自实现 Mann-Whitney U（平均秩 + 并列方差校正 + 连续性校正）U=3396751, z=0.944, p=0.3453（scipy 复核 p=0.34534561405117326）；报告 0.32，相对差 7.9%，判 near。p 值对并列/连续性处理不敏感（0.345~0.356 区间），差异更可能来自报告侧的样本微调，不影响“无差异”结论。",
+    "ICC：报告的 0.482 与 56% 只有在 log1p(file_total_commits) 上才能复现（ICC=0.4817, 仓库间 η²=0.5620）。原始提交数是重尾（前 1% 仓库占 0.3588 的提交），raw 尺度下 ICC=0.7420、η²=0.7820，说明报告对提交数做了对数变换但未写明。ICC(1) < η² 符合预期（ICC 按组大小不均做了惩罚）。样本用 H（commits>0, n=469322, repos=72844)；含 1,473 个零提交文件时 ICC=0.4898、η²=0.5688。",
+    "top1pct_commits：按仓库汇总 file_total_commits 降序，取前 1%（728/72844 个仓库）= 0.3588。",
+    "单/多作者仓库：用仓库内 distinct PR 作者（author_login）判定，≤1 为单作者（476 仓 / 3,434 个含 spec PR），>1 为多作者（105 仓 / 2,553 个）。用 master_files 的 n_authors 判定会得 0.775/0.879（偏 0.015），故报告口径应为 PR 作者而非提交作者。",
+    "边界：pull_requests 只覆盖 581 个仓库（占 73,031 的 0.8%）且 is_merged 全为 1，所有 PR 结论只代表“有 PR 记录且会被合并”的活跃仓库（REPORT §6.3 已声明）。另：merge_minutes 用 merged_at − created_at，与 closed_at − created_at 在本数据上完全相同（closed_at ≡ merged_at）。",
+    "表间一致性：pr_files 明细中 is_specdir=1 的文件改动 87,237 行，而 pr_level.pf_n_specdir 求和为 87,698（+461，0.5%）；但 renamed 计数两表完全一致（12,744），且 5,992 个 (tool,repo,pr) 键两边完全对齐。本模块的 rename/archive 指标一律以 pr_files 明细为准，未使用 pr_level 的聚合列。"
+  ],
+  "checks": [
+    {
+      "target": "pr_n=5992",
+      "computed": "5992",
+      "status": "match"
+    },
+    {
+      "target": "pr_repos=581",
+      "computed": "581",
+      "status": "match"
+    },
+    {
+      "target": "purity.mixed=0.811",
+      "computed": "0.8112",
+      "status": "match"
+    },
+    {
+      "target": "purity.pure_spec=0.188",
+      "computed": "0.1879",
+      "status": "match"
+    },
+    {
+      "target": "purity.pure_code=0.0008",
+      "computed": "0.0008",
+      "status": "match"
+    },
+    {
+      "target": "coupling=0.812",
+      "computed": "0.8119",
+      "status": "match"
+    },
+    {
+      "target": "coupling_single_author=0.760",
+      "computed": "0.7606",
+      "status": "match"
+    },
+    {
+      "target": "coupling_multi_author=0.881",
+      "computed": "0.8809",
+      "status": "match"
+    },
+    {
+      "target": "merge_minutes.pure_spec=9.8",
+      "computed": "9.82",
+      "status": "match"
+    },
+    {
+      "target": "merge_minutes.mixed=88.2 (1.47h)",
+      "computed": "87.37 min (1.46h)",
+      "status": "match"
+    },
+    {
+      "target": "rename_share=0.440（archive/ 簿记口径）",
+      "computed": "0.4399",
+      "status": "match"
+    },
+    {
+      "target": "rename_share=0.440（字面 change_status=renamed 口径）",
+      "computed": "0.1461",
+      "status": "diverge"
+    },
+    {
+      "target": "tool_renamed.openspec=0.193",
+      "computed": "0.1929",
+      "status": "match"
+    },
+    {
+      "target": "tool_renamed.speckit=0.036",
+      "computed": "0.0363",
+      "status": "match"
+    },
+    {
+      "target": "eta2_coupling.tool=0.032",
+      "computed": "0.0325",
+      "status": "match"
+    },
+    {
+      "target": "eta2_coupling.repo=0.427",
+      "computed": "0.4273",
+      "status": "match"
+    },
+    {
+      "target": "openspec_vs_speckit.OR=1.17",
+      "computed": "1.1689",
+      "status": "match"
+    },
+    {
+      "target": "openspec_vs_speckit.cliff_delta=0.070",
+      "computed": "0.0228",
+      "status": "diverge"
+    },
+    {
+      "target": "openspec_vs_speckit.merge_delta=0.016",
+      "computed": "0.0157",
+      "status": "match"
+    },
+    {
+      "target": "openspec_vs_speckit.merge_p=0.32",
+      "computed": "0.3453",
+      "status": "near"
+    },
+    {
+      "target": "icc_commits=0.482",
+      "computed": "0.4817",
+      "status": "match"
+    },
+    {
+      "target": "between_repo_var=0.56（报告写作整数百分比 56%）",
+      "computed": "0.5620",
+      "status": "match"
+    },
+    {
+      "target": "top1pct_commits=0.359",
+      "computed": "0.3588",
+      "status": "match"
+    }
+  ]
+}

@@ -1,0 +1,846 @@
+{
+  "metrics": {
+    "write_once": 0.806627,
+    "light": 0.154628,
+    "heavy": 0.035616,
+    "single_by_birth_year": {
+      "2024": 0.6456400742115028,
+      "2025": 0.7780715142265344,
+      "2026": 0.8124186509455631
+    },
+    "mature_n": 3854,
+    "mature_single_share": 0.601194,
+    "born_2026_share": 0.9155,
+    "followup_lt90_share": 0.630635,
+    "km_n": 440347,
+    "km_S1": 0.906392,
+    "km_S30": 0.824584,
+    "km_S90": 0.802276,
+    "km_S365": 0.77822,
+    "hazard_first_day": 100.959656,
+    "hazard_1_7": 9.316645,
+    "hazard_7_30": 1.771727,
+    "hazard_30_90": 0.485071,
+    "hazard_90_180": 0.162266,
+    "hazard_180_365": 0.081753,
+    "complete_cohort_n": 172422,
+    "complete_cohort_rate": 0.218133,
+    "naive_multi_share": 0.190244,
+    "second_within_24h": 0.501016,
+    "second_within_1h": 0.190608,
+    "pred_n": 66287,
+    "pred_positive_rate": 0.082973,
+    "auc_w0": 0.707091,
+    "auc_authors": 0.748039,
+    "auc_content": 0.80486,
+    "auc_repo": 0.855743,
+    "gradient_rates": {
+      "1": 0.044667536855036855,
+      "2": 0.14019091038609488,
+      "3-4": 0.26386060194614164,
+      "5+": 0.37159462404649474
+    },
+    "merge_commit_share": 0.004041,
+    "only_merge_share": 0.001492,
+    "deep_repos": 282,
+    "deep_files": 11001,
+    "deep_single_share": 0.707663,
+    "deep20_repos": 1125,
+    "deep20_single_share": 0.748285,
+    "count_match": 469320,
+    "growth_2026_06": 99088,
+    "growth_2024_monthly": 134.75
+  },
+  "tables": {
+    "km_curve": [
+      [
+        0,
+        1.0
+      ],
+      [
+        1,
+        0.906392
+      ],
+      [
+        7,
+        0.857724
+      ],
+      [
+        30,
+        0.824584
+      ],
+      [
+        90,
+        0.802276
+      ],
+      [
+        180,
+        0.791886
+      ],
+      [
+        365,
+        0.77822
+      ]
+    ],
+    "km_survival_table": [
+      {
+        "t_days": 0,
+        "n_at_risk": 440347,
+        "n_events_upto": 0,
+        "S": 1.0
+      },
+      {
+        "t_days": 1,
+        "n_at_risk": 396502,
+        "n_events_upto": 41160,
+        "S": 0.906392
+      },
+      {
+        "t_days": 7,
+        "n_at_risk": 358831,
+        "n_events_upto": 62111,
+        "S": 0.857724
+      },
+      {
+        "t_days": 30,
+        "n_at_risk": 279351,
+        "n_events_upto": 75033,
+        "S": 0.824584
+      },
+      {
+        "t_days": 90,
+        "n_at_risk": 134812,
+        "n_events_upto": 80920,
+        "S": 0.802276
+      },
+      {
+        "t_days": 180,
+        "n_at_risk": 30336,
+        "n_events_upto": 81931,
+        "S": 0.791886
+      },
+      {
+        "t_days": 365,
+        "n_at_risk": 2397,
+        "n_events_upto": 82077,
+        "S": 0.77822
+      }
+    ],
+    "km_cross_check_common": [
+      {
+        "horizon": 1,
+        "own": 0.906392,
+        "common": 0.906392
+      },
+      {
+        "horizon": 30,
+        "own": 0.824584,
+        "common": 0.824584
+      },
+      {
+        "horizon": 90,
+        "own": 0.802276,
+        "common": 0.802276
+      },
+      {
+        "horizon": 365,
+        "own": 0.77822,
+        "common": 0.77822
+      }
+    ],
+    "hazard": [
+      {
+        "window": "[0,1)",
+        "events": 41108,
+        "person_days": 407172.5461226852,
+        "rate_per_1k": 100.95965553535564
+      },
+      {
+        "window": "[1,7)",
+        "events": 20951,
+        "person_days": 2248770.9814351853,
+        "rate_per_1k": 9.316644590739466
+      },
+      {
+        "window": "[7,30)",
+        "events": 12922,
+        "person_days": 7293449.193993055,
+        "rate_per_1k": 1.7717268820687289
+      },
+      {
+        "window": "[30,90)",
+        "events": 5887,
+        "person_days": 12136375.983738426,
+        "rate_per_1k": 0.4850706675442498
+      },
+      {
+        "window": "[90,180)",
+        "events": 1011,
+        "person_days": 6230506.647939815,
+        "rate_per_1k": 0.16226609762695593
+      },
+      {
+        "window": "[180,365)",
+        "events": 146,
+        "person_days": 1785877.7873611113,
+        "rate_per_1k": 0.08175251466436334
+      }
+    ],
+    "hazard_alt_conventions": [
+      {
+        "convention": "person_time_to_age",
+        "rates": [
+          93.654,
+          8.154,
+          1.478,
+          0.388,
+          0.126,
+          0.06
+        ]
+      },
+      {
+        "convention": "at_risk_start_x_width",
+        "rates": [
+          93.354,
+          8.807,
+          1.566,
+          0.351,
+          0.083,
+          0.026
+        ]
+      },
+      {
+        "convention": "km_log_hazard",
+        "rates": [
+          98.087,
+          9.196,
+          1.713,
+          0.457,
+          0.145,
+          0.094
+        ]
+      }
+    ],
+    "write_once_variants": [
+      {
+        "denominator": "ALL(470795), write_once=c==1",
+        "write_once": 0.8066,
+        "light": 0.1546,
+        "heavy": 0.0356
+      },
+      {
+        "denominator": "ALL(470795), write_once=c<=1",
+        "write_once": 0.8098,
+        "light": 0.1546,
+        "heavy": 0.0356
+      },
+      {
+        "denominator": "H(469322), write_once=c==1",
+        "write_once": 0.8092,
+        "light": 0.1551,
+        "heavy": 0.0357
+      }
+    ],
+    "single_by_birth_year": [
+      {
+        "year": "2024",
+        "n": 1617,
+        "single_share": 0.6456
+      },
+      {
+        "year": "2025",
+        "n": 36692,
+        "single_share": 0.7781
+      },
+      {
+        "year": "2026",
+        "n": 431013,
+        "single_share": 0.8124
+      }
+    ],
+    "auc_ladder": [
+      {
+        "step": "w0_only",
+        "n_features": 2,
+        "auc_mean": 0.7071,
+        "auc_pooled_oof": 0.686,
+        "auc_folds": [
+          0.7164,
+          0.6957,
+          0.7437,
+          0.6726,
+          0.7071
+        ]
+      },
+      {
+        "step": "authors_msg",
+        "n_features": 10,
+        "auc_mean": 0.748,
+        "auc_pooled_oof": 0.7434,
+        "auc_folds": [
+          0.7637,
+          0.6994,
+          0.7935,
+          0.7336,
+          0.75
+        ]
+      },
+      {
+        "step": "content",
+        "n_features": 34,
+        "auc_mean": 0.8049,
+        "auc_pooled_oof": 0.797,
+        "auc_folds": [
+          0.8396,
+          0.788,
+          0.7839,
+          0.8027,
+          0.8102
+        ]
+      },
+      {
+        "step": "repo_context",
+        "n_features": 71,
+        "auc_mean": 0.8557,
+        "auc_pooled_oof": 0.8601,
+        "auc_folds": [
+          0.835,
+          0.8467,
+          0.916,
+          0.8557,
+          0.8253
+        ]
+      }
+    ],
+    "prediction_features": {
+      "w0_only": 2,
+      "authors_msg": 10,
+      "content": 34,
+      "repo_context": 71
+    },
+    "cohort_sensitivity": [
+      {
+        "subset": "all cohort",
+        "n": 66287,
+        "auc_w0": 0.7071,
+        "auc_repo": 0.8557
+      },
+      {
+        "subset": "master_files only",
+        "n": 59582,
+        "auc_w0": 0.7012,
+        "auc_repo": 0.852
+      }
+    ],
+    "gradient_rates": [
+      {
+        "w0_commits": "1",
+        "n": 52096,
+        "reedit_rate": 0.0447
+      },
+      {
+        "w0_commits": "2",
+        "n": 7019,
+        "reedit_rate": 0.1402
+      },
+      {
+        "w0_commits": "3-4",
+        "n": 4419,
+        "reedit_rate": 0.2639
+      },
+      {
+        "w0_commits": "5+",
+        "n": 2753,
+        "reedit_rate": 0.3716
+      }
+    ],
+    "deep_repos": [
+      {
+        "min_commits": 20,
+        "repos": 1125,
+        "files_in_repos": 45770,
+        "single_share": 0.7482849027747432,
+        "other_files": 44388,
+        "other_single_share": 0.7715824096602686
+      },
+      {
+        "min_commits": 50,
+        "repos": 282,
+        "files_in_repos": 11001,
+        "single_share": 0.7076629397327515,
+        "other_files": 10685,
+        "other_single_share": 0.728591483387927
+      }
+    ],
+    "growth_monthly": [
+      {
+        "month": "2024-01",
+        "new_files": 98
+      },
+      {
+        "month": "2024-02",
+        "new_files": 102
+      },
+      {
+        "month": "2024-03",
+        "new_files": 100
+      },
+      {
+        "month": "2024-04",
+        "new_files": 102
+      },
+      {
+        "month": "2024-05",
+        "new_files": 109
+      },
+      {
+        "month": "2024-06",
+        "new_files": 333
+      },
+      {
+        "month": "2024-07",
+        "new_files": 113
+      },
+      {
+        "month": "2024-08",
+        "new_files": 123
+      },
+      {
+        "month": "2024-09",
+        "new_files": 117
+      },
+      {
+        "month": "2024-10",
+        "new_files": 165
+      },
+      {
+        "month": "2024-11",
+        "new_files": 126
+      },
+      {
+        "month": "2024-12",
+        "new_files": 129
+      },
+      {
+        "month": "2025-01",
+        "new_files": 155
+      },
+      {
+        "month": "2025-02",
+        "new_files": 193
+      },
+      {
+        "month": "2025-03",
+        "new_files": 329
+      },
+      {
+        "month": "2025-04",
+        "new_files": 293
+      },
+      {
+        "month": "2025-05",
+        "new_files": 730
+      },
+      {
+        "month": "2025-06",
+        "new_files": 537
+      },
+      {
+        "month": "2025-07",
+        "new_files": 524
+      },
+      {
+        "month": "2025-08",
+        "new_files": 1076
+      },
+      {
+        "month": "2025-09",
+        "new_files": 2391
+      },
+      {
+        "month": "2025-10",
+        "new_files": 7123
+      },
+      {
+        "month": "2025-11",
+        "new_files": 9921
+      },
+      {
+        "month": "2025-12",
+        "new_files": 13420
+      },
+      {
+        "month": "2026-01",
+        "new_files": 21273
+      },
+      {
+        "month": "2026-02",
+        "new_files": 44117
+      },
+      {
+        "month": "2026-03",
+        "new_files": 66478
+      },
+      {
+        "month": "2026-04",
+        "new_files": 76926
+      },
+      {
+        "month": "2026-05",
+        "new_files": 94156
+      },
+      {
+        "month": "2026-06",
+        "new_files": 99088
+      },
+      {
+        "month": "2026-07",
+        "new_files": 28975
+      }
+    ],
+    "count_match": [
+      {
+        "match": 469320,
+        "total": 469322,
+        "mismatch": 2,
+        "missing_rebuild": 0
+      }
+    ],
+    "merge_artifacts": [
+      {
+        "denominator": "commit-file links",
+        "value": 0.00404
+      },
+      {
+        "denominator": "files(476027), all commits merge",
+        "value": 0.00149
+      },
+      {
+        "denominator": "H(469322), all commits merge",
+        "value": 0.00149
+      },
+      {
+        "denominator": "files, only_merge count",
+        "value": 710
+      }
+    ],
+    "cohort_numbers": [
+      {
+        "key": "ALL",
+        "value": 470795
+      },
+      {
+        "key": "H",
+        "value": 469322
+      },
+      {
+        "key": "D",
+        "value": 440347
+      },
+      {
+        "key": "age>=90",
+        "value": 172422
+      },
+      {
+        "key": "age>=120",
+        "value": 107093
+      },
+      {
+        "key": "age>=365",
+        "value": 3854
+      },
+      {
+        "key": "complete_cohort_rate_N90ge2",
+        "value": 0.2181
+      },
+      {
+        "key": "complete_cohort_rate_multi_lifetime",
+        "value": 0.2274
+      },
+      {
+        "key": "complete_cohort_rate_km90",
+        "value": 0.1977
+      },
+      {
+        "key": "complete_cohort_event90_by_age",
+        "value": 0.2181
+      },
+      {
+        "key": "km_events_total",
+        "value": 82153
+      },
+      {
+        "key": "t2_after_Tsnap_censored",
+        "value": 3565
+      },
+      {
+        "key": "followup_lt90_share_D",
+        "value": 0.6084
+      },
+      {
+        "key": "naive_multi_n",
+        "value": 89566
+      },
+      {
+        "key": "events_2nd_commit_D",
+        "value": 82153
+      },
+      {
+        "key": "t2_missing_in_D",
+        "value": 358194
+      },
+      {
+        "key": "D_without_commit_rows",
+        "value": 0
+      }
+    ]
+  },
+  "notes": [
+    "样本口径：ALL=470795, H(file_total_commits>0)=469322, D(age>0)=440347。write-once/light/heavy 主口径用 ALL 作分母（报告 §3.1 写 n=470,795）：0.8066/0.1546/0.0356；三者合计 0.9969，缺的 0.0031 是 1,473 个无提交历史文件。若改分母为 H，则 0.8092/0.1551/0.0357；若把无历史文件算作 write-once（file_total_commits<=1），ALL 分母下 = 0.8098，这是唯一能四舍五入到报告 0.810 的口径，但违反 SPEC §1 的严格定义。三种口径都在容差内。",
+    "KM 生存分析：风险集 = master 主表宇宙里 age>0 的 D=440,347 个文件（不用 commit 表的 476,027 个，那里多出 6,705 个不在 spec_files 的孤儿文件）。事件=第二次提交（spec_file_commits 按 file_url_sha16 分组、commit_sha 去重、剔除 2032 脏时间戳后按 authored_at 排序取第 2 条），时间=t2-t1（天）；**第二次提交必须发生在 t2 <= Tsnap 才算事件**，落在 Tsnap 之后（仍在 Tcut 内）的按 age 在 Tsnap 删失，无第二提交同样按 age 删失。自实现 KM（np.unique+reduceat 乘积限估计），与 common.km_curve 交叉校验一致（差 <1e-5）。t1 重建值与 file_first_commit_at 完全一致（逐文件最大差 <1e-4 天）。km_n=440347=D，事件数 82153，因 t2>Tsnap 而改判删失的文件 3565 个。",
+    "KM 复现结果：S1/S30/S90/S365 = 0.9064/0.8246/0.8023/0.7782 vs 报告 0.906/0.825/0.802/0.778，四点在 ±0.0005 内精确复现。早先版本把 t2>Tsnap 的第二提交也计为事件（事件数 85,718 而非 82,153），导致 S30/S90/S365 偏低 0.6~1.8pp；修正宇宙/删失口径后该差异消失。同理 second_within_24h/1h 的分母也必须是 t2<=Tsnap 的事件集合。",
+    "风险率用人-时法（common.hazard_table 口径：事件窗口左开右闭 (lo,hi]，人-时=Σ clip(clip(t,lo,hi)-lo,0)，单位每 1,000 文件日），窗口 ['[0,1)', '[1,7)', '[7,30)', '[30,90)', '[90,180)', '[180,365)']。六窗全部精确命中报告：我们 100.96/9.32/1.772/0.485/0.162/0.082 vs 报告 101.0/9.31/1.77/0.485/0.162/0.082。左开边界使 52 个 t=0 的同秒第二提交不计入 [0,1) 分子（其人-时为 0）；若改左闭右开则首窗为 101.09。未修正事件定义（t2<=Tsnap）时尾部会系统性偏高（[180,365) 曾达 0.184）。表 hazard_alt_conventions 给出「人-时按 age 不按事件截断」「窗口起始风险集×窗宽」「KM 对数风险」三种替代口径作敏感性，均偏离报告，说明报告用的正是标准人-时法。",
+    "complete_cohort：n=172422（age>=90，即 t1<=2026-04-02，全部有满 90 天随访）；rate=0.2181 取“90 天随访窗口内出现第二次提交的占比”（N90>=2），与 KM/hazard 的窗口截断口径一致，精确命中报告 0.218。对照口径：终生 >=2 次提交的占比 0.2274（含 90 天后才编辑的文件，故偏高）；全 D 上 KM 的 90 天累计事件率 0.1977（混入随访<90 天的年轻文件，条件不同故偏低）。",
+    "second_within_24h/1h 分母=有第二次提交且 t2<=Tsnap 的文件（D 内 82153 个），得 0.5010/0.1906 vs 报告 0.501/0.191（修正事件口径后吻合）。若分母换成 commit 表里全部（含孤儿文件、同样 t2<=Tsnap）的 86226 个则为 0.4974/0.1907。",
+    "预测任务：队列=commit 表内 t1<=2026-02-01（first_commit+150d<=Tsnap）的文件，n=66287（与报告 66,287 完全一致）。其中 6705 个（10.1%）不在 master_files 里（抓取后被删/未入 spec_files 的孤儿文件），静态特征缺失按中位数填补；仅用主表内 59582 个文件的稳健性 AUC={'w0_only': 0.7012, 'repo_context': 0.852}。",
+    "预测设计：W0=(t1,t1+30]、W1=(t1+30,t1+150]。特征四组逐步加入：①W0 提交数（+log）②W0 作者/提交规范（唯一作者数、conventional 占比、merge 占比、AI 联署、消息长度、活跃天数、W0 跨度）③正文结构（n_words/headings/list_items/code_fences/tables/checkboxes/bytes、delta_headers、has_* 模板段、is_tiny、占位符、勾选率、兄弟文档/代码链接/PR 数）④仓库上下文（stars/size/archived/repo 年龄/仓库 spec 文件数 + leave-one-out 的仓库其余文件多提交率与平均提交数 + path_kind/spec_tool/content_family/repo_language 去重后 one-hot）。W0 特征只用 30 天窗口内的提交（不看未来）。仓库特征刻意用 leave-one-out：直接的 repo share_multi 含目标文件自身、会泄漏标签（实测把末级 AUC 抬到 0.89）。内容特征是抓取时（W1 之后）的文件版本，严格说含轻微前视信息，这也是 content 一步略高于报告的候选原因。模型选择：sklearn LogisticRegression(max_iter=400, C=1.0, lbfgs) + 中位数填补 + 标准化，5 折 GroupKFold 按 repo_name 分组，AUC 取 5 折平均。不用 HistGradientBoosting 的理由：样本 6.6 万、正例仅 5,500、特征 2~71 维，线性模型在按仓库分组 CV 下方差更小、可复现（不依赖随机种子），阶梯形状已与报告同形；梯度提升在这种小正例、强仓库聚集的数据上 5 折波动更大。",
+    "AUC 阶梯 0.707/0.748/0.805/0.856 vs 报告 0.684/0.734/0.791/0.836：形状（单调递增、每级 +0.04~0.06）与报告一致，但四步一致偏高 +0.014~+0.023（相对 +2%~+3.4%，均在 near 内）。注意仅 W0 单变量一步（无任何前视特征）就已 0.707 而非 0.684，说明偏高不是特征泄漏造成的，更可能是报告用了不同的折划分/单次划分或略粗的特征粒度（我们的 5 折单折 AUC 波动 0.67~0.74，报告值落在该波动带内；pooled OOF AUC={'w0_only': 0.686, 'authors_msg': 0.7434, 'content': 0.797, 'repo_context': 0.8601}）。未为了对上数字调参（未改 C、未筛特征）。",
+    "merge_commit_share：commit-file 链接层面（780,329 条去重链接）merge 占比 0.0040；only_merge_share：全部提交都是 merge 的文件占比（分母 commit 表 476027 个文件）0.0015（710 个文件），分母换成 H（469322）为 0.0015；报告 0.0018 在我们的绝对差 0.0003 内。",
+    "深历史仓库：≥50 次提交文件所在仓库 282 个、仓库内 spec 文件 11001 个，其单提交率 0.7077（只看未达阈值的其他文件为 0.7286）。≥20 次提交阈值：1125 个仓库、45770 个文件、单提交率 0.7483。报告 deep20_single_share 也用 0.708（与 50 阈值相同），疑为同一数值的复制；我们两个阈值的仓库内单提交率实际不同（50 阈值更高）。",
+    "count_match：469320/469322 个文件的 file_total_commits 与 commit 表重建数一致，不一致 2 个（缺重建行 0 个）。",
+    "增长：2026-06 新增 99088（与报告一致）；2024 月均新增 134.8，中位 115，前 5 个月均 102.2。报告 “~100” 更接近前 5 个月/中位口径，2024-06 有一次 333 的小尖峰把均值抬高到 135。",
+    "所有比例按 SPEC §3 判定：比例差<=0.002 或相对差<=1% 为 match，相对差<=5% 为 near。"
+  ],
+  "checks": [
+    {
+      "target": "write_once (report 0.81)",
+      "computed": "write_once = 0.8066",
+      "status": "match"
+    },
+    {
+      "target": "light (report 0.155)",
+      "computed": "light = 0.1546",
+      "status": "match"
+    },
+    {
+      "target": "heavy (report 0.036)",
+      "computed": "heavy = 0.0356",
+      "status": "match"
+    },
+    {
+      "target": "mature_n (report 3854)",
+      "computed": "mature_n = 3854.0",
+      "status": "match"
+    },
+    {
+      "target": "mature_single_share (report 0.601)",
+      "computed": "mature_single_share = 0.6012",
+      "status": "match"
+    },
+    {
+      "target": "born_2026_share (report 0.916)",
+      "computed": "born_2026_share = 0.9155",
+      "status": "match"
+    },
+    {
+      "target": "followup_lt90_share (report 0.631)",
+      "computed": "followup_lt90_share = 0.6306",
+      "status": "match"
+    },
+    {
+      "target": "km_n (report 440347)",
+      "computed": "km_n = 440347.0",
+      "status": "match"
+    },
+    {
+      "target": "km_S1 (report 0.906)",
+      "computed": "km_S1 = 0.9064",
+      "status": "match"
+    },
+    {
+      "target": "km_S30 (report 0.825)",
+      "computed": "km_S30 = 0.8246",
+      "status": "match"
+    },
+    {
+      "target": "km_S90 (report 0.802)",
+      "computed": "km_S90 = 0.8023",
+      "status": "match"
+    },
+    {
+      "target": "km_S365 (report 0.778)",
+      "computed": "km_S365 = 0.7782",
+      "status": "match"
+    },
+    {
+      "target": "hazard_first_day (report 101.0)",
+      "computed": "hazard_first_day = 100.9597",
+      "status": "match"
+    },
+    {
+      "target": "hazard_1_7 (report 9.31)",
+      "computed": "hazard_1_7 = 9.3166",
+      "status": "match"
+    },
+    {
+      "target": "hazard_7_30 (report 1.77)",
+      "computed": "hazard_7_30 = 1.7717",
+      "status": "match"
+    },
+    {
+      "target": "hazard_30_90 (report 0.485)",
+      "computed": "hazard_30_90 = 0.4851",
+      "status": "match"
+    },
+    {
+      "target": "hazard_90_180 (report 0.162)",
+      "computed": "hazard_90_180 = 0.1623",
+      "status": "match"
+    },
+    {
+      "target": "hazard_180_365 (report 0.082)",
+      "computed": "hazard_180_365 = 0.0818",
+      "status": "match"
+    },
+    {
+      "target": "complete_cohort_n (report 172422)",
+      "computed": "complete_cohort_n = 172422.0",
+      "status": "match"
+    },
+    {
+      "target": "complete_cohort_rate (report 0.218)",
+      "computed": "complete_cohort_rate = 0.2181",
+      "status": "match"
+    },
+    {
+      "target": "naive_multi_share (report 0.191)",
+      "computed": "naive_multi_share = 0.1902",
+      "status": "match"
+    },
+    {
+      "target": "second_within_24h (report 0.501)",
+      "computed": "second_within_24h = 0.501",
+      "status": "match"
+    },
+    {
+      "target": "second_within_1h (report 0.191)",
+      "computed": "second_within_1h = 0.1906",
+      "status": "match"
+    },
+    {
+      "target": "pred_n (report 66287)",
+      "computed": "pred_n = 66287.0",
+      "status": "match"
+    },
+    {
+      "target": "pred_positive_rate (report 0.083)",
+      "computed": "pred_positive_rate = 0.083",
+      "status": "match"
+    },
+    {
+      "target": "auc_w0 (report 0.684)",
+      "computed": "auc_w0 = 0.7071",
+      "status": "near"
+    },
+    {
+      "target": "auc_authors (report 0.734)",
+      "computed": "auc_authors = 0.748",
+      "status": "near"
+    },
+    {
+      "target": "auc_content (report 0.791)",
+      "computed": "auc_content = 0.8049",
+      "status": "near"
+    },
+    {
+      "target": "auc_repo (report 0.836)",
+      "computed": "auc_repo = 0.8557",
+      "status": "near"
+    },
+    {
+      "target": "merge_commit_share (report 0.004)",
+      "computed": "merge_commit_share = 0.004",
+      "status": "match"
+    },
+    {
+      "target": "only_merge_share (report 0.0018)",
+      "computed": "only_merge_share = 0.0015",
+      "status": "match"
+    },
+    {
+      "target": "deep_repos (report 282)",
+      "computed": "deep_repos = 282.0",
+      "status": "match"
+    },
+    {
+      "target": "deep_files (report 11001)",
+      "computed": "deep_files = 11001.0",
+      "status": "match"
+    },
+    {
+      "target": "deep_single_share (report 0.708)",
+      "computed": "deep_single_share = 0.7077",
+      "status": "match"
+    },
+    {
+      "target": "deep20_repos (report 1125)",
+      "computed": "deep20_repos = 1125.0",
+      "status": "match"
+    },
+    {
+      "target": "deep20_single_share (report 0.708)",
+      "computed": "deep20_single_share = 0.7483",
+      "status": "diverge"
+    },
+    {
+      "target": "count_match (report 469320)",
+      "computed": "count_match = 469320.0",
+      "status": "match"
+    },
+    {
+      "target": "growth_2026_06 (report 99088)",
+      "computed": "growth_2026_06 = 99088.0",
+      "status": "match"
+    },
+    {
+      "target": "growth_2024_monthly (report 100)",
+      "computed": "growth_2024_monthly = 134.75",
+      "status": "diverge"
+    },
+    {
+      "target": "single_by_birth_year[2024] (report 0.646)",
+      "computed": "0.6456",
+      "status": "match"
+    },
+    {
+      "target": "single_by_birth_year[2025] (report 0.778)",
+      "computed": "0.7781",
+      "status": "match"
+    },
+    {
+      "target": "single_by_birth_year[2026] (report 0.812)",
+      "computed": "0.8124",
+      "status": "match"
+    },
+    {
+      "target": "gradient_rates[1] (report 0.045)",
+      "computed": "0.0447",
+      "status": "match"
+    },
+    {
+      "target": "gradient_rates[2] (report 0.14)",
+      "computed": "0.1402",
+      "status": "match"
+    },
+    {
+      "target": "gradient_rates[3-4] (report 0.264)",
+      "computed": "0.2639",
+      "status": "match"
+    },
+    {
+      "target": "gradient_rates[5+] (report 0.372)",
+      "computed": "0.3716",
+      "status": "match"
+    }
+  ]
+}

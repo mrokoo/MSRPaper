@@ -1,0 +1,492 @@
+{
+  "metrics": {
+    "role_share": {
+      "archived": 0.564729,
+      "living": 0.265007,
+      "proposed": 0.147951
+    },
+    "role_single": {
+      "archived": 0.967329,
+      "living": 0.628313,
+      "proposed": 0.8956
+    },
+    "role_heavy": {
+      "archived": 0.000264,
+      "living": 0.069924,
+      "proposed": 0.003122
+    },
+    "proliferation_archived": 0.804875,
+    "proliferation_proposed": 0.222394,
+    "atomic_share_proliferated": 0.566316,
+    "atomic_share_all": 0.458555,
+    "lag_gt30_share": 0.150602,
+    "outdated_share": 0.034856,
+    "repo_median": 0.9375,
+    "repo_eq1_share": 0.444275,
+    "repo_eq0_share": 0.090384,
+    "size_effect": {
+      "1_5": 1.0,
+      "gt1000": 0.867454
+    },
+    "cross_n": 274955,
+    "activity_ratio": 1.907933
+  },
+  "tables": {
+    "role_table": [
+      {
+        "role": "archived",
+        "n": 155275,
+        "share": 0.5647287737993489,
+        "single_rate": 0.9673289325390436,
+        "light_rate": 0.032407019803574307,
+        "heavy_rate": 0.0002640476573820641,
+        "mean_commits": 1.0344872001288037,
+        "median_commits": 1.0,
+        "p90_commits": 1.0,
+        "max_commits": 7.0
+      },
+      {
+        "role": "living",
+        "n": 72865,
+        "share": 0.265007001145642,
+        "single_rate": 0.6283126329513484,
+        "light_rate": 0.30176353530501615,
+        "heavy_rate": 0.06992383174363549,
+        "mean_commits": 1.973732244561861,
+        "median_commits": 1.0,
+        "p90_commits": 4.0,
+        "max_commits": 157.0
+      },
+      {
+        "role": "proposed",
+        "n": 40680,
+        "share": 0.14795148296994054,
+        "single_rate": 0.8955998033431661,
+        "light_rate": 0.10127826941986234,
+        "heavy_rate": 0.0031219272369714846,
+        "mean_commits": 1.150614552605703,
+        "median_commits": 1.0,
+        "p90_commits": 2.0,
+        "max_commits": 134.0
+      }
+    ],
+    "acc_distribution": [
+      {
+        "acc": "0",
+        "n": 29072,
+        "share_acc_defined": 0.19028419578222566,
+        "share_archived": 0.1872291096441797
+      },
+      {
+        "acc": "1",
+        "n": 18857,
+        "share_acc_defined": 0.1234242253668626,
+        "share_archived": 0.12144260183545323
+      },
+      {
+        "acc": "2",
+        "n": 34794,
+        "share_acc_defined": 0.2277362516526816,
+        "share_archived": 0.22407985831589117
+      },
+      {
+        "acc": "3",
+        "n": 70059,
+        "share_acc_defined": 0.45855532719823017,
+        "share_archived": 0.45119304459829335
+      },
+      {
+        "acc": "undefined",
+        "n": 2493,
+        "share_acc_defined": null,
+        "share_archived": 0.016055385606182578
+      }
+    ],
+    "lag_quantiles": [
+      {
+        "q": "p1",
+        "lag_days": -2.399074074074074
+      },
+      {
+        "q": "p5",
+        "lag_days": 0.0916550925925926
+      },
+      {
+        "q": "p10",
+        "lag_days": 0.2625
+      },
+      {
+        "q": "p25",
+        "lag_days": 0.5949160879629629
+      },
+      {
+        "q": "p50",
+        "lag_days": 1.508096064814815
+      },
+      {
+        "q": "p75",
+        "lag_days": 13.999476273148147
+      },
+      {
+        "q": "p90",
+        "lag_days": 45.740960648148146
+      },
+      {
+        "q": "p95",
+        "lag_days": 72.09543981481481
+      },
+      {
+        "q": "p99",
+        "lag_days": 133.86537013888895
+      }
+    ],
+    "abs_lag_quantiles": [
+      {
+        "q": "p10",
+        "abs_lag_days": 0.31005787037037036
+      },
+      {
+        "q": "p25",
+        "abs_lag_days": 0.6181712962962963
+      },
+      {
+        "q": "p50",
+        "abs_lag_days": 1.6431365740740742
+      },
+      {
+        "q": "p75",
+        "abs_lag_days": 14.456686921296296
+      },
+      {
+        "q": "p90",
+        "abs_lag_days": 46.21114583333333
+      },
+      {
+        "q": "p95",
+        "abs_lag_days": 72.15599305555543
+      },
+      {
+        "q": "p99",
+        "abs_lag_days": 134.26424166666783
+      }
+    ],
+    "lag_by_acc": [
+      {
+        "acc": 1,
+        "n": 18857,
+        "lag_p25": 40.70373842592593,
+        "lag_med": 56.19640046296296,
+        "lag_p75": 81.72469907407407,
+        "lag_mean": 68.85790330833034,
+        "abs_lag_med": 56.47479166666667
+      },
+      {
+        "acc": 2,
+        "n": 34794,
+        "lag_p25": 5.484155092592593,
+        "lag_med": 9.941898148148148,
+        "lag_p75": 17.69630787037037,
+        "lag_mean": 11.71954052150062,
+        "abs_lag_med": 10.246435185185184
+      },
+      {
+        "acc": 3,
+        "n": 70059,
+        "lag_p25": 0.38751157407407405,
+        "lag_med": 0.6642013888888889,
+        "lag_p75": 0.9886689814814815,
+        "lag_mean": 0.790374360558799,
+        "abs_lag_med": 0.6735300925925926
+      }
+    ],
+    "lag_bins": [
+      {
+        "bin": "|lag| <= 3 (acc=3)",
+        "n": 70059,
+        "share_prolif": 0.5663163850941718
+      },
+      {
+        "bin": "3 < |lag| <= 30 (acc=2)",
+        "n": 34794,
+        "share_prolif": 0.28125454692425833
+      },
+      {
+        "bin": "|lag| > 30 (acc=1)",
+        "n": 18857,
+        "share_prolif": 0.1524290679815698
+      },
+      {
+        "bin": "lag < 0 (现行规格早于归档日)",
+        "n": 4312,
+        "share_prolif": 0.034855710936868484
+      }
+    ],
+    "atomic_alternatives": [
+      {
+        "scope": "openspec",
+        "measure": "acc=3 / acc 可定义",
+        "value": 0.45855532719823017
+      },
+      {
+        "scope": "openspec",
+        "measure": "acc=3 / 全部 archived",
+        "value": 0.45119304459829335
+      },
+      {
+        "scope": "openspec",
+        "measure": "acc=3 / acc∈{1,2,3}",
+        "value": 0.5663163850941718
+      },
+      {
+        "scope": "global",
+        "measure": "acc=3 / acc 可定义",
+        "value": 0.45618101616124
+      },
+      {
+        "scope": "global",
+        "measure": "acc=3 / 全部 archived",
+        "value": 0.4486480001010369
+      },
+      {
+        "scope": "global",
+        "measure": "acc=3 / acc∈{1,2,3}",
+        "value": 0.5628778095562545
+      }
+    ],
+    "staleness_by_acc": [
+      {
+        "acc": 0,
+        "n": 29072,
+        "staleness_med_days": 27.80377314814815,
+        "staleness_mean_days": 41.9242616986902,
+        "words_med": 353.0
+      },
+      {
+        "acc": 1,
+        "n": 18857,
+        "staleness_med_days": 73.59085648148148,
+        "staleness_mean_days": 79.83370537276951,
+        "words_med": 338.0
+      },
+      {
+        "acc": 2,
+        "n": 34794,
+        "staleness_med_days": 27.98037037037037,
+        "staleness_mean_days": 38.5307788650545,
+        "words_med": 348.0
+      },
+      {
+        "acc": 3,
+        "n": 70059,
+        "staleness_med_days": 14.729421296296296,
+        "staleness_mean_days": 29.639215774603493,
+        "words_med": 335.0
+      }
+    ],
+    "repo_rate_quantiles": [
+      {
+        "q": "p10",
+        "rate": 0.16666666666666666
+      },
+      {
+        "q": "p25",
+        "rate": 0.701412622465254
+      },
+      {
+        "q": "p50",
+        "rate": 0.9375
+      },
+      {
+        "q": "p75",
+        "rate": 1.0
+      },
+      {
+        "q": "p90",
+        "rate": 1.0
+      }
+    ],
+    "size_bins": [
+      {
+        "bin": "1_5",
+        "repos": 1046,
+        "median_rate": 1.0
+      },
+      {
+        "bin": "6_20",
+        "repos": 2165,
+        "median_rate": 1.0
+      },
+      {
+        "bin": "21_50",
+        "repos": 1447,
+        "median_rate": 0.9130434782608695
+      },
+      {
+        "bin": "51_100",
+        "repos": 690,
+        "median_rate": 0.8823529411764706
+      },
+      {
+        "bin": "101_300",
+        "repos": 451,
+        "median_rate": 0.8607594936708861
+      },
+      {
+        "bin": "301_1000",
+        "repos": 76,
+        "median_rate": 0.8347560975609756
+      },
+      {
+        "bin": "gt1000",
+        "repos": 11,
+        "median_rate": 0.8674540682414699
+      }
+    ],
+    "activity_detail": [
+      {
+        "measure": "mean_file_total_commits",
+        "living": 1.973732244561861,
+        "archived": 1.0344872001288037,
+        "ratio": 1.9079329781133225
+      },
+      {
+        "measure": "non_single_rate",
+        "living": 0.3716873670486516,
+        "archived": 0.03267106746095638,
+        "ratio": 11.37665206356778
+      },
+      {
+        "measure": "mean_commits_among_multi",
+        "living": 3.62714618026068,
+        "archived": 2.158486102897694,
+        "ratio": 1.6804121070741944
+      }
+    ]
+  },
+  "notes": [
+    "语料范围取 spec_tool=='openspec'（n=274,955）：REPORT §3.4 的交叉样本 n=274,955 与该子集完全相等，表 8 的 56.42/26.47/14.76 也只有在这个分母下成立（全量 470,795 下 archived 只占 33.64%）。语料内另有 6,135 条 other（proposal/tasks/design），不计入三态占比。",
+    "表 8 的'单提交率'按 1−多提交率（file_total_commits<=1，含语料内 937 条无历史文件）计算，与 REPORT §3.1 的 write-once 0.810 / naive-multi 0.191 的互补口径一致；若严格用 file_total_commits==1，则 archived 0.9640 / living 0.6256 / proposed 0.8916，报告 0.967/0.628/0.895 明显贴近 <=1 口径。",
+    "已归档增生率的分子/分母：archived delta 共 155,275 条，其中 124,977 条在同仓库 openspec/specs/<cap>/spec.md 有现行能力规格（master 的 cap_last_commit 非空），124,977/155,275=0.8049。分母含 2,493 条归档目录缺可解析日期的记录：其中 1,267 条能匹配 living 但 lag/acc 未定义，1,226 条无 living。若分母只用 acc 可定义样本（分子仍含 1,267 条无日期匹配）则为 0.8180，报告 0.804 更贴近全 archived 分母。",
+    "原子增生两个口径：①增生者中原子 = acc=3 且 acc∈{1,2,3}，70,059/123,710=0.5663（报告 0.568）；②全部 archived delta 中 acc=3 = 70,059/152,782=0.4586（隐变量选型 0.46；若分母用全部 155,275 条则为 0.4512）。选型文档的 V4 分布 n=155,142（30,315/18,777/34,740/71,310）与本快照全量口径 155,743（29,522/19,701/35,473/71,047）只差 601 条，本模块的 openspec 子集为 152,782；子集口径下 atomic 低 0.001–0.002，若按全量口径则 atomic_share_all=0.4562（会落到 0.002 容差外）。两条主口径均已在表中给出，差异来自快照/living 映射而非临时调参。",
+    "滞后类指标的分母都是增生且 lag 可计算的 123,710 条（acc∈{1,2,3}）：lag>30 天 18,631 条 = 0.1506（报告 0.150）；现行规格最后编辑早于归档日（lag<0）4,312 条 = 0.0349（报告 0.035）。若分母改用全部增生 124,977 条，两者分别为 0.1491 / 0.0345，结论不变。",
+    "未归档 delta 的增生率 9,047/40,680=0.2224：用同一 living 映射（repo+cap → living 最后提交 max）匹配 proposed 的 openspec/changes/<id>/specs/<cap>/spec.md；proposed 的 lag 中位 12.2 天（负数=提变更前能力就已存在），仅作参考。",
+    "仓库级：5,886 个至少含 1 条 archived delta 的仓库，仓库内增生率中位 0.9375、=1 的仓库 0.4443、=0 的仓库 0.0904（报告 0.938 / 0.444 / 0.091）。报告未说明是否要求仓库有 archived delta，本口径要求有，否则比率无定义。规模分组用仓库的 openspec 语料文件数；1–5 份组中位 1.000，>1,000 份的仓库共 12 个、其中有 archived delta 的 11 个，这 11 个的中位 0.8675（报告称 12 个大仓库 0.867；第 12 个仓库没有 archived delta（1,283 条 other + 2 条 living），比率无定义）。",
+    "活跃度比 activity_ratio：主口径 = living 的 mean(file_total_commits) / archived delta 的 mean(file_total_commits) = 1.9737/1.0345 = 1.9079；非单提交率之比 = 0.3717/0.0327 = 11.38；只看多次提交文件的均值之比 = 3.627/2.158 = 1.68。报告 2.5 无法由本快照的提交数复现：2.5 倍需要 living 均值 2.59（=2.5×1.0345），实测 1.97；即便取 age>=90 队列也只有 2.09 倍。按 SPEC 判定为 diverge，列入口径差异而非调参。",
+    "陈旧度单调性（staleness_days，按 acc 分组的中位）：acc=3 14.7 天 < acc=0 27.8 ≈ acc=2 28.0 < acc=1 73.6 天。acc3<acc2<acc1 严格成立；但 acc=0 与 acc=2 几乎持平（acc0 比 acc2 低 0.18 天，方向与'未增生更陈旧'相反），即只有'是否在 30 天内跟进'区分陈旧度，'从未增生'与'3–30 天才增生'在 V2 上不可区分——这是对报告 §3.4 的完善点，与隐变量选型文档的 28 vs 28 天一致。",
+    "数据快照差异：本 master 全量 archived delta 158,358 条、acc 可定义 155,743 条（与选型文档的 155,142 只差 601 条）；本模块的 openspec 子集为 155,275/152,782。role_share 合计 97.76% vs 报告 97.65%。差异量级 <1%，归因于抓取快照与 living 文件集合的细微不同，不影响结论。",
+    "仓库计数交叉核对：master_repos 按 path_kind 统计 n_archived>0 的仓库 6,059 个，本模块限定 spec_tool=='openspec' 后 5,886 个，差 173 个来自 specs_generic 等 label 下的 openspec 路径。"
+  ],
+  "checks": [
+    {
+      "target": "role_share.archived=0.5642",
+      "computed": "0.5647",
+      "status": "match"
+    },
+    {
+      "target": "role_share.living=0.2647",
+      "computed": "0.2650",
+      "status": "match"
+    },
+    {
+      "target": "role_share.proposed=0.1476",
+      "computed": "0.1480",
+      "status": "match"
+    },
+    {
+      "target": "role_single.archived=0.967",
+      "computed": "0.9673",
+      "status": "match"
+    },
+    {
+      "target": "role_single.living=0.628",
+      "computed": "0.6283",
+      "status": "match"
+    },
+    {
+      "target": "role_single.proposed=0.895",
+      "computed": "0.8956",
+      "status": "match"
+    },
+    {
+      "target": "role_heavy.archived=0.0",
+      "computed": "0.0003",
+      "status": "match"
+    },
+    {
+      "target": "role_heavy.living=0.07",
+      "computed": "0.0699",
+      "status": "match"
+    },
+    {
+      "target": "role_heavy.proposed=0.003",
+      "computed": "0.0031",
+      "status": "match"
+    },
+    {
+      "target": "proliferation_archived=0.804",
+      "computed": "0.8049",
+      "status": "match"
+    },
+    {
+      "target": "proliferation_proposed=0.222",
+      "computed": "0.2224",
+      "status": "match"
+    },
+    {
+      "target": "atomic_share_proliferated=0.568",
+      "computed": "0.5663",
+      "status": "match"
+    },
+    {
+      "target": "atomic_share_all=0.46",
+      "computed": "0.4586",
+      "status": "match"
+    },
+    {
+      "target": "lag_gt30_share=0.15",
+      "computed": "0.1506",
+      "status": "match"
+    },
+    {
+      "target": "outdated_share=0.035",
+      "computed": "0.0349",
+      "status": "match"
+    },
+    {
+      "target": "repo_median=0.938",
+      "computed": "0.9375",
+      "status": "match"
+    },
+    {
+      "target": "repo_eq1_share=0.444",
+      "computed": "0.4443",
+      "status": "match"
+    },
+    {
+      "target": "repo_eq0_share=0.091",
+      "computed": "0.0904",
+      "status": "match"
+    },
+    {
+      "target": "size_effect.1_5=1.0",
+      "computed": "1.0000",
+      "status": "match"
+    },
+    {
+      "target": "size_effect.gt1000=0.867",
+      "computed": "0.8675",
+      "status": "match"
+    },
+    {
+      "target": "cross_n=274955",
+      "computed": "274955",
+      "status": "match"
+    },
+    {
+      "target": "activity_ratio=2.5",
+      "computed": "1.908",
+      "status": "diverge",
+      "note": "mean(file_total_commits): living/archived"
+    }
+  ]
+}

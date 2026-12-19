@@ -1,0 +1,1649 @@
+{
+  "metrics": {
+    "n_spec_files": 470795,
+    "n_repos": 73031,
+    "n_commits": 780335,
+    "n_links": 2421323,
+    "n_artifacts": 266230,
+    "n_refs": 435401,
+    "n_changes": 61704,
+    "spec_md_name_share": 0.989484,
+    "n_tool_values": 21,
+    "content_family_unknown_share": 0.425321423766888,
+    "cf_rule_precision": 0.999709,
+    "cf_rule_recall": 1.0,
+    "cf_rule_f1": 0.999854,
+    "kiro_files": 98574,
+    "kiro_repos": 12910,
+    "kiro_spec_path_overlap": 0,
+    "spec_artifact_file_overlap": 0,
+    "kiro_path_in_spec_files": 202,
+    "kiro_merge_file_growth": 0.17312849839032332,
+    "kiro_merge_repo_growth": 0.15021933652156713,
+    "pr_repos": 581,
+    "pr_repo_share": 0.007955525735646507,
+    "is_merged_all_one": true,
+    "cf_cv_macro_f1": 0.959,
+    "cf_majority_baseline": 0.178274,
+    "cf_unknown_small_repo_share": 0.7576,
+    "cf_unknown_large_repo_share": 0.3565,
+    "spec_tool_content_family_mismatch": 0.000776,
+    "lang_cjk_repos": 1619,
+    "lang_cjk_labelled_en_share": 0.8717
+  },
+  "tables": {
+    "change_count_variants": [
+      {
+        "variant": "A: openspec_code_refs 的 (repo, openspec/changes/<name>) 去重",
+        "n": 61704
+      },
+      {
+        "variant": "B: artifacts 的 (repo, change_dir) 去重",
+        "n": 91736
+      },
+      {
+        "variant": "C: spec_files 的 (repo, change_dir) 去重",
+        "n": 97146
+      },
+      {
+        "variant": "D: 有可校验引用的变更 (out/change_level.parquet 行数)",
+        "n": 60811
+      },
+      {
+        "variant": "E: refs 的 (repo, change_dir) 去重，change_dir=artifact_path 的父目录",
+        "n": 62472
+      },
+      {
+        "variant": "F: A ∩ C（既有 refs 又有 spec.md 的变更）",
+        "n": 61664
+      },
+      {
+        "variant": "G: 可校验 refs 的 (repo, change_dir) 去重",
+        "n": 60601
+      }
+    ],
+    "tool_role_crosstab": [
+      [
+        "spec_tool",
+        "archived",
+        "change_proposal",
+        "config",
+        "feature",
+        "living",
+        "na",
+        "total"
+      ],
+      [
+        "adhoc_other",
+        0,
+        0,
+        0,
+        0,
+        0,
+        38575,
+        38575
+      ],
+      [
+        "agent_os",
+        0,
+        0,
+        0,
+        0,
+        0,
+        1278,
+        1278
+      ],
+      [
+        "caffeine",
+        0,
+        0,
+        0,
+        0,
+        0,
+        14262,
+        14262
+      ],
+      [
+        "claude_code",
+        0,
+        0,
+        1351,
+        0,
+        0,
+        0,
+        1351
+      ],
+      [
+        "codex",
+        0,
+        0,
+        550,
+        0,
+        0,
+        0,
+        550
+      ],
+      [
+        "conductor",
+        0,
+        0,
+        0,
+        0,
+        0,
+        7752,
+        7752
+      ],
+      [
+        "cursor",
+        0,
+        0,
+        80,
+        0,
+        0,
+        0,
+        80
+      ],
+      [
+        "docs_embedded",
+        0,
+        0,
+        0,
+        0,
+        0,
+        19437,
+        19437
+      ],
+      [
+        "dot_specs",
+        0,
+        0,
+        0,
+        0,
+        0,
+        1619,
+        1619
+      ],
+      [
+        "gsd",
+        0,
+        0,
+        196,
+        0,
+        0,
+        0,
+        196
+      ],
+      [
+        "kilocode",
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        "kitty_specs",
+        0,
+        0,
+        0,
+        0,
+        0,
+        840,
+        840
+      ],
+      [
+        "moai",
+        0,
+        0,
+        0,
+        0,
+        0,
+        1156,
+        1156
+      ],
+      [
+        "opencode",
+        0,
+        0,
+        1963,
+        0,
+        0,
+        0,
+        1963
+      ],
+      [
+        "openspec",
+        156936,
+        41806,
+        0,
+        0,
+        73253,
+        2960,
+        274955
+      ],
+      [
+        "root_bare",
+        0,
+        0,
+        0,
+        0,
+        0,
+        17212,
+        17212
+      ],
+      [
+        "speckit",
+        0,
+        0,
+        5270,
+        49370,
+        0,
+        0,
+        54640
+      ],
+      [
+        "specs_generic",
+        0,
+        0,
+        0,
+        0,
+        0,
+        31725,
+        31725
+      ],
+      [
+        "specweave",
+        0,
+        0,
+        0,
+        0,
+        0,
+        963,
+        963
+      ],
+      [
+        "trae",
+        0,
+        0,
+        2004,
+        0,
+        0,
+        0,
+        2004
+      ],
+      [
+        "zenflow",
+        0,
+        0,
+        234,
+        0,
+        0,
+        0,
+        234
+      ]
+    ],
+    "spec_role_dist": [
+      {
+        "spec_role": "archived",
+        "n": 156936
+      },
+      {
+        "spec_role": "na",
+        "n": 137779
+      },
+      {
+        "spec_role": "living",
+        "n": 73253
+      },
+      {
+        "spec_role": "feature",
+        "n": 49370
+      },
+      {
+        "spec_role": "change_proposal",
+        "n": 41806
+      },
+      {
+        "spec_role": "config",
+        "n": 11651
+      }
+    ],
+    "spec_tool_dist": [
+      {
+        "spec_tool": "openspec",
+        "n": 274955
+      },
+      {
+        "spec_tool": "speckit",
+        "n": 54640
+      },
+      {
+        "spec_tool": "adhoc_other",
+        "n": 38575
+      },
+      {
+        "spec_tool": "specs_generic",
+        "n": 31725
+      },
+      {
+        "spec_tool": "docs_embedded",
+        "n": 19437
+      },
+      {
+        "spec_tool": "root_bare",
+        "n": 17212
+      },
+      {
+        "spec_tool": "caffeine",
+        "n": 14262
+      },
+      {
+        "spec_tool": "conductor",
+        "n": 7752
+      },
+      {
+        "spec_tool": "trae",
+        "n": 2004
+      },
+      {
+        "spec_tool": "opencode",
+        "n": 1963
+      },
+      {
+        "spec_tool": "dot_specs",
+        "n": 1619
+      },
+      {
+        "spec_tool": "claude_code",
+        "n": 1351
+      },
+      {
+        "spec_tool": "agent_os",
+        "n": 1278
+      },
+      {
+        "spec_tool": "moai",
+        "n": 1156
+      },
+      {
+        "spec_tool": "specweave",
+        "n": 963
+      },
+      {
+        "spec_tool": "kitty_specs",
+        "n": 840
+      },
+      {
+        "spec_tool": "codex",
+        "n": 550
+      },
+      {
+        "spec_tool": "zenflow",
+        "n": 234
+      },
+      {
+        "spec_tool": "gsd",
+        "n": 196
+      },
+      {
+        "spec_tool": "cursor",
+        "n": 80
+      },
+      {
+        "spec_tool": "kilocode",
+        "n": 3
+      }
+    ],
+    "spec_tool_path_syntax": [
+      {
+        "spec_tool": "openspec",
+        "n_files": 274955,
+        "share_of_all": 0.584,
+        "top_path_prefix": "openspec/changes",
+        "top_prefix_share": 0.723,
+        "top_path_prefix_2": "openspec/specs",
+        "top2_share": 0.266,
+        "top_file_name": "spec.md",
+        "top_file_share": 0.999,
+        "dominant_role": "archived",
+        "role_share": 0.571
+      },
+      {
+        "spec_tool": "speckit",
+        "n_files": 54640,
+        "share_of_all": 0.1161,
+        "top_path_prefix": ".specify/specs",
+        "top_prefix_share": 0.077,
+        "top_path_prefix_2": "docs/specs",
+        "top2_share": 0.017,
+        "top_file_name": "spec.md",
+        "top_file_share": 1.0,
+        "dominant_role": "feature",
+        "role_share": 0.904
+      },
+      {
+        "spec_tool": "adhoc_other",
+        "n_files": 38575,
+        "share_of_all": 0.0819,
+        "top_path_prefix": "measure/archive",
+        "top_prefix_share": 0.029,
+        "top_path_prefix_2": "src/codomyrmex",
+        "top2_share": 0.021,
+        "top_file_name": "spec.md",
+        "top_file_share": 0.957,
+        "dominant_role": "na",
+        "role_share": 1.0
+      },
+      {
+        "spec_tool": "specs_generic",
+        "n_files": 31725,
+        "share_of_all": 0.0674,
+        "top_path_prefix": "docs/specs",
+        "top_prefix_share": 0.078,
+        "top_path_prefix_2": "specs/#",
+        "top2_share": 0.06,
+        "top_file_name": "spec.md",
+        "top_file_share": 0.992,
+        "dominant_role": "na",
+        "role_share": 1.0
+      },
+      {
+        "spec_tool": "docs_embedded",
+        "n_files": 19437,
+        "share_of_all": 0.0413,
+        "top_path_prefix": "docs/spec.md",
+        "top_prefix_share": 0.269,
+        "top_path_prefix_2": "docs/features",
+        "top2_share": 0.042,
+        "top_file_name": "spec.md",
+        "top_file_share": 0.935,
+        "dominant_role": "na",
+        "role_share": 1.0
+      },
+      {
+        "spec_tool": "root_bare",
+        "n_files": 17212,
+        "share_of_all": 0.0366,
+        "top_path_prefix": "spec.md",
+        "top_prefix_share": 0.919,
+        "top_path_prefix_2": "specs.md",
+        "top2_share": 0.081,
+        "top_file_name": "spec.md",
+        "top_file_share": 0.919,
+        "dominant_role": "na",
+        "role_share": 1.0
+      },
+      {
+        "spec_tool": "caffeine",
+        "n_files": 14262,
+        "share_of_all": 0.0303,
+        "top_path_prefix": "spec.md",
+        "top_prefix_share": 0.638,
+        "top_path_prefix_2": "src/spec.md",
+        "top2_share": 0.362,
+        "top_file_name": "spec.md",
+        "top_file_share": 1.0,
+        "dominant_role": "na",
+        "role_share": 1.0
+      },
+      {
+        "spec_tool": "conductor",
+        "n_files": 7752,
+        "share_of_all": 0.0165,
+        "top_path_prefix": "conductor/archive",
+        "top_prefix_share": 0.489,
+        "top_path_prefix_2": "conductor/tracks",
+        "top2_share": 0.477,
+        "top_file_name": "spec.md",
+        "top_file_share": 1.0,
+        "dominant_role": "na",
+        "role_share": 1.0
+      },
+      {
+        "spec_tool": "trae",
+        "n_files": 2004,
+        "share_of_all": 0.0043,
+        "top_path_prefix": ".trae/specs",
+        "top_prefix_share": 0.933,
+        "top_path_prefix_2": "history/.trae",
+        "top2_share": 0.013,
+        "top_file_name": "spec.md",
+        "top_file_share": 1.0,
+        "dominant_role": "config",
+        "role_share": 1.0
+      },
+      {
+        "spec_tool": "opencode",
+        "n_files": 1963,
+        "share_of_all": 0.0042,
+        "top_path_prefix": ".opencode/specs",
+        "top_prefix_share": 0.911,
+        "top_path_prefix_2": ".opencode/skills",
+        "top2_share": 0.044,
+        "top_file_name": "spec.md",
+        "top_file_share": 0.998,
+        "dominant_role": "config",
+        "role_share": 1.0
+      },
+      {
+        "spec_tool": "dot_specs",
+        "n_files": 1619,
+        "share_of_all": 0.0034,
+        "top_path_prefix": ".specs/features",
+        "top_prefix_share": 0.655,
+        "top_path_prefix_2": ".specs/changes",
+        "top2_share": 0.054,
+        "top_file_name": "spec.md",
+        "top_file_share": 0.975,
+        "dominant_role": "na",
+        "role_share": 1.0
+      },
+      {
+        "spec_tool": "claude_code",
+        "n_files": 1351,
+        "share_of_all": 0.0029,
+        "top_path_prefix": ".claude/commands",
+        "top_prefix_share": 0.315,
+        "top_path_prefix_2": ".claude/skills",
+        "top2_share": 0.19,
+        "top_file_name": "spec.md",
+        "top_file_share": 0.959,
+        "dominant_role": "config",
+        "role_share": 1.0
+      },
+      {
+        "spec_tool": "agent_os",
+        "n_files": 1278,
+        "share_of_all": 0.0027,
+        "top_path_prefix": "agent-os/specs",
+        "top_prefix_share": 0.509,
+        "top_path_prefix_2": ".agent-os/specs",
+        "top2_share": 0.448,
+        "top_file_name": "spec.md",
+        "top_file_share": 0.999,
+        "dominant_role": "na",
+        "role_share": 1.0
+      },
+      {
+        "spec_tool": "moai",
+        "n_files": 1156,
+        "share_of_all": 0.0025,
+        "top_path_prefix": ".moai/specs",
+        "top_prefix_share": 0.965,
+        "top_path_prefix_2": ".moai/design",
+        "top2_share": 0.017,
+        "top_file_name": "spec.md",
+        "top_file_share": 1.0,
+        "dominant_role": "na",
+        "role_share": 1.0
+      },
+      {
+        "spec_tool": "specweave",
+        "n_files": 963,
+        "share_of_all": 0.002,
+        "top_path_prefix": ".specweave/increments",
+        "top_prefix_share": 0.864,
+        "top_path_prefix_2": ".specweave/docs-site-public",
+        "top2_share": 0.129,
+        "top_file_name": "spec.md",
+        "top_file_share": 1.0,
+        "dominant_role": "na",
+        "role_share": 1.0
+      },
+      {
+        "spec_tool": "kitty_specs",
+        "n_files": 840,
+        "share_of_all": 0.0018,
+        "top_path_prefix": "archive/legacy-root-cleanup",
+        "top_prefix_share": 0.043,
+        "top_path_prefix_2": ".archive/kitty-specs",
+        "top2_share": 0.031,
+        "top_file_name": "spec.md",
+        "top_file_share": 1.0,
+        "dominant_role": "na",
+        "role_share": 1.0
+      },
+      {
+        "spec_tool": "codex",
+        "n_files": 550,
+        "share_of_all": 0.0012,
+        "top_path_prefix": ".codex-tasks/#-continuous-audit-batch-#",
+        "top_prefix_share": 0.24,
+        "top_path_prefix_2": ".codex/skills",
+        "top2_share": 0.035,
+        "top_file_name": "spec.md",
+        "top_file_share": 0.991,
+        "dominant_role": "config",
+        "role_share": 1.0
+      },
+      {
+        "spec_tool": "zenflow",
+        "n_files": 234,
+        "share_of_all": 0.0005,
+        "top_path_prefix": ".zenflow/tasks",
+        "top_prefix_share": 1.0,
+        "top_path_prefix_2": "",
+        "top2_share": 0.0,
+        "top_file_name": "spec.md",
+        "top_file_share": 1.0,
+        "dominant_role": "config",
+        "role_share": 1.0
+      },
+      {
+        "spec_tool": "gsd",
+        "n_files": 196,
+        "share_of_all": 0.0004,
+        "top_path_prefix": ".gsd/spec.md",
+        "top_prefix_share": 0.816,
+        "top_path_prefix_2": ".gsd/templates",
+        "top2_share": 0.061,
+        "top_file_name": "spec.md",
+        "top_file_share": 1.0,
+        "dominant_role": "config",
+        "role_share": 1.0
+      },
+      {
+        "spec_tool": "cursor",
+        "n_files": 80,
+        "share_of_all": 0.0002,
+        "top_path_prefix": ".cursor/commands",
+        "top_prefix_share": 0.263,
+        "top_path_prefix_2": ".cursor/skills",
+        "top2_share": 0.237,
+        "top_file_name": "spec.md",
+        "top_file_share": 0.938,
+        "dominant_role": "config",
+        "role_share": 1.0
+      },
+      {
+        "spec_tool": "kilocode",
+        "n_files": 3,
+        "share_of_all": 0.0,
+        "top_path_prefix": ".kilocode/commands",
+        "top_prefix_share": 0.333,
+        "top_path_prefix_2": ".kilocode/rules",
+        "top2_share": 0.333,
+        "top_file_name": "spec.md",
+        "top_file_share": 0.667,
+        "dominant_role": "config",
+        "role_share": 1.0
+      }
+    ],
+    "spec_role_path_syntax": [
+      {
+        "spec_role": "archived",
+        "n_files": 156936,
+        "top_path_prefix": "openspec/changes",
+        "top_prefix_share": 1.0,
+        "second_prefix": "",
+        "second_share": 0.0,
+        "dominant_tool": "openspec"
+      },
+      {
+        "spec_role": "na",
+        "n_files": 137779,
+        "top_path_prefix": "spec.md",
+        "top_prefix_share": 0.181,
+        "second_prefix": "docs/spec.md",
+        "second_share": 0.038,
+        "dominant_tool": "adhoc_other"
+      },
+      {
+        "spec_role": "living",
+        "n_files": 73253,
+        "top_path_prefix": "openspec/specs",
+        "top_prefix_share": 1.0,
+        "second_prefix": "",
+        "second_share": 0.0,
+        "dominant_tool": "openspec"
+      },
+      {
+        "spec_role": "feature",
+        "n_files": 49370,
+        "top_path_prefix": "docs/specs",
+        "top_prefix_share": 0.019,
+        "second_prefix": "runs/ghspec",
+        "second_share": 0.013,
+        "dominant_tool": "speckit"
+      },
+      {
+        "spec_role": "change_proposal",
+        "n_files": 41806,
+        "top_path_prefix": "openspec/changes",
+        "top_prefix_share": 1.0,
+        "second_prefix": "",
+        "second_share": 0.0,
+        "dominant_tool": "openspec"
+      },
+      {
+        "spec_role": "config",
+        "n_files": 11651,
+        "top_path_prefix": ".specify/specs",
+        "top_prefix_share": 0.362,
+        "second_prefix": ".trae/specs",
+        "second_share": 0.16,
+        "dominant_tool": "speckit"
+      }
+    ],
+    "spec_tool_rule_repro": [
+      {
+        "rule": "(?:^|/)\\.moai/",
+        "predicts": "moai",
+        "n_matched": 1156,
+        "precision": 1.0,
+        "recall": 1.0,
+        "n_correct": 1156
+      },
+      {
+        "rule": "(?:^|/)\\.specweave/",
+        "predicts": "specweave",
+        "n_matched": 963,
+        "precision": 1.0,
+        "recall": 1.0,
+        "n_correct": 963
+      },
+      {
+        "rule": "(?:^|/)(\\.)?agent-os/",
+        "predicts": "agent_os",
+        "n_matched": 1285,
+        "precision": 0.9938,
+        "recall": 0.9992,
+        "n_correct": 1277
+      },
+      {
+        "rule": "(?:^|/)\\.zenflow/",
+        "predicts": "zenflow",
+        "n_matched": 234,
+        "precision": 1.0,
+        "recall": 1.0,
+        "n_correct": 234
+      },
+      {
+        "rule": "(?:^|/)\\.gsd/",
+        "predicts": "gsd",
+        "n_matched": 196,
+        "precision": 1.0,
+        "recall": 1.0,
+        "n_correct": 196
+      },
+      {
+        "rule": "(?:^|/)\\.kilocode/",
+        "predicts": "kilocode",
+        "n_matched": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "n_correct": 3
+      },
+      {
+        "rule": "(?:^|/)\\.cursor/",
+        "predicts": "cursor",
+        "n_matched": 80,
+        "precision": 1.0,
+        "recall": 1.0,
+        "n_correct": 80
+      },
+      {
+        "rule": "(?:^|/)\\.opencode/",
+        "predicts": "opencode",
+        "n_matched": 1964,
+        "precision": 0.9995,
+        "recall": 1.0,
+        "n_correct": 1963
+      },
+      {
+        "rule": "(?:^|/)\\.trae/",
+        "predicts": "trae",
+        "n_matched": 2004,
+        "precision": 1.0,
+        "recall": 1.0,
+        "n_correct": 2004
+      },
+      {
+        "rule": "(?:^|/)\\.codex[^/]*/",
+        "predicts": "codex",
+        "n_matched": 556,
+        "precision": 0.9892,
+        "recall": 1.0,
+        "n_correct": 550
+      },
+      {
+        "rule": "(?:^|/)\\.claude/",
+        "predicts": "claude_code",
+        "n_matched": 1368,
+        "precision": 0.9861,
+        "recall": 0.9985,
+        "n_correct": 1349
+      },
+      {
+        "rule": "(?:^|/)\\.specs/",
+        "predicts": "dot_specs",
+        "n_matched": 1619,
+        "precision": 1.0,
+        "recall": 1.0,
+        "n_correct": 1619
+      },
+      {
+        "rule": "(?:^|/)\\.specify/",
+        "predicts": "speckit",
+        "n_matched": 5270,
+        "precision": 1.0,
+        "recall": 0.0964,
+        "n_correct": 5270
+      },
+      {
+        "rule": "(?:^|/)kitty-specs/",
+        "predicts": "kitty_specs",
+        "n_matched": 840,
+        "precision": 1.0,
+        "recall": 1.0,
+        "n_correct": 840
+      },
+      {
+        "rule": "(?:^|/)conductor/",
+        "predicts": "conductor",
+        "n_matched": 7751,
+        "precision": 1.0,
+        "recall": 0.9999,
+        "n_correct": 7751
+      },
+      {
+        "rule": "(?:^|/)\\.caffeine/",
+        "predicts": "caffeine",
+        "n_matched": 0,
+        "precision": null,
+        "recall": null
+      },
+      {
+        "rule": "^openspec/(changes|specs)/",
+        "predicts": "openspec",
+        "n_matched": 271989,
+        "precision": 1.0,
+        "recall": 0.9892,
+        "n_correct": 271989
+      },
+      {
+        "rule": "(?:^|/)specs/\\d{3,}-[^/]+/spec\\.md$",
+        "predicts": "speckit",
+        "n_matched": 51084,
+        "precision": 0.9557,
+        "recall": 0.8935,
+        "n_correct": 48820
+      },
+      {
+        "rule": "<fallback> adhoc_other",
+        "predicts": "adhoc_other",
+        "n_matched": 122433,
+        "precision": 0.3151,
+        "recall": 1.0
+      }
+    ],
+    "spec_tool_rule_accuracy": [
+      {
+        "item": "路径规则复现 spec_tool 的总体准确率",
+        "value": 0.817
+      },
+      {
+        "item": "有路径规则命中时的准确率",
+        "value": 0.9934
+      },
+      {
+        "item": "有规则命中的文件占比",
+        "value": 0.7399
+      },
+      {
+        "item": "未命中文件数",
+        "value": 122433
+      },
+      {
+        "item": "未命中文件里各 spec_tool 的构成",
+        "value": "{'adhoc_other': 38575, 'specs_generic': 29463, 'docs_embedded': 19437, 'root_bare': 17212, 'caffeine': 14262, 'openspec': 2958}"
+      }
+    ],
+    "spec_role_rule_repro": [
+      {
+        "rule": "(?:^|/)\\.(?:trae|opencode|claude|cursor|gsd|codex[^/]*|zenflow|kilocode|specify)/",
+        "predicts": "config",
+        "n_matched": 11675,
+        "precision": 0.9979,
+        "recall": 1.0,
+        "n_correct": 11651
+      },
+      {
+        "rule": "^openspec/changes/archive/[^/]+/",
+        "predicts": "archived",
+        "n_matched": 156936,
+        "precision": 1.0,
+        "recall": 1.0,
+        "n_correct": 156936
+      },
+      {
+        "rule": "^openspec/specs/[^/]+/spec\\.md$",
+        "predicts": "living",
+        "n_matched": 72820,
+        "precision": 1.0,
+        "recall": 0.9941,
+        "n_correct": 72820
+      },
+      {
+        "rule": "^openspec/changes/[^/]+/",
+        "predicts": "change_proposal",
+        "n_matched": 41806,
+        "precision": 1.0,
+        "recall": 1.0,
+        "n_correct": 41806
+      },
+      {
+        "rule": "(?:^|/)specs/\\d{3,}-[^/]+/spec\\.md$",
+        "predicts": "feature",
+        "n_matched": 52268,
+        "precision": 0.9341,
+        "recall": 0.9889,
+        "n_correct": 48822
+      },
+      {
+        "rule": "<fallback> na",
+        "predicts": "na",
+        "n_matched": 135290,
+        "precision": 0.9929,
+        "recall": 0.975
+      }
+    ],
+    "spec_role_rule_accuracy": [
+      {
+        "item": "路径规则复现 spec_role 的总体准确率",
+        "value": 0.9906
+      },
+      {
+        "item": "有规则命中的文件占比",
+        "value": 0.7126
+      },
+      {
+        "item": "未命中文件数（判为 na）",
+        "value": 135290
+      },
+      {
+        "item": "未命中文件里各 spec_role 的构成",
+        "value": "{'na': 134332, 'feature': 525, 'living': 433}"
+      }
+    ],
+    "content_family_dist": [
+      {
+        "content_family": "openspec",
+        "n": 216384,
+        "share": 0.4621
+      },
+      {
+        "content_family": "unknown",
+        "n": 199181,
+        "share": 0.4253
+      },
+      {
+        "content_family": "speckit",
+        "n": 44587,
+        "share": 0.0952
+      },
+      {
+        "content_family": "caffeine",
+        "n": 7264,
+        "share": 0.0155
+      },
+      {
+        "content_family": "agent_os",
+        "n": 667,
+        "share": 0.0014
+      },
+      {
+        "content_family": "moai",
+        "n": 224,
+        "share": 0.0005
+      }
+    ],
+    "cf_rule_confusion": [
+      [
+        "",
+        "true:openspec",
+        "true:other"
+      ],
+      [
+        "pred:delta>0",
+        216384,
+        63
+      ],
+      [
+        "pred:delta==0",
+        0,
+        251860
+      ]
+    ],
+    "link_traps": [
+      {
+        "trap": "spec_files ∩ openspec_artifact_files（(repo,path) 交集）",
+        "value": 0,
+        "note": "artifact 表里 8,366 个仓库全部也在 spec_files 中，但文件名不同（proposal/design/tasks.md vs spec.md）"
+      },
+      {
+        "trap": "kiro_files ∩ spec_files（(repo,path) 交集）",
+        "value": 0,
+        "note": "kiro 的 .kiro/specs/<feature>/{requirements,design,tasks}.md 与 spec_files 的 spec.md 不重叠"
+      },
+      {
+        "trap": "kiro_files ∩ spec_files（仅 file_path 交集）",
+        "value": 0
+      },
+      {
+        "trap": "kiro 与 spec_files 的仓库交集",
+        "value": 239,
+        "note": "239 个仓库两边都有文件，但文件级零重叠 → 合并后仓库数 < 两表相加"
+      },
+      {
+        "trap": "spec_files 中 (repo,path) 重复行",
+        "value": 20383,
+        "note": "470,795 行 → 450,412 个唯一 (repo,path)；同一路径被抓多次（多 search_run）"
+      },
+      {
+        "trap": "kiro_files 合并后文件增幅（原始行数口径）",
+        "value": 0.1731,
+        "note": "98,574/(470,795+98,574)"
+      },
+      {
+        "trap": "kiro_files 合并后文件增幅（集合口径）",
+        "value": 0.1796,
+        "note": "去重后合并文件 548,986 → 0.1796"
+      },
+      {
+        "trap": "kiro 合并后仓库增幅（原始口径）",
+        "value": 0.1502,
+        "note": "12,910/(73,031+12,910)；集合口径 12,910/85,702 = 0.1506"
+      },
+      {
+        "trap": "spec_files 中路径含 .kiro/ 的行",
+        "value": 202,
+        "note": "198 条以 .kiro/ 开头，4 条为 /.../.kiro/"
+      },
+      {
+        "trap": "pull_requests 仓库数 / 占比",
+        "value": 581,
+        "note": "581/73,031 = 0.00796"
+      },
+      {
+        "trap": "pull_requests.is_merged 全部为 1",
+        "value": true,
+        "note": "5,992 行全为 1：PR 表只收录已合并 PR，是抓取口径而非真实合并率"
+      }
+    ],
+    "cv_variants": [
+      {
+        "variant": "5类/按仓库分组/balanced（主口径）",
+        "n_rows": 269126,
+        "n_classes": 5,
+        "cv_macro_f1": 0.959,
+        "cv_macro_f1_folds": [
+          0.9497,
+          0.9861,
+          0.9409,
+          0.9491,
+          0.969
+        ],
+        "cv_accuracy": 0.9994,
+        "grouped_by_repo": true,
+        "class_weight": "balanced",
+        "seconds": 77
+      },
+      {
+        "variant": "5类/按仓库分组/无类权重",
+        "n_rows": 269126,
+        "n_classes": 5,
+        "cv_macro_f1": 0.8108,
+        "cv_macro_f1_folds": [
+          0.8315,
+          0.8754,
+          0.7644,
+          0.8221,
+          0.7605
+        ],
+        "cv_accuracy": 0.9957,
+        "grouped_by_repo": true,
+        "class_weight": "none",
+        "seconds": 36
+      },
+      {
+        "variant": "5类/随机 5 折（不分组，有仓库泄漏）",
+        "n_rows": 269126,
+        "n_classes": 5,
+        "cv_macro_f1": 0.9853,
+        "cv_macro_f1_folds": [
+          0.988,
+          0.9816,
+          0.9918,
+          0.987,
+          0.9783
+        ],
+        "cv_accuracy": 0.9997,
+        "grouped_by_repo": false,
+        "class_weight": "balanced",
+        "seconds": 32
+      },
+      {
+        "variant": "6类含 unknown/按仓库分组/balanced",
+        "n_rows": 468307,
+        "n_classes": 6,
+        "cv_macro_f1": 0.8021,
+        "cv_macro_f1_folds": [
+          0.7971,
+          0.8225,
+          0.812,
+          0.8053,
+          0.7738
+        ],
+        "cv_accuracy": 0.9862,
+        "grouped_by_repo": true,
+        "class_weight": "balanced",
+        "seconds": 46
+      }
+    ],
+    "cf_cv_setup": [
+      {
+        "item": "n_rows（5 类、去掉 unknown）",
+        "value": 269126
+      },
+      {
+        "item": "n_features",
+        "value": 37
+      },
+      {
+        "item": "class_counts",
+        "value": "{'openspec': 216384, 'speckit': 44587, 'caffeine': 7264, 'agent_os': 667, 'moai': 224}"
+      },
+      {
+        "item": "splitter",
+        "value": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=0)，groups=repo_name"
+      },
+      {
+        "item": "model",
+        "value": "HistGradientBoostingClassifier(max_iter=300, lr=0.1, class_weight='balanced')"
+      }
+    ],
+    "cf_majority_baseline_detail": [
+      {
+        "n_classes": 5,
+        "majority_class": "openspec",
+        "majority_share": 0.804,
+        "macro_f1_if_all_majority": 0.1783,
+        "n_rows": 269126
+      }
+    ],
+    "unknown_by_repo_size": [
+      {
+        "repo_size_bucket": "1",
+        "n_files": 51279,
+        "n_repos": 51279,
+        "unknown_share": 0.7576
+      },
+      {
+        "repo_size_bucket": "2-9",
+        "n_files": 53947,
+        "n_repos": 13696,
+        "unknown_share": 0.4715
+      },
+      {
+        "repo_size_bucket": "10-49",
+        "n_files": 123563,
+        "n_repos": 5856,
+        "unknown_share": 0.4006
+      },
+      {
+        "repo_size_bucket": ">=50",
+        "n_files": 239518,
+        "n_repos": 1680,
+        "unknown_share": 0.3565
+      }
+    ],
+    "unknown_by_repo_size_allrows": [
+      {
+        "repo_size_bucket": "1",
+        "n_files": 51707,
+        "unknown_share": 0.7596
+      },
+      {
+        "repo_size_bucket": ">=50",
+        "n_files": 240877,
+        "unknown_share": 0.3602
+      }
+    ],
+    "label_mismatch": [
+      {
+        "scope": "A: cf!=unknown 且 spec_tool 任意",
+        "n": 269126,
+        "n_mismatch": 16663,
+        "share": 0.0619
+      },
+      {
+        "scope": "B: 只保留 5 家族命名空间内的双标签（报告口径）",
+        "n": 252659,
+        "n_mismatch": 196,
+        "share": 0.000776
+      },
+      {
+        "scope": "C: 只 openspec/speckit 二选一",
+        "n": 244698,
+        "n_mismatch": 181
+      }
+    ],
+    "label_mismatch_pairs": [
+      [
+        "spec_tool\\content_family",
+        "agent_os",
+        "caffeine",
+        "moai",
+        "openspec",
+        "speckit"
+      ],
+      [
+        "agent_os",
+        0,
+        0,
+        0,
+        7,
+        0
+      ],
+      [
+        "moai",
+        0,
+        0,
+        0,
+        8,
+        0
+      ],
+      [
+        "openspec",
+        0,
+        0,
+        0,
+        0,
+        57
+      ],
+      [
+        "speckit",
+        2,
+        5,
+        2,
+        115,
+        0
+      ]
+    ],
+    "lang_threshold_sensitivity": [
+      {
+        "threshold": 0.005,
+        "charset": "Han",
+        "n_repos": 1688,
+        "n_files": 57131,
+        "en_share": 0.8814
+      },
+      {
+        "threshold": 0.005,
+        "charset": "Han+标点",
+        "n_repos": 1693,
+        "n_files": 57402,
+        "en_share": 0.882
+      },
+      {
+        "threshold": 0.01,
+        "charset": "Han",
+        "n_repos": 1654,
+        "n_files": 54644,
+        "en_share": 0.8762
+      },
+      {
+        "threshold": 0.01,
+        "charset": "Han+标点",
+        "n_repos": 1660,
+        "n_files": 55094,
+        "en_share": 0.8772
+      },
+      {
+        "threshold": 0.02,
+        "charset": "Han",
+        "n_repos": 1619,
+        "n_files": 52685,
+        "en_share": 0.8717
+      },
+      {
+        "threshold": 0.02,
+        "charset": "Han+标点",
+        "n_repos": 1623,
+        "n_files": 52746,
+        "en_share": 0.8718
+      },
+      {
+        "threshold": 0.03,
+        "charset": "Han",
+        "n_repos": 1584,
+        "n_files": 50752,
+        "en_share": 0.8677
+      },
+      {
+        "threshold": 0.03,
+        "charset": "Han+标点",
+        "n_repos": 1595,
+        "n_files": 51343,
+        "en_share": 0.8686
+      },
+      {
+        "threshold": 0.05,
+        "charset": "Han",
+        "n_repos": 1519,
+        "n_files": 45741,
+        "en_share": 0.8596
+      },
+      {
+        "threshold": 0.05,
+        "charset": "Han+标点",
+        "n_repos": 1536,
+        "n_files": 46960,
+        "en_share": 0.8631
+      }
+    ],
+    "lang_cjk_en_denominators": [
+      {
+        "denominator": "CJK 仓库中有 lang 的 spec 文件",
+        "n": 52671,
+        "en_share": 0.8717
+      },
+      {
+        "denominator": "CJK 仓库全部 spec 文件（无 lang 记为非 en）",
+        "n": 52685,
+        "en_share": 0.8715
+      }
+    ],
+    "lang_top15": [
+      {
+        "lang": "en",
+        "n": 426515,
+        "share": 0.9108
+      },
+      {
+        "lang": "es",
+        "n": 11156,
+        "share": 0.0238
+      },
+      {
+        "lang": "pt",
+        "n": 6939,
+        "share": 0.0148
+      },
+      {
+        "lang": "ja",
+        "n": 4770,
+        "share": 0.0102
+      },
+      {
+        "lang": "vi",
+        "n": 3732,
+        "share": 0.008
+      },
+      {
+        "lang": "de",
+        "n": 2366,
+        "share": 0.0051
+      },
+      {
+        "lang": "no",
+        "n": 2075,
+        "share": 0.0044
+      },
+      {
+        "lang": "ca",
+        "n": 1959,
+        "share": 0.0042
+      },
+      {
+        "lang": "ru",
+        "n": 1776,
+        "share": 0.0038
+      },
+      {
+        "lang": "fr",
+        "n": 1709,
+        "share": 0.0036
+      },
+      {
+        "lang": "ko",
+        "n": 1631,
+        "share": 0.0035
+      },
+      {
+        "lang": "zh-cn",
+        "n": 1550,
+        "share": 0.0033
+      },
+      {
+        "lang": "et",
+        "n": 326,
+        "share": 0.0007
+      },
+      {
+        "lang": "id",
+        "n": 319,
+        "share": 0.0007
+      },
+      {
+        "lang": "it",
+        "n": 291,
+        "share": 0.0006
+      }
+    ],
+    "lang_cjk_repo_scan_coverage": [
+      {
+        "item": "openspec_artifact_files 有正文字节的仓库",
+        "n": 8334
+      },
+      {
+        "item": "其中至少 1 个 CJK 字",
+        "n": 2030
+      },
+      {
+        "item": "其中 CJK 字占比 >= 2% 且正文 >= 200 字符",
+        "n": 1619
+      },
+      {
+        "item": "这些 CJK 仓库的 spec 文件数",
+        "n": 52685
+      },
+      {
+        "item": "其中 lang 非空",
+        "n": 52671
+      },
+      {
+        "item": "spec_files 全部仓库",
+        "n": 73031
+      }
+    ],
+    "lang_desc_proxy": [
+      {
+        "variant": "repo_description 含 CJK 字",
+        "n_repos": 2093
+      },
+      {
+        "variant": "repo_description 的 CJK 占比 >= 2%",
+        "n_repos": 2078
+      },
+      {
+        "variant": "spec_files 中有 lang 的仓库",
+        "n_repos": 72511
+      }
+    ]
+  },
+  "notes": [
+    "n_changes：报告 61,722。本模块主口径 A（refs 中出现的变更目录，=61,704）与之相对差 -0.03%，判 match；variants 表给出 7 种候选口径（60,601–97,146），报告未说明用的是哪一种。",
+    "spec_tool 的路径规则复现：18 条优先级规则 + adhoc_other 兜底，总体准确率 0.8170，有路径标记时 0.9934（覆盖 74.0%；见 tables.spec_tool_rule_repro / spec_tool_rule_accuracy）。即 tool 标签本质是路径投影；残差集中在 specs_generic / adhoc_other / docs_embedded / root_bare / caffeine 这 5 个「兜底/仓库上下文」类：caffeine 的路径形态与 root_bare 一样是根目录 spec.md（`\\.caffeine/` 命中 0 条），只能靠仓库上下文区分；speckit 的数字前缀特征目录规则precision 0.956，误判主要落在 specs_generic（2,262 条同形路径）。",
+    "spec_role 的路径规则复现：5 条规则 + na 兜底，总体准确率 0.9906，有规则命中时 0.9897（覆盖 71.3%）；archived/living/change_proposal 由 openspec 的 changes|specs 三段路径决定，feature 由 speckit 的 specs/<NNN>-<name>/spec.md 决定，config 由各工具的点目录决定，na 是残差类。",
+    "spec_tool 21 个取值与路径语法的对应：见 tables.spec_tool_rule_repro（每条正则的命中数/精确率/召回率）与 tables.spec_tool_path_syntax（每个取值的文件数、最常见二级路径前缀、最常见文件名、主导 role）。其中 16 个工具是纯点目录/固定目录标记（openspec/ conductor/ .specify/ .trae/ .opencode/ .claude/ .cursor/ .gsd/ .codex*/ .zenflow/ .kilocode/ .moai/ .specweave/ .specs/ .agent-os/ kitty-specs/），单条正则的精确率均 >= 0.99；speckit 的主体是 specs/<NNN>-<name>/spec.md（精确率 0.956）；剩余 adhoc_other / specs_generic / docs_embedded / root_bare / caffeine 是兜底或仓库上下文类，不存在区分它们的单条路径正则（caffeine 与根目录 spec.md 的 root_bare 同形）。",
+    "spec_role 同样由路径正则决定：archived=openspec/changes/archive/<date>-<name>，change_proposal=openspec/changes/<name>，living=openspec/specs/<capability>，feature=speckit 的 specs/<NNN>-<name>，config=各工具的配置目录，na=兜底。交叉表见 tables.tool_role_crosstab。",
+    "content_family_unknown_share 分母 = 468,307（有内容特征的行）；若用 470,795（含 2,488 个无特征文件）则为 0.4231。报告 0.425 对应前者。",
+    "单规则 n_delta_headers>0 → openspec：TP=216,384 FP=63（{'speckit': 35, 'moai': 28}）FN=0，precision 0.999709 / recall 1.000000 / F1 0.999854。规则几乎就是 openspec 模板的定义本身（## ADDED/MODIFIED/REMOVED Requirements），因此 precision<1 只来自 35 个 speckit 与 28 个 moai 文件也带 delta 头。",
+    "cf_majority_baseline=0.1783 只在「5 类、去掉 unknown」的全集（269,126 行、类占比 0.8040、2p/(1+p)/5=0.1783）下成立；若含 unknown 的 6 类，同一公式给 0.1053。因此 CV 的类别空间取 5 类，与报告一致。",
+    "cf_cv_macro_f1：按 SPEC 要求做按仓库分组 5 折（StratifiedGroupKFold, seed=0），37 特征、HistGradientBoosting(max_iter=300)。主口径得 0.9590，低于报告 0.9751。差异来源可核查：(1) 不加权时 macro-F1 只有 0.8108——216,384:224 的极端不平衡使 moai/agent_os 两类被忽略，报告显然用了类权重或重采样；(2) 去掉仓库分组（随机 5 折）后升到 0.9853，说明报告的高值很可能含同仓库模板泄漏；(3) 主口径的损失几乎全部来自 moai(n=224,F1≈0.80) 与 agent_os(n=667,F1≈0.95)，其余三类 F1≈1.000。我们没有为凑 0.9751 改切分或加特征。",
+    "cf_unknown_* 分母 = 有内容特征的文件（1 篇仓库 51,279 个文件；>=50 篇 239,518 个）。若把无特征的 428/1,359 个文件也算作 unknown，则分别为 0.7596/0.3602（偏 0.002/0.004），报告用的是「有特征」分母。结论：unknown 几乎是小仓库现象（1 篇 75.8% → >=50 篇 35.6%），label 的可判定性随仓库规模上升，说明 content_family 是「模板可见性」而非文件属性。",
+    "spec_tool_content_family_mismatch：两个 label 的取值域不同（tool 21 值 vs family 6 值），直接等值比较会把 specs_generic/adhoc_other/trae 等兜底路径全算成「不一致」（0.0619）。报告 0.0008 只在两边都落在同一 5 家族命名空间时成立：196/252,659 = 0.000776。不一致对以 speckit→openspec 115 为主（speckit 仓库里混入 openspec delta 文件），说明两套 label 是同一条路径规则的两次投影。",
+    "lang 代理口径（正文不可得）：spec_files 没有 file_content，只有 spec_content_features 的 lang 标签；因此用 openspec_artifact_files.content 做仓库级正文代理——把同一仓库的全部 proposal/design/tasks.md 正文拼起来，算 Han 字（U+3400–4DBF/U+4E00–9FFF/U+F900–FAFF）字符占比，要求正文 >= 200 字符、占比 >= 2%，得 1,619 个 CJK 仓库。报告 1,665，相对差 -2.8%（near）。",
+    "该代理只能覆盖 openspec_artifact_files 出现的 8,334 个仓库（占全部 73,031 的 11.4%），因为没有别处有正文；所以 1,619 是「可测子集」的计数，不是全语料计数，报告 1,665 若来自全语料则应更高，二者接近反而说明报告也只在可测子集上做。阈值敏感性见 tables.lang_threshold_sensitivity（1%/2%/5% → 1,654/1,619/1,519，Han+标点略高），描述代理见 lang_desc_proxy。",
+    "lang_cjk_labelled_en_share：CJK 仓库中 52,671 个有 lang 的 spec 文件里 87.2% 被标 en（报告 0.8396，相对差 3.8%，near）。方向一致且量级相同：lang 检测器把中文正文判成 en，说明 lang label 对中文基本失效，不能作为语言维度使用。差异可能来自报告把 zh-cn（540 个）之外的 ja/vi/ca/no 文件也算作「非 en」，或用了不同的 CJK 仓库集合。",
+    "判定汇总：match=27，near=3（共 30 项）。",
+    "数据坑：spec_files 470,795 行只有 450,412 个唯一 (repo,path)，40,711 行是同路径重复抓取；本模块的所有比例都按「行」计（与报告一致），交集类指标按 (repo,path) 集合计。",
+    "spec_files 的 not_spec_filter 全为 0，pull_requests.is_merged 全为 1 —— 两个字段在本快照里没有信息量，不能当作「已过滤噪声」「真实合并率」使用。"
+  ],
+  "checks": [
+    {
+      "target": 470795,
+      "computed": 470795,
+      "status": "match"
+    },
+    {
+      "target": 73031,
+      "computed": 73031,
+      "status": "match"
+    },
+    {
+      "target": 780335,
+      "computed": 780335,
+      "status": "match"
+    },
+    {
+      "target": 2421323,
+      "computed": 2421323,
+      "status": "match"
+    },
+    {
+      "target": 266230,
+      "computed": 266230,
+      "status": "match"
+    },
+    {
+      "target": 435401,
+      "computed": 435401,
+      "status": "match"
+    },
+    {
+      "target": 61722,
+      "computed": 61704,
+      "status": "match"
+    },
+    {
+      "target": 0.9895,
+      "computed": 0.9895,
+      "status": "match"
+    },
+    {
+      "target": 21,
+      "computed": 21,
+      "status": "match"
+    },
+    {
+      "target": 0.425,
+      "computed": 0.4253,
+      "status": "match"
+    },
+    {
+      "target": 0.9997,
+      "computed": 0.9997,
+      "status": "match"
+    },
+    {
+      "target": 1.0,
+      "computed": 1.0,
+      "status": "match"
+    },
+    {
+      "target": 0.9999,
+      "computed": 0.9999,
+      "status": "match"
+    },
+    {
+      "target": 98574,
+      "computed": 98574,
+      "status": "match"
+    },
+    {
+      "target": 12910,
+      "computed": 12910,
+      "status": "match"
+    },
+    {
+      "target": 0,
+      "computed": 0,
+      "status": "match"
+    },
+    {
+      "target": 0,
+      "computed": 0,
+      "status": "match"
+    },
+    {
+      "target": 202,
+      "computed": 202,
+      "status": "match"
+    },
+    {
+      "target": 0.1731,
+      "computed": 0.1731,
+      "status": "match"
+    },
+    {
+      "target": 0.1502,
+      "computed": 0.1502,
+      "status": "match"
+    },
+    {
+      "target": 581,
+      "computed": 581,
+      "status": "match"
+    },
+    {
+      "target": 0.008,
+      "computed": 0.008,
+      "status": "match"
+    },
+    {
+      "target": true,
+      "computed": true,
+      "status": "match"
+    },
+    {
+      "target": 0.9751,
+      "computed": 0.959,
+      "status": "near"
+    },
+    {
+      "target": 0.1783,
+      "computed": 0.1783,
+      "status": "match"
+    },
+    {
+      "target": 0.7576,
+      "computed": 0.7576,
+      "status": "match"
+    },
+    {
+      "target": 0.3564,
+      "computed": 0.3565,
+      "status": "match"
+    },
+    {
+      "target": 0.0008,
+      "computed": 0.000776,
+      "status": "match"
+    },
+    {
+      "target": 1665,
+      "computed": 1619,
+      "status": "near"
+    },
+    {
+      "target": 0.8396,
+      "computed": 0.8717,
+      "status": "near"
+    }
+  ]
+}

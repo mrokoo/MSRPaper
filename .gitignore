@@ -1,0 +1,8 @@
+# Raw data and the large generated master table are not committed.
+data/*.parquet
+out/master_files.parquet
+
+# Python cache files
+__pycache__/
+*.pyc
+.venv/

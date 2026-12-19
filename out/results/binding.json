@@ -1,0 +1,638 @@
+{
+  "metrics": {
+    "change_status": {
+      "full": 0.707,
+      "partial": 0.1952,
+      "none": 0.0741,
+      "uncheckable": 0.0237
+    },
+    "ghost_refs": 34227,
+    "ghost_share_all": 0.1004,
+    "ghost_share_checkable": 0.0829,
+    "ghost_narrow_share": 0.0828,
+    "exists_narrow_share": 0.8902,
+    "p_done_given_exists": 0.8248,
+    "p_done_given_missing": 0.6585,
+    "tasks_full_share": 0.746,
+    "size_gradient": {
+      "~0_9KB": 0.8389,
+      "~10_9KB": 0.5391
+    },
+    "size_rho": -0.1441,
+    "full_ghost_rate": 0.0847,
+    "partial_ghost_rate": 0.0744,
+    "ghost_from_full_share": 0.6915,
+    "repos_done30": 2230,
+    "repos_ghost_gt50_share": 0.0242,
+    "top20_ghost_share": 0.0982,
+    "worst_repo_ghost": 1.0,
+    "has_tasks_alive": {
+      "true": 0.0843,
+      "false": 0.3231
+    },
+    "has_design_alive": {
+      "true": 0.0472,
+      "false": 0.2811
+    },
+    "path_depth_resolution": {
+      "1": 0.7823,
+      "2": 0.8399,
+      "3": 0.8574,
+      "4": 0.8613,
+      "5": 0.8463
+    }
+  },
+  "tables": {
+    "change_status_variants": [
+      {
+        "variant": "tasks+refs & r<0.5",
+        "n": 61744,
+        "full": 0.707,
+        "partial": 0.1952,
+        "none": 0.0741,
+        "uncheckable": 0.0237
+      },
+      {
+        "variant": "tasks+refs & r==0 为 none",
+        "n": 61744,
+        "full": 0.707,
+        "partial": 0.2218,
+        "none": 0.0475,
+        "uncheckable": 0.0237
+      },
+      {
+        "variant": "refs_all & r<0.5",
+        "n": 62472,
+        "full": 0.7043,
+        "partial": 0.1952,
+        "none": 0.0739,
+        "uncheckable": 0.0266
+      },
+      {
+        "variant": "checkable_only & r<0.5",
+        "n": 60811,
+        "full": 0.7235,
+        "partial": 0.2005,
+        "none": 0.076,
+        "uncheckable": 0.0
+      }
+    ],
+    "size_deciles": [
+      {
+        "decile": 1,
+        "n": 9172,
+        "median_kb": 0.488,
+        "full_share": 0.7802
+      },
+      {
+        "decile": 2,
+        "n": 9129,
+        "median_kb": 0.892,
+        "full_share": 0.8389
+      },
+      {
+        "decile": 3,
+        "n": 9139,
+        "median_kb": 1.251,
+        "full_share": 0.827
+      },
+      {
+        "decile": 4,
+        "n": 9134,
+        "median_kb": 1.638,
+        "full_share": 0.8101
+      },
+      {
+        "decile": 5,
+        "n": 9150,
+        "median_kb": 2.072,
+        "full_share": 0.7934
+      },
+      {
+        "decile": 6,
+        "n": 9140,
+        "median_kb": 2.601,
+        "full_share": 0.7708
+      },
+      {
+        "decile": 7,
+        "n": 9130,
+        "median_kb": 3.286,
+        "full_share": 0.7441
+      },
+      {
+        "decile": 8,
+        "n": 9143,
+        "median_kb": 4.264,
+        "full_share": 0.7033
+      },
+      {
+        "decile": 9,
+        "n": 9141,
+        "median_kb": 5.934,
+        "full_share": 0.6529
+      },
+      {
+        "decile": 10,
+        "n": 9140,
+        "median_kb": 10.641,
+        "full_share": 0.5391
+      }
+    ],
+    "ghost_by_completion": [
+      {
+        "group": "full",
+        "n_changes": 44412,
+        "n_ghost_refs": 23667,
+        "ghost_rate_all_refs": 0.0847,
+        "ghost_rate_checked": 0.0883
+      },
+      {
+        "group": "partial",
+        "n_changes": 15866,
+        "n_ghost_refs": 10560,
+        "ghost_rate_all_refs": 0.0744,
+        "ghost_rate_checked": 0.0852
+      }
+    ],
+    "top20_repos_by_gcr": [
+      {
+        "repo": "liverty-music/specification",
+        "n_done": 1880,
+        "ghost_refs": 1880,
+        "gcr": 1.0
+      },
+      {
+        "repo": "TDGameStudio/AngelscriptProject",
+        "n_done": 189,
+        "ghost_refs": 189,
+        "gcr": 1.0
+      },
+      {
+        "repo": "niracler/nini-dev",
+        "n_done": 43,
+        "ghost_refs": 43,
+        "gcr": 1.0
+      },
+      {
+        "repo": "OZeppelin/movies",
+        "n_done": 42,
+        "ghost_refs": 42,
+        "gcr": 1.0
+      },
+      {
+        "repo": "Lakhdeep/rabin",
+        "n_done": 39,
+        "ghost_refs": 39,
+        "gcr": 1.0
+      },
+      {
+        "repo": "songoku-03/Pathora_H",
+        "n_done": 39,
+        "ghost_refs": 39,
+        "gcr": 1.0
+      },
+      {
+        "repo": "Phathdt/bookee",
+        "n_done": 38,
+        "ghost_refs": 38,
+        "gcr": 1.0
+      },
+      {
+        "repo": "bdpedigo/metacatalog",
+        "n_done": 32,
+        "ghost_refs": 32,
+        "gcr": 1.0
+      },
+      {
+        "repo": "daodaoedu/daodao",
+        "n_done": 188,
+        "ghost_refs": 187,
+        "gcr": 0.9947
+      },
+      {
+        "repo": "narakuR/DID",
+        "n_done": 53,
+        "ghost_refs": 52,
+        "gcr": 0.9811
+      },
+      {
+        "repo": "dapr-cn/docs",
+        "n_done": 43,
+        "ghost_refs": 42,
+        "gcr": 0.9767
+      },
+      {
+        "repo": "Sunday233/fde-test",
+        "n_done": 73,
+        "ghost_refs": 70,
+        "gcr": 0.9589
+      },
+      {
+        "repo": "buihongduc132/pi-curator",
+        "n_done": 30,
+        "ghost_refs": 27,
+        "gcr": 0.9
+      },
+      {
+        "repo": "Jzxccc/memory-tool",
+        "n_done": 47,
+        "ghost_refs": 42,
+        "gcr": 0.8936
+      },
+      {
+        "repo": "ClaudioASantana/agencia-em1.click-backend",
+        "n_done": 34,
+        "ghost_refs": 30,
+        "gcr": 0.8824
+      },
+      {
+        "repo": "vicente-magalhaes/lais-financia",
+        "n_done": 38,
+        "ghost_refs": 33,
+        "gcr": 0.8684
+      },
+      {
+        "repo": "kamiltrzcinski/symulator",
+        "n_done": 35,
+        "ghost_refs": 30,
+        "gcr": 0.8571
+      },
+      {
+        "repo": "ccradle/findABed",
+        "n_done": 544,
+        "ghost_refs": 465,
+        "gcr": 0.8548
+      },
+      {
+        "repo": "carlosacostap-unca/consultorio-oftalmologico-copy",
+        "n_done": 55,
+        "ghost_refs": 47,
+        "gcr": 0.8545
+      },
+      {
+        "repo": "atraineedeveloper/enub",
+        "n_done": 41,
+        "ghost_refs": 35,
+        "gcr": 0.8537
+      }
+    ],
+    "r7_variants": {
+      "alive365_H_file": {
+        "has_tasks": {
+          "true": 0.0843,
+          "false": 0.3231
+        },
+        "has_design": {
+          "true": 0.0472,
+          "false": 0.2811
+        }
+      },
+      "alive90_file": {
+        "has_tasks": {
+          "0": 0.2279,
+          "1": 0.0526
+        },
+        "has_design": {
+          "0": 0.1908,
+          "1": 0.0353
+        }
+      },
+      "alive90_repo_any": {
+        "has_tasks": {
+          "0": 0.2006,
+          "1": 0.2472
+        },
+        "has_design": {
+          "0": 0.19,
+          "1": 0.3605
+        }
+      }
+    },
+    "ghost_shares": [
+      {
+        "denominator": "all_done_refs",
+        "n": 340914,
+        "share": 0.1004
+      },
+      {
+        "denominator": "checkable_refs",
+        "n": 413062,
+        "share": 0.0829
+      },
+      {
+        "denominator": "done_checkable_refs",
+        "n": 332049,
+        "share": 0.1031
+      },
+      {
+        "denominator": "ghost_from_full(doc_weighted)",
+        "n": 44412,
+        "share": 0.7612
+      }
+    ],
+    "path_depth_resolution_table": [
+      {
+        "depth": 1,
+        "n_refs": 136815,
+        "checkable": 127692,
+        "exists": 107034,
+        "resolution": 0.7823
+      },
+      {
+        "depth": 2,
+        "n_refs": 61348,
+        "checkable": 58257,
+        "exists": 51528,
+        "resolution": 0.8399
+      },
+      {
+        "depth": 3,
+        "n_refs": 97343,
+        "checkable": 93615,
+        "exists": 83462,
+        "resolution": 0.8574
+      },
+      {
+        "depth": 4,
+        "n_refs": 74353,
+        "checkable": 71454,
+        "exists": 64038,
+        "resolution": 0.8613
+      },
+      {
+        "depth": 5,
+        "n_refs": 40631,
+        "checkable": 38403,
+        "exists": 34384,
+        "resolution": 0.8463
+      },
+      {
+        "depth": 6,
+        "n_refs": 15483,
+        "checkable": 14699,
+        "exists": 12924,
+        "resolution": 0.8347
+      },
+      {
+        "depth": 7,
+        "n_refs": 5495,
+        "checkable": 5275,
+        "exists": 4624,
+        "resolution": 0.8415
+      },
+      {
+        "depth": 8,
+        "n_refs": 2129,
+        "checkable": 1985,
+        "exists": 1649,
+        "resolution": 0.7745
+      },
+      {
+        "depth": 9,
+        "n_refs": 940,
+        "checkable": 878,
+        "exists": 744,
+        "resolution": 0.7915
+      },
+      {
+        "depth": 10,
+        "n_refs": 501,
+        "checkable": 452,
+        "exists": 399,
+        "resolution": 0.7964
+      },
+      {
+        "depth": 11,
+        "n_refs": 204,
+        "checkable": 193,
+        "exists": 164,
+        "resolution": 0.8039
+      },
+      {
+        "depth": 12,
+        "n_refs": 100,
+        "checkable": 100,
+        "exists": 84,
+        "resolution": 0.84
+      },
+      {
+        "depth": 13,
+        "n_refs": 35,
+        "checkable": 35,
+        "exists": 28,
+        "resolution": 0.8
+      },
+      {
+        "depth": 14,
+        "n_refs": 13,
+        "checkable": 13,
+        "exists": 12,
+        "resolution": 0.9231
+      },
+      {
+        "depth": 15,
+        "n_refs": 9,
+        "checkable": 9,
+        "exists": 8,
+        "resolution": 0.8889
+      },
+      {
+        "depth": 16,
+        "n_refs": 1,
+        "checkable": 1,
+        "exists": 1,
+        "resolution": 1.0
+      },
+      {
+        "depth": 29,
+        "n_refs": 1,
+        "checkable": 1,
+        "exists": 0,
+        "resolution": 0.0
+      }
+    ],
+    "narrow_definition": [
+      {
+        "n_tech_named": 5026,
+        "n_tech_named_depth_ge2": 0,
+        "n_narrow": 298586,
+        "narrow_done": 237361,
+        "narrow_checkable": 285370,
+        "narrow_exists": 254049,
+        "narrow_ghost": 19658
+      }
+    ],
+    "counts": [
+      {
+        "refs": 435401,
+        "done": 340914,
+        "checkable": 413062,
+        "done_checkable": 332049,
+        "done_uncheckable": 8865,
+        "changes_with_refs": 62472,
+        "changes_universe": 61744,
+        "tasks_docs": 91418,
+        "tasks_full_docs": 68195
+      }
+    ]
+  },
+  "notes": [
+    "变更全集：报告 §3.3 的 61,722 个 change 只可能由“有 tasks.md（n_tasks>0）且有代码引用的 change 目录”构成。本数据该交集为 61744，与 61,722 差 22（0.04%）；有代码引用的 change 共 62472 个（其中 60811 个可校验、1661 个有引用但无锚点）。三种宇宙的完整四态见 tables.change_status_variants。“不可校验”偏高（本数据 2.37%，报告 1.77%）的原因：可校验性在 change 内是全有/全无的（1,635 个 change 的全部引用 anchor_sha 缺失、26 个 change 的 exists_at_anchor=2，无一例混合），本数据落在变更全集里的不可校验 change 有 1,466 个；按报告 1.77%×61,722 反推只有 1,092 个，即其构建时约 374 个 change 拿到了 anchor（可能用了默认分支 HEAD 兜底）。",
+    "change_status 的“部分/基本未”界线：若按字面 r==0 才算“基本未”，得到 0.0475（与报告 0.0748 差 1.6 倍）；把界线放在 r<0.5（“不到一半引用有代码”）时三档同时对上报告（0.7107/0.1968/0.0748）：本数据 43,650/12,050/4,578，与报告隐含计数（按 61,722 折算 43,858/12,147/4,617）差 208/97/39 个 change。0<r<0.5 的 change 有 3,000 余个，是自然形成的“基本未兑现”档，报告口径应即如此，SPEC 里“r=0 基本未”是对该档的简化描述（字面口径的四态见 tables.change_status_variants 第 2 行）。",
+    "收窄口径“技术名”定义：库/产品名（Next.js、Node.js、Chart.js、Three.js、Alpine.js、Commander.js、xterm.js、highlight.js、llama.cpp 等）、纯扩展名（.ts/.js/.d.ts）、无目录前缀的通配模式（*.test.ts）。这些全部是单段路径，被 depth>=2 条件同时排除，所以深度>=2 上被技术名规则再排除的是 0 条；收窄口径实质等于“code_path 含 /”，ghost 分母=收窄后全部已勾选，exists 分母=收窄后可校验。",
+    "R8“解析率”= exists_at_anchor==1 / 该层引用数（分母含不可校验）。若把分母换成可校验子集，1 层为 0.838、4 层为 0.897，与报告的 78.2%/86.1% 对不上；用全引用作分母时 1 层 78.2%、4 层 86.1% 精确复现，说明报告所谓“解析率”其实是“按原样写出的路径在 anchor 上找得到文件的比例”。resolved_path 只在 exists=1 时非空（332,105 条，占 exists=1 的 92%），因此无法作为解析判据本身。",
+    "全勾/部分完成幽灵率：报告 8.48%/7.24% 只在“幽灵率分母 = 该 change 全部引用数”时复现（本数据 8.47%/7.44%）；若分母取“已勾选可校验”则为 8.83%/8.52%（差距变小）。幽灵引用 75.6% 来自全勾文档这一条未按引用求和复现（本数据 69.15%）：本数据全勾文档占 73.7% 的 change、却只贡献 69.1% 的幽灵引用（其每引用幽灵率 9.37% 池化，低于部分完成文档的 13.3%）。若改成“文档等权”（每组文档数×组均幽灵率）则为 0.7612，与报告 75.6% 吻合——报告很可能是在文档级取均值而非对幽灵引用求和。方向（全勾 8.47% > 部分 7.44%）与报告一致。",
+    "仓库集中度：n_done>=30 的 2,230 个仓库与报告完全一致，全部仓库的 GCR 中位/p75/p90=0.040/0.151/0.429 也精确复现；top-20 必须按 GCR 排序（并列时按幽灵数）才得到 9.82%（按幽灵数排序为 17.0%），说明报告指的是“最差 20 个仓库”；最差仓库 liverty-music/specification 1,880/1,880=100% 精确复现。但“幽灵率>50% 的仓库占 3.9%”未复现：本数据所有合理口径（ghost/done_checkable、ghost/done、1-realization、change 均值、分位）都给 2.1%–2.5%（54/2,230）；把阈值放宽到 gcr>0.40 才是 85/2,230=3.81%。报告值高约 1.5pp，可能是其仓库表用了不同的 change 宇宙（含不可校验 change）或更早的数据版本。",
+    "R7：报告 8.4%/32.7%（has_tasks）与 4.7%/28.4%（has_design）在本数据只有把“alive”放宽到“一年内有提交且总提交≥2”（age_last<=365，分母=有提交历史的 469,322 份文件）时才复现：4 个值 8.43%/32.31%、4.72%/28.11%，全部落在 ±0.004 内。SPEC 字面的 alive90（age_last<=90）给 5.26%/22.79%、3.53%/19.08%，方向同（负相关）但水平低约 1.4–1.6 倍。alive90 定义本身已核对无误（与主表 100% 一致，全体 alive90=12.93% 与报告 V5 的 12.9% 吻合），故 R7 的差异来自“alive”的时间窗而非标签定义；两种口径都列在 tables.r7_variants。",
+    "tasks.md 全勾率与大小梯度的样本是 91,418 个 n_tasks>0 的 tasks.md 文档；size_gradient 取 n_bytes 十分位的第 2 分位（中位 0.89 KB，全勾 83.89%）与第 10 分位（中位 10.64 KB，全勾 53.91%）——与报告的 0.9KB/83.89%、10.9KB/53.91% 一一对应。ρ=-0.144 用连续完成率 n_tasks_done/n_tasks 计算（用二值全勾标志会得到 -0.173）。",
+    "本模块不重跑主表、不改共享文件；所有分母（引用数、已勾选数、可校验数、change 数）都在 tables.counts 中给出，便于逐项复核。"
+  ],
+  "checks": [
+    {
+      "target": "change_status.full = 0.7107",
+      "computed": "0.707",
+      "status": "near",
+      "note": "r=1；N=61,744（tasks+refs）"
+    },
+    {
+      "target": "change_status.partial = 0.1968",
+      "computed": "0.1952",
+      "status": "match",
+      "note": "0.5<=r<1"
+    },
+    {
+      "target": "change_status.none = 0.0748",
+      "computed": "0.0741",
+      "status": "match",
+      "note": "r<0.5"
+    },
+    {
+      "target": "change_status.uncheckable = 0.0177",
+      "computed": "0.0237",
+      "status": "diverge",
+      "note": "无任何可校验引用"
+    },
+    {
+      "target": "ghost_refs = 34227",
+      "computed": "34227",
+      "status": "match"
+    },
+    {
+      "target": "ghost_share_all = 0.1004",
+      "computed": "0.1004",
+      "status": "match"
+    },
+    {
+      "target": "ghost_share_checkable = 0.0829",
+      "computed": "0.0829",
+      "status": "match",
+      "note": "SPEC 未给值，报告括号内 8.29% 同此口径"
+    },
+    {
+      "target": "ghost_narrow_share = 0.0829",
+      "computed": "0.0828",
+      "status": "match"
+    },
+    {
+      "target": "exists_narrow_share = 0.891",
+      "computed": "0.8902",
+      "status": "match"
+    },
+    {
+      "target": "p_done_given_exists = 0.8248",
+      "computed": "0.8248",
+      "status": "match"
+    },
+    {
+      "target": "p_done_given_missing = 0.6585",
+      "computed": "0.6585",
+      "status": "match"
+    },
+    {
+      "target": "tasks_full_share = 0.746",
+      "computed": "0.746",
+      "status": "match"
+    },
+    {
+      "target": "size_gradient.~0_9KB = 0.8389",
+      "computed": "0.8389",
+      "status": "match"
+    },
+    {
+      "target": "size_gradient.~10_9KB = 0.5391",
+      "computed": "0.5391",
+      "status": "match"
+    },
+    {
+      "target": "size_rho = -0.144",
+      "computed": "-0.1441",
+      "status": "match"
+    },
+    {
+      "target": "full_ghost_rate = 0.0848",
+      "computed": "0.0847",
+      "status": "match"
+    },
+    {
+      "target": "partial_ghost_rate = 0.0724",
+      "computed": "0.0744",
+      "status": "match"
+    },
+    {
+      "target": "ghost_from_full_share = 0.756",
+      "computed": "0.6915",
+      "status": "diverge"
+    },
+    {
+      "target": "repos_done30 = 2230",
+      "computed": "2230",
+      "status": "match"
+    },
+    {
+      "target": "repos_ghost_gt50_share = 0.039",
+      "computed": "0.0242",
+      "status": "diverge"
+    },
+    {
+      "target": "top20_ghost_share = 0.0982",
+      "computed": "0.0982",
+      "status": "match"
+    },
+    {
+      "target": "worst_repo_ghost = 1.0",
+      "computed": "1.0",
+      "status": "match"
+    },
+    {
+      "target": "has_tasks_alive.true = 0.084",
+      "computed": "0.0843",
+      "status": "match"
+    },
+    {
+      "target": "has_tasks_alive.false = 0.327",
+      "computed": "0.3231",
+      "status": "near"
+    },
+    {
+      "target": "has_design_alive.true = 0.047",
+      "computed": "0.0472",
+      "status": "match"
+    },
+    {
+      "target": "has_design_alive.false = 0.284",
+      "computed": "0.2811",
+      "status": "near"
+    },
+    {
+      "target": "path_depth_resolution.1 = 0.782",
+      "computed": "0.7823",
+      "status": "match"
+    },
+    {
+      "target": "path_depth_resolution.4 = 0.861",
+      "computed": "0.8613",
+      "status": "match"
+    }
+  ]
+}

@@ -1,0 +1,2186 @@
+{
+  "rows": [
+    {
+      "module": "labels",
+      "metric": "n_spec_files",
+      "target": 470795,
+      "computed": 470795,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "470795 vs 470795 (Δ=+0)",
+      "source": "REPORT §1.1"
+    },
+    {
+      "module": "labels",
+      "metric": "n_repos",
+      "target": 73031,
+      "computed": 73031,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "73031 vs 73031 (Δ=+0)",
+      "source": "REPORT §1.1"
+    },
+    {
+      "module": "labels",
+      "metric": "n_commits",
+      "target": 780335,
+      "computed": 780335,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "780335 vs 780335 (Δ=+0)",
+      "source": "REPORT §1.1"
+    },
+    {
+      "module": "labels",
+      "metric": "n_links",
+      "target": 2421323,
+      "computed": 2421323,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "2.42132e+06 vs 2.42132e+06 (Δ=+0)",
+      "source": "REPORT §1.1"
+    },
+    {
+      "module": "labels",
+      "metric": "n_artifacts",
+      "target": 266230,
+      "computed": 266230,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "266230 vs 266230 (Δ=+0)",
+      "source": "REPORT §1.1"
+    },
+    {
+      "module": "labels",
+      "metric": "n_refs",
+      "target": 435401,
+      "computed": 435401,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "435401 vs 435401 (Δ=+0)",
+      "source": "REPORT §1.1"
+    },
+    {
+      "module": "labels",
+      "metric": "spec_md_name_share",
+      "target": 0.9895,
+      "computed": 0.989484,
+      "kind": "prop",
+      "tol": 0.002,
+      "status": "match",
+      "detail": "0.989484 vs 0.9895 (Δ=-1.6e-05)",
+      "source": "REPORT §1.1"
+    },
+    {
+      "module": "labels",
+      "metric": "n_tool_values",
+      "target": 21,
+      "computed": 21,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "21 vs 21 (Δ=+0)",
+      "source": "REPORT §1.1"
+    },
+    {
+      "module": "labels",
+      "metric": "content_family_unknown_share",
+      "target": 0.425,
+      "computed": 0.425321423766888,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.425321 vs 0.425 (Δ=+0.000321424)",
+      "source": "REPORT §1.2"
+    },
+    {
+      "module": "labels",
+      "metric": "cf_rule_precision",
+      "target": 0.9997,
+      "computed": 0.999709,
+      "kind": "prop",
+      "tol": 0.002,
+      "status": "match",
+      "detail": "0.999709 vs 0.9997 (Δ=+9e-06)",
+      "source": "REPORT §1.2"
+    },
+    {
+      "module": "labels",
+      "metric": "cf_rule_recall",
+      "target": 1.0,
+      "computed": 1.0,
+      "kind": "prop",
+      "tol": 0.002,
+      "status": "match",
+      "detail": "1 vs 1 (Δ=+0)",
+      "source": "REPORT §1.2"
+    },
+    {
+      "module": "labels",
+      "metric": "cf_rule_f1",
+      "target": 0.9999,
+      "computed": 0.999854,
+      "kind": "prop",
+      "tol": 0.002,
+      "status": "match",
+      "detail": "0.999854 vs 0.9999 (Δ=-4.6e-05)",
+      "source": "REPORT §1.2"
+    },
+    {
+      "module": "labels",
+      "metric": "cf_cv_macro_f1",
+      "target": 0.9751,
+      "computed": 0.959,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "near",
+      "detail": "0.959 vs 0.9751 (Δ=-0.0161)",
+      "source": "REPORT §1.2"
+    },
+    {
+      "module": "labels",
+      "metric": "cf_majority_baseline",
+      "target": 0.1783,
+      "computed": 0.178274,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.178274 vs 0.1783 (Δ=-2.6e-05)",
+      "source": "REPORT §1.2"
+    },
+    {
+      "module": "labels",
+      "metric": "cf_unknown_small_repo_share",
+      "target": 0.7576,
+      "computed": 0.7576,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.7576 vs 0.7576 (Δ=+0)",
+      "source": "REPORT §1.2"
+    },
+    {
+      "module": "labels",
+      "metric": "cf_unknown_large_repo_share",
+      "target": 0.3564,
+      "computed": 0.3565,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.3565 vs 0.3564 (Δ=+0.0001)",
+      "source": "REPORT §1.2"
+    },
+    {
+      "module": "labels",
+      "metric": "spec_tool_content_family_mismatch",
+      "target": 0.0008,
+      "computed": 0.000776,
+      "kind": "prop",
+      "tol": 0.002,
+      "status": "match",
+      "detail": "0.000776 vs 0.0008 (Δ=-2.4e-05)",
+      "source": "REPORT §1.2"
+    },
+    {
+      "module": "labels",
+      "metric": "lang_cjk_repos",
+      "target": 1665,
+      "computed": 1619,
+      "kind": "count",
+      "tol": 0.05,
+      "status": "match",
+      "detail": "1619 vs 1665 (Δ=-46)",
+      "source": "REPORT §1.2"
+    },
+    {
+      "module": "labels",
+      "metric": "lang_cjk_labelled_en_share",
+      "target": 0.8396,
+      "computed": 0.8717,
+      "kind": "prop",
+      "tol": 0.03,
+      "status": "near",
+      "detail": "0.8717 vs 0.8396 (Δ=+0.0321)",
+      "source": "REPORT §1.2"
+    },
+    {
+      "module": "labels",
+      "metric": "is_merged_all_one",
+      "target": true,
+      "computed": true,
+      "kind": "bool",
+      "tol": 0,
+      "status": "match",
+      "detail": "True",
+      "source": "REPORT §1.1"
+    },
+    {
+      "module": "labels",
+      "metric": "kiro_files",
+      "target": 98574,
+      "computed": 98574,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "98574 vs 98574 (Δ=+0)",
+      "source": "REPORT §1.1"
+    },
+    {
+      "module": "labels",
+      "metric": "kiro_repos",
+      "target": 12910,
+      "computed": 12910,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "12910 vs 12910 (Δ=+0)",
+      "source": "REPORT §1.1"
+    },
+    {
+      "module": "labels",
+      "metric": "kiro_merge_file_growth",
+      "target": 0.1731,
+      "computed": 0.17312849839032332,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.173128 vs 0.1731 (Δ=+2.84984e-05)",
+      "source": "REPORT §1.1"
+    },
+    {
+      "module": "labels",
+      "metric": "kiro_merge_repo_growth",
+      "target": 0.1502,
+      "computed": 0.15021933652156713,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.150219 vs 0.1502 (Δ=+1.93365e-05)",
+      "source": "REPORT §1.1"
+    },
+    {
+      "module": "labels",
+      "metric": "kiro_spec_path_overlap",
+      "target": 0,
+      "computed": 0,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "0 vs 0 (Δ=+0)",
+      "source": "REPORT §1.1"
+    },
+    {
+      "module": "labels",
+      "metric": "spec_artifact_file_overlap",
+      "target": 0,
+      "computed": 0,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "0 vs 0 (Δ=+0)",
+      "source": "REPORT §1.1"
+    },
+    {
+      "module": "labels",
+      "metric": "pr_repos",
+      "target": 581,
+      "computed": 581,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "581 vs 581 (Δ=+0)",
+      "source": "REPORT §1.1"
+    },
+    {
+      "module": "labels",
+      "metric": "pr_repo_share",
+      "target": 0.008,
+      "computed": 0.007955525735646507,
+      "kind": "prop",
+      "tol": 0.003,
+      "status": "match",
+      "detail": "0.00795553 vs 0.008 (Δ=-4.44743e-05)",
+      "source": "REPORT §1.1"
+    },
+    {
+      "module": "labels",
+      "metric": "kiro_path_in_spec_files",
+      "target": 202,
+      "computed": 202,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "202 vs 202 (Δ=+0)",
+      "source": "REPORT §1.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "write_once",
+      "target": 0.81,
+      "computed": 0.806627,
+      "kind": "prop",
+      "tol": 0.004,
+      "status": "match",
+      "detail": "0.806627 vs 0.81 (Δ=-0.003373)",
+      "source": "REPORT §3.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "light",
+      "target": 0.155,
+      "computed": 0.154628,
+      "kind": "prop",
+      "tol": 0.003,
+      "status": "match",
+      "detail": "0.154628 vs 0.155 (Δ=-0.000372)",
+      "source": "REPORT §3.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "heavy",
+      "target": 0.036,
+      "computed": 0.035616,
+      "kind": "prop",
+      "tol": 0.003,
+      "status": "match",
+      "detail": "0.035616 vs 0.036 (Δ=-0.000384)",
+      "source": "REPORT §3.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "mature_n",
+      "target": 3854,
+      "computed": 3854,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "3854 vs 3854 (Δ=+0)",
+      "source": "REPORT §3.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "mature_single_share",
+      "target": 0.601,
+      "computed": 0.601194,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.601194 vs 0.601 (Δ=+0.000194)",
+      "source": "REPORT §3.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "born_2026_share",
+      "target": 0.916,
+      "computed": 0.9155,
+      "kind": "prop",
+      "tol": 0.004,
+      "status": "match",
+      "detail": "0.9155 vs 0.916 (Δ=-0.0005)",
+      "source": "REPORT §3.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "followup_lt90_share",
+      "target": 0.631,
+      "computed": 0.630635,
+      "kind": "prop",
+      "tol": 0.02,
+      "status": "match",
+      "detail": "0.630635 vs 0.631 (Δ=-0.000365)",
+      "source": "REPORT §3.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "km_n",
+      "target": 440347,
+      "computed": 440347,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "440347 vs 440347 (Δ=+0)",
+      "source": "REPORT §3.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "km_S1",
+      "target": 0.906,
+      "computed": 0.906392,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.906392 vs 0.906 (Δ=+0.000392)",
+      "source": "REPORT §3.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "km_S30",
+      "target": 0.825,
+      "computed": 0.824584,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.824584 vs 0.825 (Δ=-0.000416)",
+      "source": "REPORT §3.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "km_S90",
+      "target": 0.802,
+      "computed": 0.802276,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.802276 vs 0.802 (Δ=+0.000276)",
+      "source": "REPORT §3.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "km_S365",
+      "target": 0.778,
+      "computed": 0.77822,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.77822 vs 0.778 (Δ=+0.00022)",
+      "source": "REPORT §3.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "hazard_first_day",
+      "target": 101.0,
+      "computed": 100.959656,
+      "kind": "num",
+      "tol": 0.03,
+      "status": "match",
+      "detail": "100.96 vs 101 (Δ=-0.040344)",
+      "source": "REPORT §3.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "hazard_1_7",
+      "target": 9.31,
+      "computed": 9.316645,
+      "kind": "num",
+      "tol": 0.05,
+      "status": "match",
+      "detail": "9.31664 vs 9.31 (Δ=+0.006645)",
+      "source": "REPORT §3.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "hazard_7_30",
+      "target": 1.77,
+      "computed": 1.771727,
+      "kind": "num",
+      "tol": 0.05,
+      "status": "match",
+      "detail": "1.77173 vs 1.77 (Δ=+0.001727)",
+      "source": "REPORT §3.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "hazard_30_90",
+      "target": 0.485,
+      "computed": 0.485071,
+      "kind": "num",
+      "tol": 0.05,
+      "status": "match",
+      "detail": "0.485071 vs 0.485 (Δ=+7.1e-05)",
+      "source": "REPORT §3.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "hazard_90_180",
+      "target": 0.162,
+      "computed": 0.162266,
+      "kind": "num",
+      "tol": 0.05,
+      "status": "match",
+      "detail": "0.162266 vs 0.162 (Δ=+0.000266)",
+      "source": "REPORT §3.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "hazard_180_365",
+      "target": 0.082,
+      "computed": 0.081753,
+      "kind": "num",
+      "tol": 0.05,
+      "status": "match",
+      "detail": "0.081753 vs 0.082 (Δ=-0.000247)",
+      "source": "REPORT §3.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "complete_cohort_n",
+      "target": 172422,
+      "computed": 172422,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "172422 vs 172422 (Δ=+0)",
+      "source": "REPORT §3.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "complete_cohort_rate",
+      "target": 0.218,
+      "computed": 0.218133,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.218133 vs 0.218 (Δ=+0.000133)",
+      "source": "REPORT §3.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "naive_multi_share",
+      "target": 0.191,
+      "computed": 0.190244,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.190244 vs 0.191 (Δ=-0.000756)",
+      "source": "REPORT §3.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "second_within_24h",
+      "target": 0.501,
+      "computed": 0.501016,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.501016 vs 0.501 (Δ=+1.6e-05)",
+      "source": "REPORT §4.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "second_within_1h",
+      "target": 0.191,
+      "computed": 0.190608,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.190608 vs 0.191 (Δ=-0.000392)",
+      "source": "REPORT §4.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "pred_n",
+      "target": 66287,
+      "computed": 66287,
+      "kind": "count",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "66287 vs 66287 (Δ=+0)",
+      "source": "REPORT §3.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "pred_positive_rate",
+      "target": 0.083,
+      "computed": 0.082973,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.082973 vs 0.083 (Δ=-2.7e-05)",
+      "source": "REPORT §3.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "auc_w0",
+      "target": 0.684,
+      "computed": 0.707091,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "near",
+      "detail": "0.707091 vs 0.684 (Δ=+0.023091)",
+      "source": "REPORT §3.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "auc_authors",
+      "target": 0.734,
+      "computed": 0.748039,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "near",
+      "detail": "0.748039 vs 0.734 (Δ=+0.014039)",
+      "source": "REPORT §3.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "auc_content",
+      "target": 0.791,
+      "computed": 0.80486,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "near",
+      "detail": "0.80486 vs 0.791 (Δ=+0.01386)",
+      "source": "REPORT §3.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "auc_repo",
+      "target": 0.836,
+      "computed": 0.855743,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "near",
+      "detail": "0.855743 vs 0.836 (Δ=+0.019743)",
+      "source": "REPORT §3.1"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "merge_commit_share",
+      "target": 0.004,
+      "computed": 0.004041,
+      "kind": "prop",
+      "tol": 0.002,
+      "status": "match",
+      "detail": "0.004041 vs 0.004 (Δ=+4.1e-05)",
+      "source": "REPORT §4.2"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "only_merge_share",
+      "target": 0.0018,
+      "computed": 0.001492,
+      "kind": "prop",
+      "tol": 0.001,
+      "status": "match",
+      "detail": "0.001492 vs 0.0018 (Δ=-0.000308)",
+      "source": "REPORT §4.2"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "deep_repos",
+      "target": 282,
+      "computed": 282,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "282 vs 282 (Δ=+0)",
+      "source": "REPORT §4.2"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "deep_files",
+      "target": 11001,
+      "computed": 11001,
+      "kind": "count",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "11001 vs 11001 (Δ=+0)",
+      "source": "REPORT §4.2"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "deep_single_share",
+      "target": 0.708,
+      "computed": 0.707663,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.707663 vs 0.708 (Δ=-0.000337)",
+      "source": "REPORT §4.2"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "deep20_repos",
+      "target": 1125,
+      "computed": 1125,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "1125 vs 1125 (Δ=+0)",
+      "source": "REPORT §4.2"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "deep20_single_share",
+      "target": 0.708,
+      "computed": 0.748285,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "diverge",
+      "detail": "0.748285 vs 0.708 (Δ=+0.040285)",
+      "source": "REPORT §4.2"
+    },
+    {
+      "module": "lifecycle",
+      "metric": "growth_2026_06",
+      "target": 99088,
+      "computed": 99088,
+      "kind": "count",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "99088 vs 99088 (Δ=+0)",
+      "source": "REPORT §附录"
+    },
+    {
+      "module": "batch",
+      "metric": "batch_median",
+      "target": 5,
+      "computed": 5.0,
+      "kind": "num",
+      "tol": 0,
+      "status": "match",
+      "detail": "5 vs 5 (Δ=+0)",
+      "source": "REPORT §3.2"
+    },
+    {
+      "module": "batch",
+      "metric": "batch_p90",
+      "target": 51,
+      "computed": 51.0,
+      "kind": "num",
+      "tol": 0.02,
+      "status": "match",
+      "detail": "51 vs 51 (Δ=+0)",
+      "source": "REPORT §3.2"
+    },
+    {
+      "module": "batch",
+      "metric": "batch_max",
+      "target": 1251,
+      "computed": 1251.0,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "1251 vs 1251 (Δ=+0)",
+      "source": "REPORT §3.2"
+    },
+    {
+      "module": "batch",
+      "metric": "share_batch_ge5",
+      "target": 0.531,
+      "computed": 0.5308743250902366,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.530874 vs 0.531 (Δ=-0.000125675)",
+      "source": "REPORT §3.2"
+    },
+    {
+      "module": "batch",
+      "metric": "share_batch_ge20",
+      "target": 0.208,
+      "computed": 0.20831113819509847,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.208311 vs 0.208 (Δ=+0.000311138)",
+      "source": "REPORT §3.2"
+    },
+    {
+      "module": "batch",
+      "metric": "share_batch_ge100",
+      "target": 0.059,
+      "computed": 0.058816761200199436,
+      "kind": "prop",
+      "tol": 0.003,
+      "status": "match",
+      "detail": "0.0588168 vs 0.059 (Δ=-0.000183239)",
+      "source": "REPORT §3.2"
+    },
+    {
+      "module": "batch",
+      "metric": "single_from_batch_share",
+      "target": 0.559,
+      "computed": 0.5587877479223501,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.558788 vs 0.559 (Δ=-0.000212252)",
+      "source": "REPORT §3.2"
+    },
+    {
+      "module": "batch",
+      "metric": "same_second_cluster5_share",
+      "target": 0.492,
+      "computed": 0.4922675689611823,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.492268 vs 0.492 (Δ=+0.000267569)",
+      "source": "REPORT §3.2"
+    },
+    {
+      "module": "batch",
+      "metric": "residual_n",
+      "target": 64768,
+      "computed": 64768,
+      "kind": "count",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "64768 vs 64768 (Δ=+0)",
+      "source": "REPORT §4.3"
+    },
+    {
+      "module": "batch",
+      "metric": "residual_bytes_median",
+      "target": 3531,
+      "computed": 3531.0,
+      "kind": "num",
+      "tol": 0.02,
+      "status": "match",
+      "detail": "3531 vs 3531 (Δ=+0)",
+      "source": "REPORT §4.3"
+    },
+    {
+      "module": "batch",
+      "metric": "single_bytes_median",
+      "target": 3057,
+      "computed": 3057.0,
+      "kind": "num",
+      "tol": 0.02,
+      "status": "match",
+      "detail": "3057 vs 3057 (Δ=+0)",
+      "source": "REPORT §4.3"
+    },
+    {
+      "module": "batch",
+      "metric": "dose_rho",
+      "target": -0.092,
+      "computed": -0.09232356242053352,
+      "kind": "corr",
+      "tol": 0.02,
+      "status": "match",
+      "detail": "-0.0923236 vs -0.092 (Δ=-0.000323562)",
+      "source": "REPORT §3.2"
+    },
+    {
+      "module": "batch",
+      "metric": "dose_n",
+      "target": 107093,
+      "computed": 107093,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "107093 vs 107093 (Δ=+0)",
+      "source": "REPORT §3.2"
+    },
+    {
+      "module": "binding",
+      "metric": "ghost_refs",
+      "target": 34227,
+      "computed": 34227,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "34227 vs 34227 (Δ=+0)",
+      "source": "REPORT §3.3"
+    },
+    {
+      "module": "binding",
+      "metric": "ghost_share_all",
+      "target": 0.1004,
+      "computed": 0.1004,
+      "kind": "prop",
+      "tol": 0.003,
+      "status": "match",
+      "detail": "0.1004 vs 0.1004 (Δ=+0)",
+      "source": "REPORT §3.3"
+    },
+    {
+      "module": "binding",
+      "metric": "ghost_narrow_share",
+      "target": 0.0829,
+      "computed": 0.0828,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.0828 vs 0.0829 (Δ=-0.0001)",
+      "source": "REPORT §3.3"
+    },
+    {
+      "module": "binding",
+      "metric": "exists_narrow_share",
+      "target": 0.891,
+      "computed": 0.8902,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.8902 vs 0.891 (Δ=-0.0008)",
+      "source": "REPORT §3.3"
+    },
+    {
+      "module": "binding",
+      "metric": "p_done_given_exists",
+      "target": 0.8248,
+      "computed": 0.8248,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.8248 vs 0.8248 (Δ=+0)",
+      "source": "REPORT §3.3"
+    },
+    {
+      "module": "binding",
+      "metric": "p_done_given_missing",
+      "target": 0.6585,
+      "computed": 0.6585,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.6585 vs 0.6585 (Δ=+0)",
+      "source": "REPORT §3.3"
+    },
+    {
+      "module": "binding",
+      "metric": "tasks_full_share",
+      "target": 0.746,
+      "computed": 0.746,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.746 vs 0.746 (Δ=+0)",
+      "source": "REPORT §3.3"
+    },
+    {
+      "module": "binding",
+      "metric": "size_rho",
+      "target": -0.144,
+      "computed": -0.1441,
+      "kind": "corr",
+      "tol": 0.02,
+      "status": "match",
+      "detail": "-0.1441 vs -0.144 (Δ=-0.0001)",
+      "source": "REPORT §3.3"
+    },
+    {
+      "module": "binding",
+      "metric": "full_ghost_rate",
+      "target": 0.0848,
+      "computed": 0.0847,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.0847 vs 0.0848 (Δ=-0.0001)",
+      "source": "REPORT §3.3"
+    },
+    {
+      "module": "binding",
+      "metric": "partial_ghost_rate",
+      "target": 0.0724,
+      "computed": 0.0744,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.0744 vs 0.0724 (Δ=+0.002)",
+      "source": "REPORT §3.3"
+    },
+    {
+      "module": "binding",
+      "metric": "ghost_from_full_share",
+      "target": 0.756,
+      "computed": 0.6915,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "diverge",
+      "detail": "0.6915 vs 0.756 (Δ=-0.0645)",
+      "source": "REPORT §3.3"
+    },
+    {
+      "module": "binding",
+      "metric": "repos_done30",
+      "target": 2230,
+      "computed": 2230,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "2230 vs 2230 (Δ=+0)",
+      "source": "REPORT §3.3"
+    },
+    {
+      "module": "binding",
+      "metric": "repos_ghost_gt50_share",
+      "target": 0.039,
+      "computed": 0.0242,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "diverge",
+      "detail": "0.0242 vs 0.039 (Δ=-0.0148)",
+      "source": "REPORT §3.3"
+    },
+    {
+      "module": "binding",
+      "metric": "top20_ghost_share",
+      "target": 0.0982,
+      "computed": 0.0982,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.0982 vs 0.0982 (Δ=+0)",
+      "source": "REPORT §3.3"
+    },
+    {
+      "module": "binding",
+      "metric": "worst_repo_ghost",
+      "target": 1.0,
+      "computed": 1.0,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "1 vs 1 (Δ=+0)",
+      "source": "REPORT §3.3"
+    },
+    {
+      "module": "binding",
+      "metric": "path_depth_resolution",
+      "target": {
+        "1": 0.782,
+        "4": 0.861
+      },
+      "computed": {
+        "1": 0.7823,
+        "2": 0.8399,
+        "3": 0.8574,
+        "4": 0.8613,
+        "5": 0.8463
+      },
+      "kind": "json",
+      "tol": 0.02,
+      "status": "match",
+      "detail": "1=0.7823; 4=0.8613",
+      "source": "REPORT §5.1 R8"
+    },
+    {
+      "module": "accretion",
+      "metric": "role_share",
+      "target": {
+        "archived": 0.5642,
+        "living": 0.2647,
+        "proposed": 0.1476
+      },
+      "computed": {
+        "archived": 0.564729,
+        "living": 0.265007,
+        "proposed": 0.147951
+      },
+      "kind": "json",
+      "tol": 0.02,
+      "status": "match",
+      "detail": "archived=0.564729; living=0.265007; proposed=0.147951",
+      "source": "REPORT §3.4"
+    },
+    {
+      "module": "accretion",
+      "metric": "role_single",
+      "target": {
+        "archived": 0.967,
+        "living": 0.628,
+        "proposed": 0.895
+      },
+      "computed": {
+        "archived": 0.967329,
+        "living": 0.628313,
+        "proposed": 0.8956
+      },
+      "kind": "json",
+      "tol": 0.02,
+      "status": "match",
+      "detail": "archived=0.967329; living=0.628313; proposed=0.8956",
+      "source": "REPORT §3.4"
+    },
+    {
+      "module": "accretion",
+      "metric": "proliferation_archived",
+      "target": 0.804,
+      "computed": 0.804875,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.804875 vs 0.804 (Δ=+0.000875)",
+      "source": "REPORT §3.4"
+    },
+    {
+      "module": "accretion",
+      "metric": "proliferation_proposed",
+      "target": 0.222,
+      "computed": 0.222394,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.222394 vs 0.222 (Δ=+0.000394)",
+      "source": "REPORT §3.4"
+    },
+    {
+      "module": "accretion",
+      "metric": "atomic_share_proliferated",
+      "target": 0.568,
+      "computed": 0.566316,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.566316 vs 0.568 (Δ=-0.001684)",
+      "source": "REPORT §3.4"
+    },
+    {
+      "module": "accretion",
+      "metric": "atomic_share_all",
+      "target": 0.46,
+      "computed": 0.458555,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.458555 vs 0.46 (Δ=-0.001445)",
+      "source": "隐变量选型 §3.3"
+    },
+    {
+      "module": "accretion",
+      "metric": "lag_gt30_share",
+      "target": 0.15,
+      "computed": 0.150602,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.150602 vs 0.15 (Δ=+0.000602)",
+      "source": "REPORT §3.4"
+    },
+    {
+      "module": "accretion",
+      "metric": "outdated_share",
+      "target": 0.035,
+      "computed": 0.034856,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.034856 vs 0.035 (Δ=-0.000144)",
+      "source": "REPORT §3.4"
+    },
+    {
+      "module": "accretion",
+      "metric": "repo_median",
+      "target": 0.938,
+      "computed": 0.9375,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.9375 vs 0.938 (Δ=-0.0005)",
+      "source": "REPORT §3.4"
+    },
+    {
+      "module": "accretion",
+      "metric": "repo_eq1_share",
+      "target": 0.444,
+      "computed": 0.444275,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.444275 vs 0.444 (Δ=+0.000275)",
+      "source": "REPORT §3.4"
+    },
+    {
+      "module": "accretion",
+      "metric": "repo_eq0_share",
+      "target": 0.091,
+      "computed": 0.090384,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.090384 vs 0.091 (Δ=-0.000616)",
+      "source": "REPORT §3.4"
+    },
+    {
+      "module": "accretion",
+      "metric": "activity_ratio",
+      "target": 2.5,
+      "computed": 1.907933,
+      "kind": "num",
+      "tol": 0.1,
+      "status": "near",
+      "detail": "1.90793 vs 2.5 (Δ=-0.592067)",
+      "source": "REPORT §3.4"
+    },
+    {
+      "module": "depth",
+      "metric": "paired_diff",
+      "target": 0.0733,
+      "computed": 0.073268,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.073268 vs 0.0733 (Δ=-3.2e-05)",
+      "source": "REPORT §3.5"
+    },
+    {
+      "module": "depth",
+      "metric": "paired_ci_low",
+      "target": 0.0689,
+      "computed": 0.068937,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.068937 vs 0.0689 (Δ=+3.7e-05)",
+      "source": "REPORT §3.5"
+    },
+    {
+      "module": "depth",
+      "metric": "paired_ci_high",
+      "target": 0.0776,
+      "computed": 0.077553,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.077553 vs 0.0776 (Δ=-4.7e-05)",
+      "source": "REPORT §3.5"
+    },
+    {
+      "module": "depth",
+      "metric": "paired_changed_share",
+      "target": 0.423,
+      "computed": 0.423345,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.423345 vs 0.423 (Δ=+0.000345)",
+      "source": "REPORT §3.5"
+    },
+    {
+      "module": "depth",
+      "metric": "paired_changed_diff",
+      "target": 0.173,
+      "computed": 0.173069,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.173069 vs 0.173 (Δ=+6.9e-05)",
+      "source": "REPORT §3.5"
+    },
+    {
+      "module": "depth",
+      "metric": "paired_pos_share",
+      "target": 0.322,
+      "computed": 0.322619,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.322619 vs 0.322 (Δ=+0.000619)",
+      "source": "REPORT §3.5"
+    },
+    {
+      "module": "depth",
+      "metric": "paired_neg_share",
+      "target": 0.101,
+      "computed": 0.100726,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.100726 vs 0.101 (Δ=-0.000274)",
+      "source": "REPORT §3.5"
+    },
+    {
+      "module": "depth",
+      "metric": "rho_bytes",
+      "target": 0.941,
+      "computed": 0.93757,
+      "kind": "corr",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.93757 vs 0.941 (Δ=-0.00343)",
+      "source": "REPORT §3.5"
+    },
+    {
+      "module": "depth",
+      "metric": "decile_alive",
+      "target": {
+        "d1": 0.129,
+        "d10": 0.403
+      },
+      "computed": {
+        "d1": 0.128787,
+        "d10": 0.402359
+      },
+      "kind": "json",
+      "tol": 0.02,
+      "status": "match",
+      "detail": "d1=0.128787; d10=0.402359",
+      "source": "REPORT §3.5"
+    },
+    {
+      "module": "depth",
+      "metric": "by_tool_alive",
+      "target": {
+        "openspec": [
+          0.07,
+          0.28
+        ],
+        "speckit": [
+          0.137,
+          0.328
+        ]
+      },
+      "computed": {
+        "openspec": [
+          0.069743,
+          0.279418
+        ],
+        "speckit": [
+          0.137232,
+          0.327112
+        ]
+      },
+      "kind": "json",
+      "tol": 0.05,
+      "status": "match",
+      "detail": "openspec=[0.069743, 0.279418]; speckit=[0.137232, 0.327112]",
+      "source": "REPORT §3.5"
+    },
+    {
+      "module": "depth",
+      "metric": "ears_share",
+      "target": 0.547,
+      "computed": 0.546957,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.546957 vs 0.547 (Δ=-4.3e-05)",
+      "source": "REPORT §3.5"
+    },
+    {
+      "module": "depth",
+      "metric": "gherkin_share",
+      "target": 0.6687,
+      "computed": 0.668749,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.668749 vs 0.6687 (Δ=+4.9e-05)",
+      "source": "REPORT §3.5"
+    },
+    {
+      "module": "pr",
+      "metric": "pr_n",
+      "target": 5992,
+      "computed": 5992,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "5992 vs 5992 (Δ=+0)",
+      "source": "REPORT §1.1"
+    },
+    {
+      "module": "pr",
+      "metric": "pr_repos",
+      "target": 581,
+      "computed": 581,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "581 vs 581 (Δ=+0)",
+      "source": "REPORT §1.1"
+    },
+    {
+      "module": "pr",
+      "metric": "coupling",
+      "target": 0.812,
+      "computed": 0.8119,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.8119 vs 0.812 (Δ=-0.0001)",
+      "source": "REPORT §5.2"
+    },
+    {
+      "module": "pr",
+      "metric": "coupling_single_author",
+      "target": 0.76,
+      "computed": 0.7606,
+      "kind": "prop",
+      "tol": 0.02,
+      "status": "match",
+      "detail": "0.7606 vs 0.76 (Δ=+0.0006)",
+      "source": "REPORT §5.2"
+    },
+    {
+      "module": "pr",
+      "metric": "coupling_multi_author",
+      "target": 0.881,
+      "computed": 0.8809,
+      "kind": "prop",
+      "tol": 0.02,
+      "status": "match",
+      "detail": "0.8809 vs 0.881 (Δ=-0.0001)",
+      "source": "REPORT §5.2"
+    },
+    {
+      "module": "pr",
+      "metric": "rename_share",
+      "target": 0.44,
+      "computed": 0.4399,
+      "kind": "prop",
+      "tol": 0.02,
+      "status": "match",
+      "detail": "0.4399 vs 0.44 (Δ=-0.0001)",
+      "source": "REPORT §5.1 R9"
+    },
+    {
+      "module": "pr",
+      "metric": "icc_commits",
+      "target": 0.482,
+      "computed": 0.4817,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.4817 vs 0.482 (Δ=-0.0003)",
+      "source": "REPORT §3.6"
+    },
+    {
+      "module": "pr",
+      "metric": "between_repo_var",
+      "target": 0.56,
+      "computed": 0.562,
+      "kind": "prop",
+      "tol": 0.03,
+      "status": "match",
+      "detail": "0.562 vs 0.56 (Δ=+0.002)",
+      "source": "REPORT §4.4"
+    },
+    {
+      "module": "pr",
+      "metric": "top1pct_commits",
+      "target": 0.359,
+      "computed": 0.3588,
+      "kind": "prop",
+      "tol": 0.02,
+      "status": "match",
+      "detail": "0.3588 vs 0.359 (Δ=-0.0002)",
+      "source": "REPORT §4.4"
+    },
+    {
+      "module": "pr",
+      "metric": "eta2_coupling",
+      "target": {
+        "tool": 0.032,
+        "repo": 0.427
+      },
+      "computed": {
+        "tool": 0.0325,
+        "repo": 0.4273
+      },
+      "kind": "json",
+      "tol": 0.03,
+      "status": "match",
+      "detail": "tool=0.0325; repo=0.4273",
+      "source": "REPORT §4.4"
+    },
+    {
+      "module": "pr",
+      "metric": "openspec_vs_speckit",
+      "target": {
+        "OR": 1.17,
+        "cliff_delta": 0.07,
+        "merge_delta": 0.016,
+        "merge_p": 0.32
+      },
+      "computed": {
+        "OR": 1.1689,
+        "cliff_delta": 0.0228,
+        "merge_delta": 0.0157,
+        "merge_p": 0.3453
+      },
+      "kind": "json",
+      "tol": 0.1,
+      "status": "diverge",
+      "detail": "OR=1.1689; cliff_delta=0.0228; merge_delta=0.0157; merge_p=0.3453",
+      "source": "REPORT §4.4"
+    },
+    {
+      "module": "structure",
+      "metric": "construct_corr_max_abs",
+      "target": 0.21,
+      "computed": 0.2037,
+      "kind": "corr",
+      "tol": 0.02,
+      "status": "match",
+      "detail": "0.2037 vs 0.21 (Δ=-0.0063)",
+      "source": "REPORT §3.6"
+    },
+    {
+      "module": "structure",
+      "metric": "pc1_share",
+      "target": 0.26,
+      "computed": 0.2605,
+      "kind": "prop",
+      "tol": 0.03,
+      "status": "match",
+      "detail": "0.2605 vs 0.26 (Δ=+0.0005)",
+      "source": "REPORT §3.6"
+    },
+    {
+      "module": "structure",
+      "metric": "ai_share_by_year",
+      "target": {
+        "2024": 0.002,
+        "2025": 0.18,
+        "2026": 0.394
+      },
+      "computed": {
+        "2024": 0.0043,
+        "2025": 0.1731,
+        "2026": 0.2927
+      },
+      "kind": "json",
+      "tol": 0.25,
+      "status": "diverge",
+      "detail": "2024=0.0043; 2025=0.1731; 2026=0.2927",
+      "source": "REPORT §5.3"
+    },
+    {
+      "module": "constructs",
+      "metric": "V1.n",
+      "target": 440347,
+      "computed": 440347,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "440347 vs 440347 (Δ=+0)",
+      "source": "隐变量选型 §3.1 age>0 分析样本"
+    },
+    {
+      "module": "constructs",
+      "metric": "V1.coverage_history",
+      "target": 469322,
+      "computed": 469322,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "469322 vs 469322 (Δ=+0)",
+      "source": "隐变量选型 表4 覆盖 99.7%"
+    },
+    {
+      "module": "constructs",
+      "metric": "V1.alpha",
+      "target": 0.88,
+      "computed": 0.8803371492842176,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.880337 vs 0.88 (Δ=+0.000337149)",
+      "source": "隐变量选型 表4"
+    },
+    {
+      "module": "constructs",
+      "metric": "V1.loadings.a1",
+      "target": 0.584,
+      "computed": 0.5840592977384413,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.584059 vs 0.584 (Δ=+5.92977e-05)",
+      "source": "隐变量选型 表4"
+    },
+    {
+      "module": "constructs",
+      "metric": "V1.loadings.a2",
+      "target": 0.591,
+      "computed": 0.5910866748971699,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.591087 vs 0.591 (Δ=+8.66749e-05)",
+      "source": "隐变量选型 表4"
+    },
+    {
+      "module": "constructs",
+      "metric": "V1.loadings.a3",
+      "target": 0.556,
+      "computed": 0.5563194041953652,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.556319 vs 0.556 (Δ=+0.000319404)",
+      "source": "隐变量选型 表4"
+    },
+    {
+      "module": "constructs",
+      "metric": "V1.elr0_share",
+      "target": 0.805,
+      "computed": 0.8054057368393562,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.805406 vs 0.805 (Δ=+0.000405737)",
+      "source": "隐变量选型 §5 V1"
+    },
+    {
+      "module": "constructs",
+      "metric": "V1.elr_median_multi",
+      "target": 0.084,
+      "computed": 0.0844619651162021,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.084462 vs 0.084 (Δ=+0.000461965)",
+      "source": "隐变量选型 §5 V1"
+    },
+    {
+      "module": "constructs",
+      "metric": "V2.n",
+      "target": 469322,
+      "computed": 469322,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "469322 vs 469322 (Δ=+0)",
+      "source": "隐变量选型 表4"
+    },
+    {
+      "module": "constructs",
+      "metric": "V2.median_days",
+      "target": 19.0,
+      "computed": 19.00792824074074,
+      "kind": "num",
+      "tol": 0.02,
+      "status": "match",
+      "detail": "19.0079 vs 19 (Δ=+0.00792824)",
+      "source": "隐变量选型 §5 V2"
+    },
+    {
+      "module": "constructs",
+      "metric": "V2.p75",
+      "target": 54.6,
+      "computed": 54.56590856481482,
+      "kind": "num",
+      "tol": 0.02,
+      "status": "match",
+      "detail": "54.5659 vs 54.6 (Δ=-0.0340914)",
+      "source": "隐变量选型 §5 V2"
+    },
+    {
+      "module": "constructs",
+      "metric": "V2.p90",
+      "target": 98.7,
+      "computed": 98.67856944444456,
+      "kind": "num",
+      "tol": 0.02,
+      "status": "match",
+      "detail": "98.6786 vs 98.7 (Δ=-0.0214306)",
+      "source": "隐变量选型 §5 V2"
+    },
+    {
+      "module": "constructs",
+      "metric": "V2.share_gt30",
+      "target": 0.402,
+      "computed": 0.4032242255849928,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.403224 vs 0.402 (Δ=+0.00122423)",
+      "source": "隐变量选型 §5 V2"
+    },
+    {
+      "module": "constructs",
+      "metric": "V2.share_gt90",
+      "target": 0.12,
+      "computed": 0.12082109937313827,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.120821 vs 0.12 (Δ=+0.000821099)",
+      "source": "隐变量选型 §5 V2"
+    },
+    {
+      "module": "constructs",
+      "metric": "V2.mature_n",
+      "target": 3854,
+      "computed": 3854,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "3854 vs 3854 (Δ=+0)",
+      "source": "隐变量选型 §5 V2"
+    },
+    {
+      "module": "constructs",
+      "metric": "V2.mature_median",
+      "target": 21.6,
+      "computed": 21.58045138888889,
+      "kind": "num",
+      "tol": 0.02,
+      "status": "match",
+      "detail": "21.5805 vs 21.6 (Δ=-0.0195486)",
+      "source": "隐变量选型 §5 V2"
+    },
+    {
+      "module": "constructs",
+      "metric": "V2.mature_share_gt90",
+      "target": 0.367,
+      "computed": 0.36715101193565125,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.367151 vs 0.367 (Δ=+0.000151012)",
+      "source": "隐变量选型 §5 V2"
+    },
+    {
+      "module": "constructs",
+      "metric": "V3.n",
+      "target": 131161,
+      "computed": 131934,
+      "kind": "count",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "131934 vs 131161 (Δ=+773)",
+      "source": "隐变量选型 表4"
+    },
+    {
+      "module": "constructs",
+      "metric": "V3.alpha",
+      "target": 0.901,
+      "computed": 0.9105469598051845,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.910547 vs 0.901 (Δ=+0.00954696)",
+      "source": "隐变量选型 表4"
+    },
+    {
+      "module": "constructs",
+      "metric": "V3.realization_mean",
+      "target": 0.89,
+      "computed": 0.8716666348670941,
+      "kind": "prop",
+      "tol": 0.02,
+      "status": "match",
+      "detail": "0.871667 vs 0.89 (Δ=-0.0183334)",
+      "source": "隐变量选型 §5 V3"
+    },
+    {
+      "module": "constructs",
+      "metric": "V3.share_full",
+      "target": 0.712,
+      "computed": 0.6737990207224824,
+      "kind": "prop",
+      "tol": 0.02,
+      "status": "near",
+      "detail": "0.673799 vs 0.712 (Δ=-0.038201)",
+      "source": "隐变量选型 §5 V3"
+    },
+    {
+      "module": "constructs",
+      "metric": "V4.n",
+      "target": 155142,
+      "computed": 155743,
+      "kind": "count",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "155743 vs 155142 (Δ=+601)",
+      "source": "隐变量选型 表4"
+    },
+    {
+      "module": "constructs",
+      "metric": "V4.dist.0",
+      "target": 30315,
+      "computed": 29522,
+      "kind": "count",
+      "tol": 0.02,
+      "status": "near",
+      "detail": "29522 vs 30315 (Δ=-793)",
+      "source": "隐变量选型 §3.6"
+    },
+    {
+      "module": "constructs",
+      "metric": "V4.dist.1",
+      "target": 18777,
+      "computed": 19701,
+      "kind": "count",
+      "tol": 0.02,
+      "status": "near",
+      "detail": "19701 vs 18777 (Δ=+924)",
+      "source": "隐变量选型 §3.6"
+    },
+    {
+      "module": "constructs",
+      "metric": "V4.dist.2",
+      "target": 34740,
+      "computed": 35473,
+      "kind": "count",
+      "tol": 0.02,
+      "status": "near",
+      "detail": "35473 vs 34740 (Δ=+733)",
+      "source": "隐变量选型 §3.6"
+    },
+    {
+      "module": "constructs",
+      "metric": "V4.dist.3",
+      "target": 71310,
+      "computed": 71047,
+      "kind": "count",
+      "tol": 0.02,
+      "status": "match",
+      "detail": "71047 vs 71310 (Δ=-263)",
+      "source": "隐变量选型 §3.6"
+    },
+    {
+      "module": "constructs",
+      "metric": "V4.share_atomic",
+      "target": 0.46,
+      "computed": 0.45618101616124,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.456181 vs 0.46 (Δ=-0.00381898)",
+      "source": "隐变量选型 §3.6"
+    },
+    {
+      "module": "constructs",
+      "metric": "V5.n",
+      "target": 468307,
+      "computed": 468307,
+      "kind": "count",
+      "tol": 0,
+      "status": "match",
+      "detail": "468307 vs 468307 (Δ=+0)",
+      "source": "隐变量选型 表4"
+    },
+    {
+      "module": "constructs",
+      "metric": "V5.alpha",
+      "target": 0.816,
+      "computed": 0.8161948852243097,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.816195 vs 0.816 (Δ=+0.000194885)",
+      "source": "隐变量选型 表4"
+    },
+    {
+      "module": "constructs",
+      "metric": "V5.loadings.v5_1",
+      "target": 0.527,
+      "computed": 0.5267715722074793,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.526772 vs 0.527 (Δ=-0.000228428)",
+      "source": "隐变量选型 表4"
+    },
+    {
+      "module": "constructs",
+      "metric": "V5.loadings.v5_2",
+      "target": 0.514,
+      "computed": 0.5141429092269927,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.514143 vs 0.514 (Δ=+0.000142909)",
+      "source": "隐变量选型 表4"
+    },
+    {
+      "module": "constructs",
+      "metric": "V5.loadings.v5_3",
+      "target": 0.467,
+      "computed": 0.46740240781773135,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.467402 vs 0.467 (Δ=+0.000402408)",
+      "source": "隐变量选型 表4"
+    },
+    {
+      "module": "constructs",
+      "metric": "V5.loadings.v5_4",
+      "target": 0.356,
+      "computed": 0.3564267460587085,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.356427 vs 0.356 (Δ=+0.000426746)",
+      "source": "隐变量选型 表4"
+    },
+    {
+      "module": "constructs",
+      "metric": "V5.loadings.v5_5",
+      "target": 0.336,
+      "computed": 0.3356542022168838,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.335654 vs 0.336 (Δ=-0.000345798)",
+      "source": "隐变量选型 表4"
+    },
+    {
+      "module": "constructs",
+      "metric": "V5.words_median",
+      "target": 452,
+      "computed": 452.0,
+      "kind": "num",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "452 vs 452 (Δ=+0)",
+      "source": "隐变量选型 §5 V5"
+    },
+    {
+      "module": "constructs",
+      "metric": "V5.words_p10",
+      "target": 141,
+      "computed": 142.0,
+      "kind": "num",
+      "tol": 0.02,
+      "status": "match",
+      "detail": "142 vs 141 (Δ=+1)",
+      "source": "隐变量选型 §5 V5"
+    },
+    {
+      "module": "constructs",
+      "metric": "V5.words_p90",
+      "target": 1879,
+      "computed": 1880.0,
+      "kind": "num",
+      "tol": 0.02,
+      "status": "match",
+      "detail": "1880 vs 1879 (Δ=+1)",
+      "source": "隐变量选型 §5 V5"
+    },
+    {
+      "module": "constructs",
+      "metric": "V5.rho_bytes",
+      "target": 0.941,
+      "computed": 0.9375698807054096,
+      "kind": "corr",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.93757 vs 0.941 (Δ=-0.00343012)",
+      "source": "REPORT §3.5"
+    },
+    {
+      "module": "constructs",
+      "metric": "discriminant_max_abs",
+      "target": 0.244,
+      "computed": 0.24138455757445373,
+      "kind": "corr",
+      "tol": 0.02,
+      "status": "match",
+      "detail": "0.241385 vs 0.244 (Δ=-0.00261544)",
+      "source": "隐变量选型 §4.1"
+    },
+    {
+      "module": "constructs",
+      "metric": "eta2.V1.spec_role",
+      "target": 0.045,
+      "computed": 0.04812995670148315,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.04813 vs 0.045 (Δ=+0.00312996)",
+      "source": "隐变量选型 表6"
+    },
+    {
+      "module": "constructs",
+      "metric": "eta2.V2.spec_tool",
+      "target": 0.088,
+      "computed": 0.08840715960710291,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.0884072 vs 0.088 (Δ=+0.00040716)",
+      "source": "隐变量选型 表6"
+    },
+    {
+      "module": "constructs",
+      "metric": "eta2.V3.spec_role",
+      "target": 0.022,
+      "computed": 0.02242151850338585,
+      "kind": "prop",
+      "tol": 0.005,
+      "status": "match",
+      "detail": "0.0224215 vs 0.022 (Δ=+0.000421519)",
+      "source": "隐变量选型 表6"
+    },
+    {
+      "module": "constructs",
+      "metric": "eta2.V5.spec_tool",
+      "target": 0.177,
+      "computed": 0.17727224167845088,
+      "kind": "prop",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.177272 vs 0.177 (Δ=+0.000272242)",
+      "source": "隐变量选型 表6"
+    },
+    {
+      "module": "constructs",
+      "metric": "info.V1.rho_frozen30",
+      "target": 0.6,
+      "computed": 0.5997106330152747,
+      "kind": "corr",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.599711 vs 0.6 (Δ=-0.000289367)",
+      "source": "隐变量选型 表7"
+    },
+    {
+      "module": "constructs",
+      "metric": "info.V2.rho_frozen30",
+      "target": 0.022,
+      "computed": 0.021746832336528143,
+      "kind": "corr",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.0217468 vs 0.022 (Δ=-0.000253168)",
+      "source": "隐变量选型 表7"
+    },
+    {
+      "module": "constructs",
+      "metric": "info.V3.rho_frozen30",
+      "target": 0.075,
+      "computed": 0.0574266154788023,
+      "kind": "corr",
+      "tol": 0.02,
+      "status": "match",
+      "detail": "0.0574266 vs 0.075 (Δ=-0.0175734)",
+      "source": "隐变量选型 表7"
+    },
+    {
+      "module": "constructs",
+      "metric": "info.V4.rho_frozen30",
+      "target": 0.119,
+      "computed": 0.1283352034450902,
+      "kind": "corr",
+      "tol": 0.02,
+      "status": "match",
+      "detail": "0.128335 vs 0.119 (Δ=+0.0093352)",
+      "source": "隐变量选型 表7"
+    },
+    {
+      "module": "constructs",
+      "metric": "info.V5.rho_frozen30",
+      "target": -0.084,
+      "computed": -0.08395632747463805,
+      "kind": "corr",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "-0.0839563 vs -0.084 (Δ=+4.36725e-05)",
+      "source": "隐变量选型 表7"
+    },
+    {
+      "module": "constructs",
+      "metric": "info.V1.rho_staleness",
+      "target": 0.07,
+      "computed": 0.08124244503628744,
+      "kind": "corr",
+      "tol": 0.02,
+      "status": "match",
+      "detail": "0.0812424 vs 0.07 (Δ=+0.0112424)",
+      "source": "隐变量选型 表7"
+    },
+    {
+      "module": "constructs",
+      "metric": "info.V3.rho_staleness",
+      "target": 0.025,
+      "computed": 0.026660216940664852,
+      "kind": "corr",
+      "tol": 0.01,
+      "status": "match",
+      "detail": "0.0266602 vs 0.025 (Δ=+0.00166022)",
+      "source": "隐变量选型 表7"
+    },
+    {
+      "module": "constructs",
+      "metric": "info.V4.rho_staleness",
+      "target": -0.265,
+      "computed": -0.2413845575744537,
+      "kind": "corr",
+      "tol": 0.02,
+      "status": "near",
+      "detail": "-0.241385 vs -0.265 (Δ=+0.0236154)",
+      "source": "隐变量选型 表7"
+    },
+    {
+      "module": "constructs",
+      "metric": "info.V5.rho_staleness",
+      "target": 0.086,
+      "computed": 0.012172499177745282,
+      "kind": "corr",
+      "tol": 0.02,
+      "status": "diverge",
+      "detail": "0.0121725 vs 0.086 (Δ=-0.0738275)",
+      "source": "隐变量选型 表7"
+    }
+  ],
+  "summary": {
+    "total": 185,
+    "by_status": {
+      "match": 167,
+      "near": 12,
+      "diverge": 6
+    },
+    "by_module": {
+      "labels": {
+        "match": 27,
+        "near": 2,
+        "diverge": 0,
+        "missing": 0,
+        "total": 29
+      },
+      "lifecycle": {
+        "match": 32,
+        "near": 4,
+        "diverge": 1,
+        "missing": 0,
+        "total": 37
+      },
+      "batch": {
+        "match": 13,
+        "near": 0,
+        "diverge": 0,
+        "missing": 0,
+        "total": 13
+      },
+      "binding": {
+        "match": 14,
+        "near": 0,
+        "diverge": 2,
+        "missing": 0,
+        "total": 16
+      },
+      "accretion": {
+        "match": 11,
+        "near": 1,
+        "diverge": 0,
+        "missing": 0,
+        "total": 12
+      },
+      "depth": {
+        "match": 12,
+        "near": 0,
+        "diverge": 0,
+        "missing": 0,
+        "total": 12
+      },
+      "pr": {
+        "match": 10,
+        "near": 0,
+        "diverge": 1,
+        "missing": 0,
+        "total": 11
+      },
+      "structure": {
+        "match": 2,
+        "near": 0,
+        "diverge": 1,
+        "missing": 0,
+        "total": 3
+      },
+      "constructs": {
+        "match": 46,
+        "near": 5,
+        "diverge": 1,
+        "missing": 0,
+        "total": 52
+      }
+    },
+    "pass_rate": 0.9351
+  }
+}

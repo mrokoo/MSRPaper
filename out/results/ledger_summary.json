@@ -1,0 +1,74 @@
+{
+  "total": 185,
+  "by_status": {
+    "match": 167,
+    "near": 12,
+    "diverge": 6
+  },
+  "by_module": {
+    "labels": {
+      "match": 27,
+      "near": 2,
+      "diverge": 0,
+      "missing": 0,
+      "total": 29
+    },
+    "lifecycle": {
+      "match": 32,
+      "near": 4,
+      "diverge": 1,
+      "missing": 0,
+      "total": 37
+    },
+    "batch": {
+      "match": 13,
+      "near": 0,
+      "diverge": 0,
+      "missing": 0,
+      "total": 13
+    },
+    "binding": {
+      "match": 14,
+      "near": 0,
+      "diverge": 2,
+      "missing": 0,
+      "total": 16
+    },
+    "accretion": {
+      "match": 11,
+      "near": 1,
+      "diverge": 0,
+      "missing": 0,
+      "total": 12
+    },
+    "depth": {
+      "match": 12,
+      "near": 0,
+      "diverge": 0,
+      "missing": 0,
+      "total": 12
+    },
+    "pr": {
+      "match": 10,
+      "near": 0,
+      "diverge": 1,
+      "missing": 0,
+      "total": 11
+    },
+    "structure": {
+      "match": 2,
+      "near": 0,
+      "diverge": 1,
+      "missing": 0,
+      "total": 3
+    },
+    "constructs": {
+      "match": 46,
+      "near": 5,
+      "diverge": 1,
+      "missing": 0,
+      "total": 52
+    }
+  },
+  "pass_rate": 0.9351
+}

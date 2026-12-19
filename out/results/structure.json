@@ -1,0 +1,681 @@
+{
+  "metrics": {
+    "construct_corr_max_abs": 0.2037,
+    "eigen_shares": [
+      0.2605,
+      0.211,
+      0.2074,
+      0.1803,
+      0.1409
+    ],
+    "pc1_share": 0.2605,
+    "silhouette": {
+      "dense": 0.3752,
+      "sparse": 0.4637,
+      "by_tool": 0.0042
+    },
+    "ai_share_by_year": {
+      "2024": 0.0043,
+      "2025": 0.1731,
+      "2026": 0.2927
+    },
+    "ai_msg_len": 612,
+    "human_msg_len": 57
+  },
+  "tables": {
+    "construct_set_summary": [
+      [
+        "metric",
+        "old_5",
+        "new_5",
+        "report_old",
+        "report_new"
+      ],
+      [
+        "construct_corr_max_abs",
+        0.2037,
+        0.2414,
+        "<=0.21",
+        0.244
+      ],
+      [
+        "eigen_shares",
+        [
+          0.2605,
+          0.211,
+          0.2074,
+          0.1803,
+          0.1409
+        ],
+        [
+          0.2594,
+          0.2466,
+          0.1881,
+          0.1697,
+          0.1362
+        ],
+        [
+          0.259,
+          0.206,
+          0.193,
+          0.176,
+          0.166
+        ],
+        "not reported"
+      ],
+      [
+        "pc1_share",
+        0.2605,
+        0.2594,
+        0.26,
+        "not reported"
+      ]
+    ],
+    "construct_definitions": [
+      [
+        "construct",
+        "old_definition",
+        "new_definition"
+      ],
+      [
+        "V1",
+        "equal-weight z of log commits/authors/conventional, -staleness_days, alive90",
+        "PC1 of 1-ELR, N7/n, N30/n (front-loading)"
+      ],
+      [
+        "V2",
+        "log1p(batch_size) (creation batch)",
+        "z(log(1+staleness_days))"
+      ],
+      [
+        "V3",
+        "PC1 of realization, -ghost_rate, task_completion",
+        "PC1 of realization, -ghost_rate (file-level)"
+      ],
+      [
+        "V4",
+        "1[acc>=1] (archived capability accreted into living specs)",
+        "ordered acc in {0,1,2,3}"
+      ],
+      [
+        "V5",
+        "PC1 of log1p words/headings/lists/code_fences/tables (rank-gauss unavailable)",
+        "same log1p PC1 from 09_constructs.py"
+      ]
+    ],
+    "corr_old": [
+      [
+        "",
+        "old_V1",
+        "old_V2",
+        "old_V3",
+        "old_V4",
+        "old_V5"
+      ],
+      [
+        "old_V1",
+        1.0,
+        -0.0142,
+        -0.0258,
+        0.0168,
+        0.1702
+      ],
+      [
+        "old_V2",
+        -0.0142,
+        1.0,
+        -0.046,
+        0.0787,
+        -0.2037
+      ],
+      [
+        "old_V3",
+        -0.0258,
+        -0.046,
+        1.0,
+        0.0552,
+        -0.1134
+      ],
+      [
+        "old_V4",
+        0.0168,
+        0.0787,
+        0.0552,
+        1.0,
+        -0.0262
+      ],
+      [
+        "old_V5",
+        0.1702,
+        -0.2037,
+        -0.1134,
+        -0.0262,
+        1.0
+      ]
+    ],
+    "corr_new": [
+      [
+        "",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5"
+      ],
+      [
+        "V1",
+        1.0,
+        0.0812,
+        0.0843,
+        0.0896,
+        -0.2082
+      ],
+      [
+        "V2",
+        0.0812,
+        1.0,
+        0.0267,
+        -0.2414,
+        0.0122
+      ],
+      [
+        "V3",
+        0.0843,
+        0.0267,
+        1.0,
+        0.0398,
+        -0.095
+      ],
+      [
+        "V4",
+        0.0896,
+        -0.2414,
+        0.0398,
+        1.0,
+        -0.0221
+      ],
+      [
+        "V5",
+        -0.2082,
+        0.0122,
+        -0.095,
+        -0.0221,
+        1.0
+      ]
+    ],
+    "eigen_shares": [
+      [
+        "component",
+        "old_pairwise",
+        "old_complete",
+        "new_pairwise",
+        "new_complete",
+        "report"
+      ],
+      [
+        1,
+        0.2605,
+        0.2261,
+        0.2594,
+        0.2521,
+        0.259
+      ],
+      [
+        2,
+        0.211,
+        0.2069,
+        0.2466,
+        0.2081,
+        0.206
+      ],
+      [
+        3,
+        0.2074,
+        0.2,
+        0.1881,
+        0.2009,
+        0.193
+      ],
+      [
+        4,
+        0.1803,
+        0.1954,
+        0.1697,
+        0.1876,
+        0.176
+      ],
+      [
+        5,
+        0.1409,
+        0.1716,
+        0.1362,
+        0.1513,
+        0.166
+      ]
+    ],
+    "construct_samples": [
+      [
+        "sample",
+        "n"
+      ],
+      [
+        "old_pairwise_V3",
+        130923
+      ],
+      [
+        "old_complete",
+        104761
+      ],
+      [
+        "new_pairwise_V3",
+        131934
+      ],
+      [
+        "new_complete",
+        98294
+      ],
+      [
+        "old_V1_alpha",
+        0.5188
+      ],
+      [
+        "old_V3_alpha",
+        0.5847
+      ],
+      [
+        "old_V3_weights",
+        [
+          0.7116,
+          0.6952,
+          0.101
+        ]
+      ]
+    ],
+    "silhouette_settings": [
+      [
+        "item",
+        "value"
+      ],
+      [
+        "n_repos_total",
+        73031
+      ],
+      [
+        "n_repos_sample",
+        5000
+      ],
+      [
+        "random_state",
+        42
+      ],
+      [
+        "best_k_dense",
+        2
+      ],
+      [
+        "best_k_sparse",
+        8
+      ]
+    ],
+    "silhouette_by_k": [
+      [
+        "k",
+        "dense",
+        "sparse"
+      ],
+      [
+        2,
+        0.3752,
+        0.2209
+      ],
+      [
+        3,
+        0.2983,
+        0.3089
+      ],
+      [
+        4,
+        0.2561,
+        0.2894
+      ],
+      [
+        5,
+        0.2228,
+        0.3755
+      ],
+      [
+        6,
+        0.2337,
+        0.4517
+      ],
+      [
+        7,
+        0.1967,
+        0.3688
+      ],
+      [
+        8,
+        0.2062,
+        0.4637
+      ]
+    ],
+    "silhouette_features": [
+      [
+        "set",
+        "n_features",
+        "definition"
+      ],
+      [
+        "dense",
+        33,
+        "33 repo-level continuous aggregates: size, commits, authors, conventional share, ELR/alive, words/bytes/headings/lists/fences/tables medians, template-marker shares, staleness/ghost/refs, path_kind shares"
+      ],
+      [
+        "sparse",
+        34,
+        "one-hot dominant spec_tool(top15) + path_kind(5) + content_family(top8) + lang(top8)"
+      ],
+      [
+        "by_tool",
+        33,
+        "silhouette of dense feature space with dominant spec_tool labels"
+      ]
+    ],
+    "ai_share_by_definition": [
+      [
+        "definition",
+        "unit",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      [
+        "R1",
+        "file_birth_year",
+        0.0025,
+        0.1681,
+        0.2554
+      ],
+      [
+        "R2",
+        "file_birth_year",
+        0.0043,
+        0.1731,
+        0.2927
+      ],
+      [
+        "R3",
+        "file_birth_year",
+        0.073,
+        0.1845,
+        0.3065
+      ],
+      [
+        "R4",
+        "file_birth_year",
+        0.0099,
+        0.1895,
+        0.3042
+      ],
+      [
+        "R1",
+        "unique_commit",
+        0.0,
+        0.1418,
+        0.2375
+      ],
+      [
+        "R2",
+        "unique_commit",
+        0.0005,
+        0.1443,
+        0.3398
+      ],
+      [
+        "R3",
+        "unique_commit",
+        0.0358,
+        0.1579,
+        0.3561
+      ],
+      [
+        "R4",
+        "unique_commit",
+        0.0034,
+        0.1665,
+        0.3638
+      ]
+    ],
+    "ai_counts": [
+      [
+        "unit",
+        "year",
+        "n",
+        "n_ai_R2"
+      ],
+      [
+        "file_birth_year",
+        2024,
+        1617,
+        7
+      ],
+      [
+        "file_birth_year",
+        2025,
+        36692,
+        6351
+      ],
+      [
+        "file_birth_year",
+        2026,
+        431013,
+        126167
+      ],
+      [
+        "unique_commit",
+        2024,
+        4136,
+        2
+      ],
+      [
+        "unique_commit",
+        2025,
+        35836,
+        5172
+      ],
+      [
+        "unique_commit",
+        2026,
+        306648,
+        104192
+      ]
+    ],
+    "ai_msg_len": [
+      [
+        "definition",
+        "unit",
+        "ai_mean",
+        "ai_median",
+        "human_mean",
+        "human_median"
+      ],
+      [
+        "R1",
+        "unique_commit",
+        1350.5,
+        648,
+        367.9,
+        68
+      ],
+      [
+        "R2",
+        "unique_commit",
+        1155.4,
+        612,
+        332.2,
+        57
+      ],
+      [
+        "R3",
+        "unique_commit",
+        1154.6,
+        605,
+        313.6,
+        55
+      ],
+      [
+        "R4",
+        "unique_commit",
+        1117.6,
+        600,
+        323.1,
+        55
+      ]
+    ],
+    "ai_definitions": [
+      [
+        "code",
+        "regex_or_scope",
+        "note"
+      ],
+      [
+        "R1",
+        "co-authored-by + {claude,copilot,cursor,gpt,gemini,codex,aider,windsurf,devin,amazon q,tabnine}",
+        "与 master n_ai 完全相同；窄定义"
+      ],
+      [
+        "R2",
+        "co-authored-by + broad AI/agent name list (adds caffeine, qwen, opencode, amp, openhands, jules, deepseek, ...)",
+        "主定义；广义 AI 署名"
+      ],
+      [
+        "R3",
+        "any ^Co-Authored-By:",
+        "人/工具不分的署名上限"
+      ],
+      [
+        "R4",
+        "R2 OR generated-with marker OR AI/bot author login",
+        "最宽候选"
+      ]
+    ],
+    "ai_year_note": [
+      [
+        "year",
+        "report_share",
+        "computed_file_R2",
+        "computed_commit_R2"
+      ],
+      [
+        2024,
+        0.002,
+        0.0043,
+        0.0005
+      ],
+      [
+        2025,
+        0.18,
+        0.1731,
+        0.1443
+      ],
+      [
+        2026,
+        0.394,
+        0.2927,
+        0.3398
+      ]
+    ]
+  },
+  "notes": [
+    "旧构念按 REPORT 表 3 重建：V1=5 指标等权 z（log提交数/log作者数/log常规提交数/-staleness/alive90，alpha=0.5188）；V2=log1p(batch_size)；V3=realization/-ghost_rate/task_completion 的 PC1（alpha=0.5847，权重=[0.712, 0.695, 0.101]）；V4=1[acc>=1]；V5=log1p 五特征 PC1（与 09_constructs.py 的新 V5 相同）。报告旧版 V5 用 rank-gauss、V4 为“比例型”，原始定义未随数据提供，因此只能做到可核查近似。",
+    "旧构念最大 |Spearman rho| = 0.2037，满足报告“<=0.21”；新构念（file_constructs.parquet 的 V1..V5）最大 |rho| = 0.2414，与新构念报告的 0.244 接近（near）。报告点名的 V5-V3 = -0.161 未复现（本口径 -0.113），V2-V4 弱正相关（本口径 +0.079）；差异来自旧 V3 的 task_completion 载荷很低（0.10）以及旧 V5 的变换方式。",
+    "特征值占比在 Spearman 相关矩阵上做（pairwise 删除，非 PSD 时截断负值归一）。旧构念 [0.2605, 0.2110, 0.2074, 0.1803, 0.1409]，PC1=26.05%（报告 26%）；PC2/PC4 接近，PC3/PC5 偏离（报告 0.193/0.166）。新构念 [0.2594, 0.2466, 0.1881, 0.1697, 0.1362]，PC1 同为 26%，但 PC2 升到 0.247，说明新构念的共同轴略强（最大 |rho| 也升到 0.241）。",
+    "聚类在 5000 个仓库的随机样本上做（random_state=42；全量 73,031）。稠密=33 个仓库级连续聚合特征；稀疏=dominant spec_tool(top15)/path_kind/content_family(top8)/lang(top8) 的 one-hot；KMeans k=2..8，n_init=5，z-score 后欧氏距离。稠密最大 silhouette=0.3752 (k=2)，报告 0.32；稀疏最大=0.4637 (k=8；k=6 为 0.4517)，报告 0.44（但高 k 解不稳定，报告也注明“不稳定”）；by_tool 在稠密空间上=0.0042，报告 0.006。稠密值偏高来自特征集与抽样，报告未给出特征清单。",
+    "AI 署名主定义 R2：唯一 commit 的 message 中 ^Co-Authored-By: 后出现广义 AI 编码工具/agent 名（Claude/Anthropic、Copilot、Cursor、Codex/OpenAI、Gemini、Caffeine、Qwen、OpenCode、Amp、OpenHands、Jules、DeepSeek 等）；文件级=文件出生年队列内“至少 1 个 AI commit”的比例，commit 级=该年唯一 commit 的比例。R2 文件级：2024=0.0043 (7/1617)、2025=0.1731 (6351/36692)、2026=0.2927 (126167/431013)；commit 级：0.0005/0.1443/0.3398。2025 接近报告 0.180，2026 比 0.394 低约 10pp——报告口径更宽（R3 任意 co-author 文件级 2026=0.3065，commit 级=0.3561；R4 最宽仅 0.3042/0.3638），仍达不到 0.394。差异是定义宽窄 + 无标记 AI 提交，不是数据改动。master 的 n_ai（R1 窄正则）文件级 2026=0.2554，明显低于 R2，正是“窄定义”的下界。",
+    "AI/人类 message 长度用唯一 commit 的全文字符数中位数：R2 AI=612、human=57；均值 AI=1155.4、human=332.2。报告的 613 与 R2 的 AI 中位数 612 几乎完全一致；52 与我们的 human 中位数 57 有 5 字符差距（2025 年 human 中位 51，更接近 52；subject 行中位 46/均值 49）。长度单位与人群口径在报告中未写明，这是 diverge 的来源。",
+    "AI 样本量：唯一 commit 2024=4,136、2025=35,836、2026=306,648；文件出生年 2024=1,617、2025=36,692、2026=431,013。2024 的 AI 命中仅个位数（commit 级 2 个），比例对定义极敏感；这是 2024 判 diverge 的直接原因。",
+    "数据限制：Tcut=2026-07-31 已剔除 6 条 2032 脏时间戳；message 在原始 parquet 中最长 65,536 字符，极长消息可能截断尾部 trailer，但只影响极少数 commit。所有比例的分母均写在上表 ai_counts 中。"
+  ],
+  "checks": [
+    {
+      "target": "old 5-construct max |Spearman rho| <= 0.21",
+      "computed": "0.2037",
+      "status": "match"
+    },
+    {
+      "target": "new 5-construct max |Spearman rho| = 0.244",
+      "computed": "0.2414",
+      "status": "near"
+    },
+    {
+      "target": "PC1 share = 0.259 (old)",
+      "computed": "0.2605",
+      "status": "match"
+    },
+    {
+      "target": "eigen share 1 = 0.259",
+      "computed": "0.2605",
+      "status": "match"
+    },
+    {
+      "target": "eigen share 2 = 0.206",
+      "computed": "0.211",
+      "status": "near"
+    },
+    {
+      "target": "eigen share 3 = 0.193",
+      "computed": "0.2074",
+      "status": "diverge"
+    },
+    {
+      "target": "eigen share 4 = 0.176",
+      "computed": "0.1803",
+      "status": "near"
+    },
+    {
+      "target": "eigen share 5 = 0.166",
+      "computed": "0.1409",
+      "status": "diverge"
+    },
+    {
+      "target": "dense repo-cluster silhouette = 0.32",
+      "computed": "0.3752",
+      "status": "diverge"
+    },
+    {
+      "target": "sparse repo-cluster silhouette = 0.44",
+      "computed": "0.4637",
+      "status": "diverge"
+    },
+    {
+      "target": "by spec_tool silhouette = 0.006",
+      "computed": "0.0042",
+      "status": "match"
+    },
+    {
+      "target": "AI share 2024 = 0.002",
+      "computed": "0.0043",
+      "status": "diverge"
+    },
+    {
+      "target": "AI share 2025 = 0.18",
+      "computed": "0.1731",
+      "status": "near"
+    },
+    {
+      "target": "AI share 2026 = 0.394",
+      "computed": "0.2927",
+      "status": "diverge"
+    },
+    {
+      "target": "AI commit message length = 613",
+      "computed": "612",
+      "status": "match"
+    },
+    {
+      "target": "human commit message length = 52",
+      "computed": "57",
+      "status": "diverge"
+    }
+  ]
+}
