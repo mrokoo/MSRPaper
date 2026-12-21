@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0088",
+  "repo_name": "zcxiaobao/translate-assistant-ts",
+  "anchor_sha": "36244de1bac8babf1d367f92e81c1fc82e7662f3",
+  "tree_n": 59,
+  "code_path": "src/services/llm-provider-manager.ts",
+  "task_text": "- [x] 3.1 创建 `src/services/llm-provider-manager.ts` 文件",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "src/services/llm-provider-manager.ts",
+      "role": "cited",
+      "head": "import { AIProvider } from './ai-provider';\n\n/**\n * LLM 提供商管理器\n * 单例模式，负责管理所有提供商实例和切换逻辑\n */\nexport class LLMProviderManager {\n  private static instance: LLMProviderManager;\n  private providers: Map<string, AIProvider>;\n  private activeProvider: string | null;\n\n  private constructor() {\n    this.providers = new Map();\n    this.activeProvider = null;\n  }\n\n  /**\n   * 获取单例实例\n   */\n  static getInstance(): LLMProviderManager {\n    if (!LLMProviderManager.instance) {\n      LLMProviderManager.instance = new LLMProviderManager();\n    }\n    return LLMProviderManager.instance;\n  }\n\n  /**\n   * 注册新的提供商\n   * @param name 提供商名称（如 'openai', 'deepseek'）\n   * @param provider AIProvider 实例\n   */\n  registerProvider(name: string, provider: AIProvider): void {\n    this.providers.set(name, provider);\n    console.log(`[LLMProviderManager] 已注册提供商: ${name}`);\n  }\n\n  /**\n   * 设置激活的提供商\n   * @param name 提供商名称\n   * @throws 如果提供商未注册则抛出错误\n   */\n  setActiveProvider(name: string): void {\n    if (!this.providers.has(name)) {\n      throw new Error(\n        `提供商 '${name}' 未注册。已注册的提供商: ${Array.from(this.providers.keys()).join(', ')}`\n      );\n    }\n\n    const oldProvider = this.activeProvider;\n    this.activeProvider = name;\n\n    if (oldProvider !== name) {\n      console.log(`[LLMProviderManager] 切换提供商: ${oldProvider || '无'} → ${name}`);\n    }\n  }\n\n  /**\n   * 获取当前激活的提供商实例\n   * @returns 当前激活的 AIProvider 实例\n   * @throws 如果未初始化任何提供商则抛出错误\n... [32 more lines]"
+    }
+  ]
+}

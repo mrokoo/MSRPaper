@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0020",
+  "repo_name": "Wizarck/ai-playbook",
+  "anchor_sha": "b4da949e5f1e7c98a14d51e12385d4e81e625614",
+  "tree_n": 1674,
+  "code_path": "scripts/_managed_files.py",
+  "task_text": "- [x] 1.1 Extend `_extract_agents_md_frontmatter` (`scripts/_managed_files.py`) to",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "scripts/_managed_files.py",
+      "role": "cited",
+      "head": "\"\"\"Apply bundle to managed consumer files.\n\nThis module orchestrates the file rendering portion of ``apply_config``:\nbackup_once → render → atomic write, per file. The catalog of managed\nfiles lives here so the renderer modules stay decoupled from policy.\n\nThe flow per file:\n\n1. Locate the template at ``<playbook>/templates/new-project/<template_rel>``.\n   If missing, the file is skipped with a detail line (defensive — should\n   never happen on a fresh checkout).\n2. Compute substitutions: PROJECT_NAME, OWNER_EMAIL, TODAY, PLAYBOOK_PIN,\n   PROJECT_BANK. Sourced from the existing AGENTS.md frontmatter when\n   present; falls back to bundle hints or empty strings.\n3. Call the renderer with (template, substitutions, bundle) plus\n   optional ``current_text``.\n4. If the destination already exists, ``backup_once`` it using the\n   ``bundle.backup_preferences`` settings.\n5. Write the new content via ``_atomic_write_text``.\n6. Record the SHA manifest for the file under\n   ``bundle.file_states[<rel_path>].manifest`` so the next apply / UI\n   open can detect drift.\n\nTriggering: a file is only re-rendered when its ``trigger_section`` is\npresent in the bundle. This keeps legacy bundles (no managed-files\nintent) backwards-compatible — they take no action against these files.\n\"\"\"\nfrom __future__ import annotations\n\nimport os\nimport re\nimport sys\nimport tempfile\nfrom collections.abc import Callable\nfrom dataclasses import dataclass, field\nfrom datetime import UTC, datetime\nfrom pathlib import Path\nfrom typing import Any\n\nfor _stream in (sys.stdout, sys.stderr):\n    try:\n        _stream.reconfigure(encoding=\"utf-8\")  # type: ignore[union-attr]\n    except (AttributeError, OSError):\n        pass\n\nfrom scripts._backup_helper import BackupLocation, backup_once, restore_session  # noqa: E402\nfrom scripts._marker_blocks import CommentStyle, MarkerBlock, parse_blocks, write_blocks  # noqa: E402\nfrom scripts._renderers import (  # noqa: E402\n    render_agents_md,\n    render_claude_settings_local,\n    render_coderabbit,\n    render_gitignore,\n    render_mcp_project,\n    render_pre_commit,\n    render_settings_json,\n)\nfrom scripts._template_classifier import compute_file_sha, compute_sha  # noqa: E402\nfrom scripts.tracing import trace_emit  # noqa: E402\n\n# ---------------------------------------------------------------------------\n... [593 more lines]"
+    }
+  ]
+}

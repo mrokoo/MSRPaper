@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0007",
+  "repo_name": "Polpetta/patrizio-bot",
+  "anchor_sha": "51acbb5f7ac2bd7db29fef2aa517ed1724d9e50e",
+  "tree_n": 126,
+  "code_path": "internal/domain/ports.go",
+  "task_text": "- [x] 1.2 Update the `domain.Config` interface in `internal/domain/ports.go` with new methods: `OpenAIBaseURL() string`, `OpenAIAPIKey() string`, `OpenAIModel() string`, `OpenAIMaxHistory() int`, `OpenAIAllowedChatIDs() []int64`, `OpenAISystemPrompt() string`. || - [x] 2.1 Add `ChatMessage` struct (Role, Content fields) and `AIClient` interface with `ChatCompletion(ctx context.Context, messages []",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "internal/domain/ports.go",
+      "role": "cited",
+      "head": "package domain\n\nimport \"context\"\n\n// FilterRepository defines database operations for filters\ntype FilterRepository interface {\n\tCreateTextFilter(ctx context.Context, chatID int64, triggers []string, responseText string) error\n\tCreateMediaFilter(ctx context.Context, chatID int64, triggers []string, mediaHash string, mediaType string) error\n\tCreateReactionFilter(ctx context.Context, chatID int64, triggers []string, reaction string) error\n\tRemoveTrigger(ctx context.Context, chatID int64, triggerText string) (*string, error)\n\tRemoveAllFilters(ctx context.Context, chatID int64) ([]string, error)\n\tListFilters(ctx context.Context, chatID int64) ([]Filter, error)\n\tFindMatchingFilters(ctx context.Context, chatID int64, normalizedMessage string) ([]FilterResponse, error)\n}\n\n// MediaStorage defines filesystem operations for media files\ntype MediaStorage interface {\n\tSave(hash string, data []byte) error\n\tDelete(hash string) error\n\tRead(hash string) ([]byte, error)\n\tPath(hash string) string\n\tExists(hash string) (bool, error)\n}\n\n// Config defines configuration access\ntype Config interface {\n\tDBPath() string\n\tLogLevel() string\n\tMediaPath() string\n\tOpenAIBaseURL() string\n\tOpenAIAPIKey() string\n\tOpenAIModel() string\n\tOpenAIMaxHistory() int\n\tOpenAIAllowedChatIDs() []int64\n\tOpenAISystemPrompt() string\n}\n\n// AIClient defines the port for AI chat completion services.\ntype AIClient interface {\n\tChatCompletion(ctx context.Context, messages []ChatMessage) (string, error)\n}\n\n// ConversationRepository defines database operations for conversation threads.\ntype ConversationRepository interface {\n\tSaveMessage(ctx context.Context, threadRootID int64, msgID int64, parentMsgID *int64, role string, content string) error\n\tGetThreadChain(ctx context.Context, leafMsgID int64, limit int) ([]ChatMessage, error)\n\tIsConversationMessage(ctx context.Context, msgID int64) (bool, *int64, error)\n}"
+    }
+  ]
+}

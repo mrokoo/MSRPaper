@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0013",
+  "repo_name": "Proskynete/eduardoalvarez.dev",
+  "anchor_sha": "d58d342f14dd2ac8e158c7037c5a1967b93ac228",
+  "tree_n": 367,
+  "code_path": "src/settings/now.ts",
+  "task_text": "- [x] 9.1 Create `src/settings/now.ts` — define `NowItem` interface and initial content data",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "src/settings/now.ts",
+      "role": "cited",
+      "head": "export interface NowItem {\n  category: string;\n  label: string;\n  description?: string;\n}\n\nexport const lastUpdated = \"2026-03-04\";\n\nexport const nowItems: NowItem[] = [\n  {\n    category: \"Trabajando en\",\n    label: \"Technical Lead en CMPC\",\n    description:\n      \"Liderando el equipo de ingeniería para el cliente CMPC, coordinando decisiones técnicas, arquitectura y entrega de valor.\",\n  },\n  {\n    category: \"Trabajando en\",\n    label: \"CTO y CoFounder en AmiPet\",\n    description:\n      \"Construyendo amipet.app, una app para dueños de mascotas. Liderando la visión técnica y la estrategia de producto desde el inicio.\",\n  },\n  {\n    category: \"Aprendiendo\",\n    label: \"Patrones de arquitectura con LLMs\",\n    description:\n      \"Explorando cómo diseñar sistemas que integren modelos de lenguaje de forma robusta, escalable y mantenible.\",\n  },\n  {\n    category: \"Aprendiendo\",\n    label: \"Spec Driven Development\",\n    description:\n      \"Adoptando un flujo de desarrollo orientado a especificaciones para mejorar la alineación entre producto e ingeniería.\",\n  },\n  {\n    category: \"Aprendiendo\",\n    label: \"Management de equipos con IA\",\n    description:\n      \"Investigando cómo los líderes de ingeniería pueden apoyarse en herramientas de IA para tomar mejores decisiones y reducir fricción operacional.\",\n  },\n  {\n    category: \"Leyendo\",\n    label: \"El arte de pensar — Rolf Dobelli\",\n    description: \"Un recorrido por los sesgos cognitivos más comunes y cómo evitarlos para tomar mejores decisiones.\",\n  },\n  {\n    category: \"Leyendo\",\n    label: \"Hábitos atómicos — James Clear\",\n    description: \"Cómo los pequeños cambios de comportamiento generan resultados extraordinarios en el largo plazo.\",\n  },\n  {\n    category: \"Leyendo\",\n    label: \"Trust & Inspire — Stephen R. Covey\",\n    description: \"Un nuevo modelo de liderazgo centrado en inspirar a las personas en lugar de controlarlas.\",\n  },\n];"
+    }
+  ]
+}

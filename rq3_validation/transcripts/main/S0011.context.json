@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0011",
+  "repo_name": "Proskynete/eduardoalvarez.dev",
+  "anchor_sha": "6ac2175c3fd1fd94c8c2df7be2f43f51aefd32b4",
+  "tree_n": 552,
+  "code_path": "src/settings/index.ts",
+  "task_text": "- [x] 5.2 Derivar el array `sameAs` desde `src/settings/index.ts` (social_network + contacts con URLs externas)",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "src/settings/index.ts",
+      "role": "cited",
+      "head": "export default {\n  title: \"Eduardo Álvarez\",\n  description:\n    \"Engineering Leadership & Platform Thinking in the AI Era. Artículos, charlas y recursos sobre liderazgo de ingeniería, arquitectura de plataformas y desarrollo de software.\",\n  keywords:\n    \"engineering leadership, platform architecture, platform thinking, AI era, engineering culture, software architecture, engineering management, staff engineer, typescript, react, node, astro\",\n  url: \"https://eduardoalvarez.dev\",\n  repo_url: \"https://github.com/proskynete/website\",\n  domain: \"eduardoalvarez.dev\",\n  language: \"es-ES\",\n  email: \"soy@eduardoalvarez.dev\",\n  author: {\n    name: \"Eduardo Álvarez Castañeda\",\n  },\n  social_network: [\n    {\n      name: \"Github\",\n      link: \"https://github.com/Proskynete\",\n      show: true,\n    },\n    {\n      name: \"LinkedIn\",\n      link: \"https://www.linkedin.com/in/eduardoalvarezc/\",\n      show: true,\n    },\n    {\n      name: \"Curriculum\",\n      link: \"https://resume.eduardoalvarez.dev\",\n      show: true,\n    },\n    {\n      name: \"npm\",\n      link: \"https://www.npmjs.com/~eduardoalvarez\",\n      show: true,\n    },\n    {\n      name: \"YouTube\",\n      link: \"https://www.youtube.com/@eduardo-alvarez-dev\",\n      show: false,\n    },\n  ],\n  contacts: [\n    {\n      name: \"Correo\",\n      href: \"mailto:soy@eduardoalvarez.dev\",\n      show: true,\n    },\n    {\n      name: \"RSS\",\n      href: \"/rss.xml\",\n      show: true,\n    },\n    {\n      name: \"Github\",\n      href: \"https://github.com/Proskynete\",\n      show: true,\n    },\n    {\n      name: \"Instagram\",\n      href: \"https://www.instagram.com/eduardoalvarez.dev\",\n... [14 more lines]"
+    }
+  ]
+}

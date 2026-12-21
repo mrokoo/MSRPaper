@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0008",
+  "repo_name": "Polpetta/patrizio-bot",
+  "anchor_sha": "51acbb5f7ac2bd7db29fef2aa517ed1724d9e50e",
+  "tree_n": 126,
+  "code_path": "queries/conversations.sql",
+  "task_text": "- [x] 3.2 Create sqlc query file `queries/conversations.sql` with queries: insert message, check if msg_id exists (returning thread_root_id), get thread chain by walking parent pointers from a leaf msg_id up to root (recursive CTE) with limit, ordered chronologically.",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "queries/conversations.sql",
+      "role": "cited",
+      "head": "-- name: InsertConversationMessage :exec\nINSERT INTO conversation_messages (thread_root_id, msg_id, parent_msg_id, role, content)\nVALUES (?, ?, ?, ?, ?);\n\n-- name: IsConversationMessage :one\nSELECT thread_root_id FROM conversation_messages WHERE msg_id = ?;\n\n-- name: GetThreadChain :many\nWITH RECURSIVE chain AS (\n    SELECT cm.id, cm.thread_root_id, cm.msg_id, cm.parent_msg_id, cm.role, cm.content, cm.created_at\n    FROM conversation_messages cm\n    WHERE cm.msg_id = @leaf_msg_id\n    UNION ALL\n    SELECT cm2.id, cm2.thread_root_id, cm2.msg_id, cm2.parent_msg_id, cm2.role, cm2.content, cm2.created_at\n    FROM conversation_messages cm2\n    INNER JOIN chain c ON cm2.msg_id = c.parent_msg_id\n)\nSELECT sub.role, sub.content FROM (\n    SELECT chain.id, chain.role, chain.content FROM chain\n    ORDER BY chain.id DESC\n    LIMIT @max_messages\n) sub\nORDER BY sub.id ASC;"
+    }
+  ]
+}

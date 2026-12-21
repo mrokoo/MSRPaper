@@ -1,0 +1,22 @@
+{
+  "sample_id": "S0056",
+  "repo_name": "ghobs91/polaris-maps",
+  "anchor_sha": "a8a23dd2fa778e62e4626d5f443aea67b01ac06b",
+  "tree_n": 556,
+  "code_path": "overpassClient.test.ts",
+  "task_text": "- [x] 1.7 Run `transitLineFetcher.test.ts` and `overpassClient.test.ts` — all must pass",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 2,
+  "candidate_paths": [
+    "__tests__/unit/overpassClient.test.ts",
+    "__tests__/unit/transitLineFetcher.test.ts"
+  ],
+  "files": [
+    {
+      "path": "__tests__/unit/transitLineFetcher.test.ts",
+      "role": "keyword",
+      "head": "import {\n  isStraightLineGeometry,\n  fetchTransitLines,\n  __clearTransitLineCache,\n} from '../../src/services/transit/transitLineFetcher';\nimport { fetchAmtrakRoutes } from '../../src/services/transit/amtrakFetcher';\nimport { findEndpointForCoords } from '../../src/services/transit/otpEndpointRegistry';\nimport { overpassFetch } from '../../src/services/overpassClient';\n\n// Mock dependencies for the fetchTransitLines integration test\njest.mock('../../src/services/overpassClient', () => ({\n  overpassFetch: jest.fn(),\n}));\n\njest.mock('../../src/services/transit/otpEndpointRegistry', () => ({\n  findEndpointForCoords: jest.fn(),\n}));\n\njest.mock('../../src/services/transit/mbtaFetcher', () => ({\n  fetchMbtaLines: jest.fn().mockResolvedValue([]),\n}));\n\njest.mock('../../src/services/transit/tflFetcher', () => ({\n  fetchTflLines: jest.fn().mockResolvedValue([]),\n}));\n\njest.mock('../../src/services/transit/amtrakFetcher', () => ({\n  fetchAmtrakRoutes: jest.fn().mockResolvedValue([]),\n}));\n\ndescribe('isStraightLineGeometry', () => {\n  it('returns true for very few points', () => {\n    // 3 points — too few to be real track geometry\n    expect(\n      isStraightLineGeometry([\n        [-74.0, 40.7],\n        [-73.0, 41.5],\n        [-72.0, 42.0],\n      ]),\n    ).toBe(true);\n  });\n\n  it('returns true for long-distance straight-line route (Amtrak-like)', () => {\n    // ~350 km NYC→Boston with only 8 points — classic GTFS straight-line shapes\n    const coords: [number, number][] = [\n      [-74.0, 40.75], // Penn Station NYC\n      [-73.99, 40.77],\n      [-73.65, 41.0], // Somewhere in CT\n      [-72.92, 41.31], // New Haven\n      [-72.58, 41.55],\n      [-72.1, 41.75],\n      [-71.42, 41.83],\n      [-71.06, 42.35], // Boston South Station\n    ];\n    expect(isStraightLineGeometry(coords)).toBe(true);\n  });\n\n  it('returns false for short route even with few points', () => {\n    // ~2 km shuttle route with 5 points — short enough to be OK\n    const coords: [number, number][] = [\n... [284 more lines]"
+    }
+  ]
+}

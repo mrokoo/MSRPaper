@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0075",
+  "repo_name": "rbeezley/myk9-platform",
+  "anchor_sha": "b0e45ac365cc59470bdc6a2d7d30f0b4f93af42a",
+  "tree_n": 6737,
+  "code_path": "apps/myk9show/tailwind.config.js",
+  "task_text": "- [x] 2.1 Add `transitionDuration` (`micro` 150ms, `state` 200ms, `enter` 250ms, `layout` 350ms) and `transitionTimingFunction` (`ease-enter` `cubic-bezier(0.16, 1, 0.3, 1)`, `ease-exit` `ease-in`) under `theme.extend` in `apps/myk9show/tailwind.config.js`.",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "apps/myk9show/tailwind.config.js",
+      "role": "cited",
+      "head": "import animate from 'tailwindcss-animate';\n\n/** @type {import('tailwindcss').Config} */\nexport default {\n  content: [\n    './index.html',\n    './src/**/*.{js,ts,jsx,tsx}',\n    '../../packages/ui/src/**/*.{js,ts,jsx,tsx}',\n    // Shared packages render their own Tailwind utilities inside myK9Show, so\n    // their source must be scanned too — otherwise classes used ONLY here (e.g.\n    // the scoresheet's bg-red-700 Excused chip) silently never get generated.\n    '../../packages/scoring-ui/src/**/*.{js,ts,jsx,tsx}',\n    '../../packages/ringside/src/**/*.{js,ts,jsx,tsx}',\n  ],\n  darkMode: 'class',\n  theme: {\n    extend: {\n      borderRadius: {\n        lg: 'var(--radius)',\n        md: 'calc(var(--radius) - 2px)',\n        sm: 'calc(var(--radius) - 4px)',\n      },\n      colors: {\n        /* Heritage style palette — see features/heritage/tokens.ts for the canonical source */\n        heritage: {\n          paper: '#f8f4ea',\n          ink: '#1a1612',\n          claret: '#8a1818',\n          gold: '#8a6a45',\n          quill: '#6b4f3a',\n          'paper-dark': '#d9d2c2',\n        },\n        /* Warm dark surface scale — replaces cool gray-900/800 in dark mode */\n        warm: {\n          950: '#141413',\n          900: '#1e1e1b',\n          800: '#252522',\n          700: '#2e2e2b',\n          600: '#3a3a36',\n        },\n        background: 'var(--background)',\n        foreground: 'var(--foreground)',\n        'background-alt': 'var(--background-alt)',\n        /* Semantic status colors — single source of truth from design-tokens.css */\n        status: {\n          'checked-in': 'var(--status-checked-in)',\n          conflict: 'var(--status-conflict)',\n          pulled: 'var(--status-pulled)',\n          'at-gate': 'var(--status-at-gate)',\n          'come-to-gate': 'var(--status-come-to-gate)',\n          'in-ring': 'var(--status-in-ring)',\n          completed: 'var(--status-completed)',\n          'no-status': 'var(--status-no-status)',\n        },\n        card: {\n          DEFAULT: 'var(--card)',\n          secondary: 'var(--card-secondary)',\n          foreground: 'var(--card-foreground)',\n        },\n        popover: {\n... [126 more lines]"
+    }
+  ]
+}

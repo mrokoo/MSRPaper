@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0064",
+  "repo_name": "kadencartwright/tm",
+  "anchor_sha": "2178480d9957e823444ac35af0aa9454ecc6a695",
+  "tree_n": 70,
+  "code_path": "cmd/root.go",
+  "task_text": "- [x] 4.1 Update `cmd/root.go` to use `NewFzfSelector` instead of `NewBubbleSelector`",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "cmd/root.go",
+      "role": "cited",
+      "head": "package cmd\n\nimport (\n\t\"fmt\"\n\t\"io\"\n\t\"os\"\n\n\t\"github.com/spf13/cobra\"\n\n\t\"tm/internal/config\"\n\t\"tm/internal/discovery\"\n\t\"tm/internal/selector\"\n\t\"tm/internal/tmux\"\n\t\"tm/internal/worktree\"\n)\n\ntype Selector interface {\n\tSelect(title string, items []selector.Choice) (selector.Choice, bool, error)\n}\n\ntype Dependencies struct {\n\tConfigStore  *config.Store\n\tDiscoverer   *discovery.Service\n\tSelector     Selector\n\tInspector    *worktree.Inspector\n\tTmuxLauncher *tmux.Launcher\n\tIsTTY        func() bool\n\tStdout       io.Writer\n\tStderr       io.Writer\n}\n\nfunc DefaultDependencies() Dependencies {\n\treturn Dependencies{\n\t\tConfigStore:  config.NewStore(),\n\t\tDiscoverer:   &discovery.Service{},\n\t\tSelector:     selector.NewFzfSelector(os.Stdin, os.Stdout),\n\t\tInspector:    worktree.NewInspector(worktree.ExecGitRunner),\n\t\tTmuxLauncher: tmux.NewLauncher(tmux.ExecCommander{}, os.Stdin, os.Stdout, os.Stderr),\n\t\tIsTTY:        selector.IsTTY,\n\t\tStdout:       os.Stdout,\n\t\tStderr:       os.Stderr,\n\t}\n}\n\nfunc NewRootCmd(deps Dependencies) *cobra.Command {\n\tcmd := &cobra.Command{\n\t\tUse:           \"tm\",\n\t\tShort:         \"Jump from repository selection into tmux\",\n\t\tSilenceUsage:  true,\n\t\tSilenceErrors: true,\n\t\tRunE: func(cmd *cobra.Command, args []string) error {\n\t\t\treturn runRoot(deps)\n\t\t},\n\t}\n\n\tcmd.SetOut(deps.Stdout)\n\tcmd.SetErr(deps.Stderr)\n\tcmd.AddCommand(newConfigCmd(deps))\n\n\treturn cmd\n... [59 more lines]"
+    }
+  ]
+}

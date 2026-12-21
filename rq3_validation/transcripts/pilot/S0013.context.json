@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0013",
+  "repo_name": "drosales10/OpenSpec",
+  "anchor_sha": "7ced2a87916e7dd95d378d22f2356fb1321086fe",
+  "tree_n": 153,
+  "code_path": "src/commands/validate.ts",
+  "task_text": "- [x] Extract `nearestMatches` and `levenshtein` from `src/commands/validate.ts` into `src/utils/match.ts` (exported helpers).",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "src/commands/validate.ts",
+      "role": "cited",
+      "head": "import { select } from '@inquirer/prompts';\nimport ora from 'ora';\nimport path from 'path';\nimport { Validator } from '../core/validation/validator.js';\nimport { isInteractive } from '../utils/interactive.js';\nimport { getActiveChangeIds, getSpecIds } from '../utils/item-discovery.js';\nimport { nearestMatches } from '../utils/match.js';\n\ntype ItemType = 'change' | 'spec';\n\ninterface ExecuteOptions {\n  all?: boolean;\n  changes?: boolean;\n  specs?: boolean;\n  type?: string;\n  strict?: boolean;\n  json?: boolean;\n  noInteractive?: boolean;\n  concurrency?: string;\n}\n\ninterface BulkItemResult {\n  id: string;\n  type: ItemType;\n  valid: boolean;\n  issues: { level: 'ERROR' | 'WARNING' | 'INFO'; path: string; message: string }[];\n  durationMs: number;\n}\n\nexport class ValidateCommand {\n  async execute(itemName: string | undefined, options: ExecuteOptions = {}): Promise<void> {\n    const interactive = isInteractive(options.noInteractive);\n\n    // Handle bulk flags first\n    if (options.all || options.changes || options.specs) {\n      await this.runBulkValidation({\n        changes: !!options.all || !!options.changes,\n        specs: !!options.all || !!options.specs,\n      }, { strict: !!options.strict, json: !!options.json, concurrency: options.concurrency });\n      return;\n    }\n\n    // No item and no flags\n    if (!itemName) {\n      if (interactive) {\n        await this.runInteractiveSelector({ strict: !!options.strict, json: !!options.json, concurrency: options.concurrency });\n        return;\n      }\n      this.printNonInteractiveHint();\n      process.exitCode = 1;\n      return;\n    }\n\n    // Direct item validation with type detection or override\n    const typeOverride = this.normalizeType(options.type);\n    await this.validateDirectItem(itemName, { typeOverride, strict: !!options.strict, json: !!options.json });\n  }\n\n  private normalizeType(value?: string): ItemType | undefined {\n    if (!value) return undefined;\n... [245 more lines]"
+    }
+  ]
+}

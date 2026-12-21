@@ -1,0 +1,13 @@
+{
+  "sample_id": "S0097",
+  "repo_name": "IZGateway/izg-transformation-ui",
+  "anchor_sha": "2452d5f0d869cea521a2bc338b059bf87493e759",
+  "tree_n": 309,
+  "code_path": "izg-dependency-scripts/.github/scripts/ecr-scan-report.sh",
+  "task_text": "- [x] 8.3 **UPSTREAM jq fix** (`izg-dependency-scripts/.github/scripts/ecr-scan-report.sh` `jq: Argument list too long`, exit 126): fixed in PR `IGDD-2563_ecr-scan-jq-change`. PR also added a `scripts-ref` input to `ecr-scan-report.yml` (default `v1`) so the internal script checkout is overridable (was hardcoded `v1`). Validated 2026-06-04: `test-ecr-scan.yml` pointed at the PR branch (`@IGDD-2563",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": []
+}

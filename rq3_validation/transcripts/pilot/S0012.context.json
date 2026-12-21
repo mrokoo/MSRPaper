@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0012",
+  "repo_name": "drosales10/OpenSpec",
+  "anchor_sha": "4108563731fd5607c1b3bd9f781a9c4f44112034",
+  "tree_n": 591,
+  "code_path": "src/commands/feedback.ts",
+  "task_text": "- [x] 1.1 Create `src/commands/feedback.ts` with command implementation",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "src/commands/feedback.ts",
+      "role": "cited",
+      "head": "import { execSync, execFileSync } from 'child_process';\nimport { createRequire } from 'module';\nimport os from 'os';\n\nconst require = createRequire(import.meta.url);\n\n/**\n * Check if gh CLI is installed and available in PATH\n * Uses platform-appropriate command: 'where' on Windows, 'which' on Unix/macOS\n */\nfunction isGhInstalled(): boolean {\n  try {\n    const command = process.platform === 'win32' ? 'where gh' : 'which gh';\n    execSync(command, { stdio: 'pipe' });\n    return true;\n  } catch {\n    return false;\n  }\n}\n\n/**\n * Check if gh CLI is authenticated\n */\nfunction isGhAuthenticated(): boolean {\n  try {\n    execSync('gh auth status', { stdio: 'pipe' });\n    return true;\n  } catch {\n    return false;\n  }\n}\n\n/**\n * Get OpenSpec version from package.json\n */\nfunction getVersion(): string {\n  try {\n    const { version } = require('../../package.json');\n    return version;\n  } catch {\n    return 'unknown';\n  }\n}\n\n/**\n * Get platform name\n */\nfunction getPlatform(): string {\n  return os.platform();\n}\n\n/**\n * Get current timestamp in ISO format\n */\nfunction getTimestamp(): string {\n  return new Date().toISOString();\n}\n\n/**\n * Generate metadata footer for feedback\n... [148 more lines]"
+    }
+  ]
+}

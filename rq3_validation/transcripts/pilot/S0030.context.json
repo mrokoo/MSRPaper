@@ -1,0 +1,13 @@
+{
+  "sample_id": "S0030",
+  "repo_name": "amolenk/Admitto",
+  "anchor_sha": "7ef8dfeecf3b68673dfc42f1835c623bed33abce",
+  "tree_n": 1992,
+  "code_path": "header-context.tsx",
+  "task_text": "- [x] 1.4 Remove breadcrumb-related state and exports from `header-context.tsx`; simplify or delete the context if only title state remains || - [x] 1.6 Delete `header-context.tsx` if fully empty after cleanup; update any remaining consumers",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": []
+}

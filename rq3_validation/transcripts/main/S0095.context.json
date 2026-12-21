@@ -1,0 +1,79 @@
+{
+  "sample_id": "S0095",
+  "repo_name": "IZGateway/izg-transformation-ui",
+  "anchor_sha": "433dbaafaa7b1ae5aa87cec546cb9401a3c7dda0",
+  "tree_n": 303,
+  "code_path": ".ts",
+  "task_text": "- [x] 2.1 Create `src/components/HelpButton.tsx` — MUI `<IconButton>` with `HelpOutline` icon and `aria-label=\"Help\"` || - [x] 2.2 Create `src/components/HelpPanel.tsx` — MUI `<Drawer>` that accepts `docPath`, `title`, `open`, and `onClose` props; fetches `/help/${docPath}.md` at runtime; renders response body as HTML using `markdown-it` with `dangerouslySetInnerHTML`",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 24,
+  "candidate_paths": [
+    ".dockerignore",
+    ".editorconfig",
+    ".gitignore",
+    ".npmrc",
+    ".prettierrc",
+    ".project",
+    "public/help/images/.gitkeep",
+    "src/.gitignore",
+    ".claude/skills/openspec-apply-change/SKILL.md",
+    ".claude/skills/openspec-archive-change/SKILL.md",
+    ".claude/skills/openspec-bulk-archive-change/SKILL.md",
+    ".claude/skills/openspec-continue-change/SKILL.md",
+    ".claude/skills/openspec-explore/SKILL.md",
+    ".claude/skills/openspec-ff-change/SKILL.md",
+    ".claude/skills/openspec-new-change/SKILL.md",
+    ".claude/skills/openspec-onboard/SKILL.md",
+    ".claude/skills/openspec-sync-specs/SKILL.md",
+    ".claude/skills/openspec-verify-change/SKILL.md",
+    ".github/skills/openspec-apply-change/SKILL.md",
+    ".github/skills/openspec-archive-change/SKILL.md",
+    ".github/skills/openspec-bulk-archive-change/SKILL.md",
+    ".github/skills/openspec-continue-change/SKILL.md",
+    ".github/skills/openspec-explore/SKILL.md",
+    ".github/skills/openspec-ff-change/SKILL.md"
+  ],
+  "files": [
+    {
+      "path": ".dockerignore",
+      "role": "stem",
+      "head": "# All node_modules directories\nnode_modules\n**/node_modules\n\ndatabase\ncypress\n.husky\n\n# All secrets\n**/.env.local\n**/.env.*.local\n\n# By default all git files\n.git\n.gitignore\n.gitattributes\n.github\n\n# Tools caches\n.cache/*\ntsconfig.tsbuildinfo\n.eslintcache\n\n# Yarn\n!.yarnrc.yml\n!.yarn/plugins\n!.yarn/releases\n.yarn/unplugged\n.yarn/cache\n.yarn/install-state.gz\n\n# Used when building with nextjs (next-eslint)\n!.eslintrc.base.json\n!.prettierignore\n!.prettierrc.js\n!.eslintignore\n\n# npm\n!.npmrc\n\n# Docker related\n.dockerignore\nDockerfile\nDockerfile.*\ndocker-compose.*.yml\ndocker-compose.yml\ndocker\n\n# Log files\nlogs\n*.log\n\n# Temp files\ntmp\n*.tmp\n\n# IDE related\n\n.idea\n.vscode\n... [1 more lines]"
+    },
+    {
+      "path": ".editorconfig",
+      "role": "stem",
+      "head": "root = true\n\n[*]\nend_of_line = lf\ninsert_final_newline = true\n\n[*.{js,json,yml}]\ncharset = utf-8\nindent_style = space\nindent_size = 2"
+    },
+    {
+      "path": ".gitignore",
+      "role": "stem",
+      "head": "/.next\n\n# Local certificates (never commit)\n/certs/\n\n# Swap the comments on the following lines if you don't wish to use zero-installs\n# Documentation here: https://yarnpkg.com/features/zero-installs\n#!.yarn/cache\n#.pnp.*\nnode_modules\n\n# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.\n#misc\n/.idea\n/.run\n\n# misc\n.DS_Store\n*.pem\n*.key\n/logs\n\n# debug\nnpm-debug.log*\nyarn-debug.log*\nyarn-error.log*\n\n# local env files\n.env.local\n.env\n.env.development.local\n.env.test\n.env.test.local\n.env.production.local\n\n# Playwright\nplaywright-report/\n.playwright-auth.json\n\n# typescript\n*.tsbuildinfo\n\n# Docker override file\ndocker-compose.override.yml\n\n# vscode\n.vscode\n\n# package-lock.json\npackage-lock.json"
+    },
+    {
+      "path": ".npmrc",
+      "role": "stem",
+      "head": "fetch-timeout=500000\n@izgateway:registry=https://npm.pkg.github.com/"
+    },
+    {
+      "path": ".prettierrc",
+      "role": "stem",
+      "head": "{\n  \"semi\": false,\n  \"trailingComma\": \"es5\",\n  \"singleQuote\": true,\n  \"tabWidth\": 2,\n  \"useTabs\": false\n}"
+    },
+    {
+      "path": ".project",
+      "role": "stem",
+      "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<projectDescription>\n\t<name>izg-transformation-ui</name>\n\t<comment></comment>\n\t<projects>\n\t</projects>\n\t<buildSpec>\n\t\t<buildCommand>\n\t\t\t<name>org.eclipse.wst.validation.validationbuilder</name>\n\t\t\t<arguments>\n\t\t\t</arguments>\n\t\t</buildCommand>\n\t</buildSpec>\n\t<natures>\n\t\t<nature>org.eclipse.wst.jsdt.core.jsNature</nature>\n\t</natures>\n</projectDescription>"
+    },
+    {
+      "path": "public/help/images/.gitkeep",
+      "role": "stem",
+      "head": ""
+    },
+    {
+      "path": "src/.gitignore",
+      "role": "stem",
+      "head": "# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.\n#misc\n/.vscode\n\n# dependencies\n/node_modules\n/.pnp\n.pnp.js\n\n# testing\n/coverage\ncypress/videos/\ncypress/screenshots/\ncypress/config/cypress-dev-config.ts\n\n# next.js\n/.next/\n/out/\n\n# production\n/build\n\n# misc\n.DS_Store\n*.pem\n\n# debug\nnpm-debug.log*\nyarn-debug.log*\nyarn-error.log*\n\n# local env files\n.env\n.env.local\n.env.development.local\n.env.test.local\n.env.production.local\n\n# vercel\n.vercel\n\n# typescript\n*.tsbuildinfo"
+    }
+  ]
+}

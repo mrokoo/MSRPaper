@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0018",
+  "repo_name": "TorinKS/WinKernelLite",
+  "anchor_sha": "b13227be436a22352da01b87a72a66ba6a19a751",
+  "tree_n": 108,
+  "code_path": "tests/test_kernel_perf.cpp",
+  "task_text": "- [x] 2.1 Create `tests/test_kernel_perf.cpp` with Google Test cases: counter returns non-zero, frequency returns non-zero, monotonicity across two calls, NULL frequency parameter does not crash",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "tests/test_kernel_perf.cpp",
+      "role": "cited",
+      "head": "#include <gtest/gtest.h>\n#include \"../include/KernelPerf.h\"\n\nTEST(KernelPerfTest, CounterReturnsNonZero) {\n    LARGE_INTEGER counter = KeQueryPerformanceCounter(NULL);\n    EXPECT_GT(counter.QuadPart, 0);\n}\n\nTEST(KernelPerfTest, FrequencyReturnsNonZero) {\n    LARGE_INTEGER freq;\n    KeQueryPerformanceCounter(&freq);\n    EXPECT_GT(freq.QuadPart, 0);\n}\n\nTEST(KernelPerfTest, CounterIsMonotonic) {\n    LARGE_INTEGER start = KeQueryPerformanceCounter(NULL);\n    LARGE_INTEGER end = KeQueryPerformanceCounter(NULL);\n    EXPECT_GE(end.QuadPart, start.QuadPart);\n}\n\nTEST(KernelPerfTest, NullFrequencyDoesNotCrash) {\n    LARGE_INTEGER counter = KeQueryPerformanceCounter(NULL);\n    EXPECT_GT(counter.QuadPart, 0);\n}"
+    }
+  ]
+}

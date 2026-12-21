@@ -18,6 +18,7 @@ identify the authors.
 | `out/reproduction_ledger.xlsx` | Spreadsheet version of the ledger, with module summaries and notes. |
 | `out/figures/` | Generated figures, including the two panels used in the paper's Figure 1. |
 | `out/*.parquet` | Derived file-, repository-, change-, and pull-request-level tables (see below). |
+| `rq3_validation/` | RQ3 ghost-completion audit: 480 sampled references, split rule/manual judgements, codebook, scripts, reading transcripts, and result tables. |
 | `data/README.md` | Instructions for obtaining the released SpecMine tables. |
 
 The row-level `out/master_files.parquet` (137 MB) is omitted to keep the
@@ -108,6 +109,35 @@ The JSON files in `out/results/` are the machine-readable result tables used to
 fill the paper's numbers; `out/reproduction_ledger.csv` records the comparison
 between the released report's target values and the values recomputed from the
 release.
+
+## RQ3 audit
+
+`rq3_validation/` contains the audit of task-to-code references that the
+automated resolver labels as ghost completions. The audit samples 480
+references (400 flagged as ghosts and 80 with a resolvable path) from 474
+repositories. Of these, 77 could not be checked because the repositories had
+been deleted, made private, or force-pushed; the denominators exclude them.
+
+- `rq3_validation/audit_480.csv` is the combined 480-row sheet. It records the
+  sample ID, part, repository, cited path, task text, final code/label, and
+  whether the adjudication came from the scripted rule engine or LLM-assisted
+  reading.
+- `rq3_validation/annotation/verdicts_paper_rule.csv` contains the 373 rule
+  adjudications; `annotation/verdicts_paper_manual.csv` contains the 107
+  LLM-assisted readings.
+- `rq3_validation/transcripts/paper/DIGEST.md` contains the candidate-file
+  evidence for the manual readings.
+- `rq3_validation/results/paper_rq3_paper.json` contains the aggregate results
+  used in Section V: among the 335 checkable flagged references, 159 (47.4%)
+  are true ghosts, and the corrected ghost rate is 4.9% (95% CI 4.3–5.4).
+- `rq3_validation/README.md`, `FINDINGS.md`, and `codebook.md` document the
+  sampling design, decision rules, and limitations. There was no second human
+  coder; inter-rater agreement is therefore not reported. A 39-reference pilot
+  was used to check the rule engine.
+
+The audit's repository clones are not included in this package; the
+`rq3_validation/scripts/` directory and the archived resolution tables can be
+used to rerun the pipeline.
 
 ## Notes
 

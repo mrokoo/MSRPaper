@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0010",
+  "repo_name": "Proskynete/eduardoalvarez.dev",
+  "anchor_sha": "d58d342f14dd2ac8e158c7037c5a1967b93ac228",
+  "tree_n": 367,
+  "code_path": "src/assets/styles/base.css",
+  "task_text": "- [x] 1.7 Update `src/assets/styles/base.css` — replace `*:focus-visible` outline from pink to `#06b6d4`; remove Hero/Avenir `@font-face` declarations",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "src/assets/styles/base.css",
+      "role": "cited",
+      "head": "@tailwind base;\n@tailwind components;\n@tailwind utilities;\n\n@layer base {\n  @font-face {\n    font-family: \"Geist\";\n    font-style: normal;\n    font-weight: 100 900;\n    font-display: swap;\n    src: url(\"/fonts/Geist.woff2\") format(\"woff2\");\n  }\n\n  @font-face {\n    font-family: \"Geist Mono\";\n    font-style: normal;\n    font-weight: 100 900;\n    font-display: swap;\n    src: url(\"/fonts/GeistMono.woff2\") format(\"woff2\");\n  }\n\n  html,\n  body {\n    font-family: \"Geist\", system-ui, sans-serif;\n    text-rendering: geometricPrecision;\n    scrollbar-gutter: stable;\n  }\n}\n\n/* ================================\n   FOCUS STYLES - Accessibility\n   ================================ */\n\n/* Skip to content link - only visible on keyboard */\n.skip-to-content {\n  position: absolute;\n  top: -100%;\n  left: 0;\n  z-index: 9999;\n  padding: 1rem 1.5rem;\n  background-color: #06b6d4; /* accent */\n  color: #0a0a0a;\n  text-decoration: none;\n  font-weight: 600;\n  transition: top 0.3s;\n}\n\n.skip-to-content:focus {\n  top: 0;\n  outline: 3px solid #06b6d4;\n  outline-offset: 2px;\n}\n\n.skip-to-content:focus-visible {\n  border-radius: 0 0 0.5rem 0;\n}\n\n/* Global focus outline */\n*:focus {\n  outline: none;\n... [90 more lines]"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "sample_id": "S0029",
+  "repo_name": "cosmoosejs/cosmoose",
+  "anchor_sha": "a2f01a16bd3ff852f049b64609225fbe76697fd0",
+  "tree_n": 177,
+  "code_path": "docs/app/docs/[version]/layout.tsx",
+  "task_text": "- [x] 3.3 Create `docs/app/docs/[version]/layout.tsx` that validates the version segment, redirects to canonical URL if it matches latest, and renders `DocsLayout` with the versioned source's page tree || - [x] 4.2 Wire the version selector into both `docs/app/docs/layout.tsx` and `docs/app/docs/[version]/layout.tsx` via the `sidebar.banner` prop",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 3,
+  "candidate_paths": [
+    "docs/app/docs/[[...slug]]/layout.tsx",
+    "docs/app/docs/layout.tsx",
+    "docs/app/layout.tsx"
+  ],
+  "files": []
+}

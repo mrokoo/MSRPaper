@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0074",
+  "repo_name": "ogre0403/slurmtack",
+  "anchor_sha": "64391fdc387e472faa795673e630c9bf3ae78dab",
+  "tree_n": 162,
+  "code_path": "internal/slurm/restclient_integration_test.go",
+  "task_text": "- [x] 4.1 Update `internal/slurm/restclient_integration_test.go` to run against the v0.0.40 contract and accept separate workload/admin credentials when available",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "internal/slurm/restclient_integration_test.go",
+      "role": "cited",
+      "head": "//go:build integration\n\npackage slurm\n\nimport (\n\t\"context\"\n\t\"os\"\n\t\"testing\"\n\t\"time\"\n)\n\nfunc integrationClient(t *testing.T) *RestClient {\n\tt.Helper()\n\tapiURL := os.Getenv(\"SLURM_API_URL\")\n\ttoken := os.Getenv(\"SLURM_JWT_TOKEN\")\n\tif apiURL == \"\" || token == \"\" {\n\t\tt.Skip(\"SLURM_API_URL and SLURM_JWT_TOKEN must be set for integration tests\")\n\t}\n\topts := []Option{}\n\tif user := os.Getenv(\"SLURM_API_USER\"); user != \"\" {\n\t\topts = append(opts, WithSlurmUser(user))\n\t}\n\tif adminUser := os.Getenv(\"SLURM_ADMIN_USER\"); adminUser != \"\" {\n\t\tadminToken := os.Getenv(\"SLURM_ADMIN_JWT_TOKEN\")\n\t\tif adminToken == \"\" {\n\t\t\tadminToken = token\n\t\t}\n\t\topts = append(opts, WithAdminCredentials(adminUser, adminToken))\n\t}\n\treturn NewRestClient(apiURL, token, opts...)\n}\n\nfunc TestIntegration_SubmitAndCancelJob(t *testing.T) {\n\tclient := integrationClient(t)\n\tctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)\n\tdefer cancel()\n\n\tresult, err := client.SubmitPlaceholderJob(ctx, PlaceholderJobRequest{\n\t\tExecutionID: \"integration-test\",\n\t\tConstraint:  os.Getenv(\"SLURM_TEST_CONSTRAINT\"),\n\t\tPartition:   os.Getenv(\"SLURM_TEST_PARTITION\"),\n\t})\n\tif err != nil {\n\t\tt.Fatalf(\"SubmitPlaceholderJob failed: %v\", err)\n\t}\n\tif result.JobID == \"\" {\n\t\tt.Fatal(\"expected non-empty job ID\")\n\t}\n\tt.Logf(\"submitted job %s\", result.JobID)\n\n\terr = client.CancelJob(ctx, result.JobID)\n\tif err != nil {\n\t\tt.Fatalf(\"CancelJob failed: %v\", err)\n\t}\n\tt.Logf(\"cancelled job %s\", result.JobID)\n}\n\nfunc TestIntegration_GetNodeState(t *testing.T) {\n\tclient := integrationClient(t)\n\tctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)\n... [56 more lines]"
+    }
+  ]
+}

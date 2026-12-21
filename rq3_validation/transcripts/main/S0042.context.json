@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0042",
+  "repo_name": "dtg01100/vacation_calendar_updater",
+  "anchor_sha": "39e1f9bb5ec7da6a2377dd0ee200e58f70ec9ae7",
+  "tree_n": 102,
+  "code_path": "tests/integration/test_import_mode.py",
+  "task_text": "- [x] 6.1 Create `tests/integration/test_import_mode.py`",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "tests/integration/test_import_mode.py",
+      "role": "cited",
+      "head": "\"\"\"Integration tests for Import mode workflow.\n\nTests the complete import flow including fetching events from calendar,\nbatch grouping, selection, and deletion.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport datetime as dt\nfrom unittest.mock import MagicMock, patch\n\nimport pytest\n\nfrom app.services import EnhancedCreatedEvent\n\n\ndef make_import_event(\n    event_id: str,\n    summary: str,\n    start_date: dt.date,\n    end_date: dt.date | None = None,\n) -> dict:\n    \"\"\"Helper to create import event dict matching Google Calendar API format.\"\"\"\n    if end_date is None:\n        end_date = start_date\n\n    return {\n        \"id\": event_id,\n        \"summary\": summary,\n        \"start\": {\"date\": start_date.isoformat()},\n        \"end\": {\"date\": (end_date + dt.timedelta(days=1)).isoformat()},\n    }\n\n\ndef make_datetime_event(\n    event_id: str,\n    summary: str,\n    start: dt.datetime,\n    end: dt.datetime,\n) -> dict:\n    \"\"\"Helper to create a datetime-based event dict.\"\"\"\n    return {\n        \"id\": event_id,\n        \"summary\": summary,\n        \"start\": {\"dateTime\": start.isoformat()},\n        \"end\": {\"dateTime\": end.isoformat()},\n    }\n\n\ndef _build_window(qtbot, mock_api, mock_config):\n    \"\"\"Helper to build MainWindow with mocked dependencies.\"\"\"\n    from app.ui.main_window import MainWindow\n\n    with patch(\"app.ui.main_window.StartupWorker\"):\n        window = MainWindow(api=mock_api, config=mock_config)\n        qtbot.addWidget(window)\n        return window\n\n\nclass TestImportModeBatchGrouping:\n... [262 more lines]"
+    }
+  ]
+}

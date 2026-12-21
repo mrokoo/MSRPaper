@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0028",
+  "repo_name": "ckaznable/hi",
+  "anchor_sha": "0dc5a1aa797055f3bf51005107f3ab3ed71b66fc",
+  "tree_n": 207,
+  "code_path": "package/hi-remote/src/telegram.rs",
+  "task_text": "- [x] 3.3 Replace `eprintln!` in `package/hi-remote/src/telegram.rs` with tracing macros",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "package/hi-remote/src/telegram.rs",
+      "role": "cited",
+      "head": "use std::sync::Arc;\n\nuse anyhow::Result;\nuse shared::config::{ModelConfig, TelegramConfig};\nuse teloxide::Bot;\nuse teloxide::requests::Requester;\nuse teloxide::payloads::GetUpdatesSetters;\nuse teloxide::types::{AllowedUpdate, ChatId, MediaKind, MessageKind, UpdateKind};\nuse teloxide::RequestError;\nuse tokio::sync::mpsc;\nuse tracing::{error, info, warn};\n\nuse crate::session_manager::SessionManager;\n\n// Telegram API: 4096 UTF-8 chars per message\nconst MAX_MESSAGE_LENGTH: usize = 4096;\nconst MAX_RETRY_ATTEMPTS: u32 = 3;\n\npub async fn run_polling_loop(config: &ModelConfig, telegram_config: &TelegramConfig) -> Result<()> {\n    let bot = Bot::new(&telegram_config.bot_token);\n    let session_manager = Arc::new(SessionManager::new(config.clone()));\n\n    let timeout = telegram_config.poll_timeout_secs.unwrap_or(30);\n    let mut offset: i32 = 0;\n\n    info!(\"Telegram adapter started. Polling for updates...\");\n\n    loop {\n        match bot\n            .get_updates()\n            .offset(offset)\n            .timeout(timeout)\n            .allowed_updates([AllowedUpdate::Message])\n            .await\n        {\n            Ok(updates) => {\n                for update in updates {\n                    offset = update.id.0 as i32 + 1;\n\n                    if let UpdateKind::Message(message) = update.kind {\n                        let text = match &message.kind {\n                            MessageKind::Common(common) => match &common.media_kind {\n                                MediaKind::Text(text_media) => text_media.text.clone(),\n                                _ => continue,\n                            },\n                            _ => continue,\n                        };\n\n                        let chat_id = message.chat.id.0;\n                        let bot_clone = bot.clone();\n                        let manager = Arc::clone(&session_manager);\n\n                        tokio::spawn(async move {\n                            if let Err(e) =\n                                handle_message(chat_id, &text, &bot_clone, &manager).await\n                            {\n                                error!(\n                                    chat_id,\n                                    \"Error handling message: {e}\"\n                                );\n... [213 more lines]"
+    }
+  ]
+}

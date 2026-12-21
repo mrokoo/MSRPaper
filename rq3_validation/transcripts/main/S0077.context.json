@@ -1,0 +1,79 @@
+{
+  "sample_id": "S0077",
+  "repo_name": "rbeezley/myk9-platform",
+  "anchor_sha": "d7bf61968102e2e5558a490480ef98a8f646caf5",
+  "tree_n": 6729,
+  "code_path": "send-email/index.ts",
+  "task_text": "- [x] 2.3 Implement the authorization check in `send-email/index.ts` mirroring",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 24,
+  "candidate_paths": [
+    "apps/myk9show/src/components/admin/performance-dashboard/index.ts",
+    "apps/myk9show/src/components/alerts/index.ts",
+    "apps/myk9show/src/components/analytics/index.ts",
+    "apps/myk9show/src/components/base/index.ts",
+    "apps/myk9show/src/components/cart/index.ts",
+    "apps/myk9show/src/components/classes/ClassEntriesTable/index.ts",
+    "apps/myk9show/src/components/clubs/browse/index.ts",
+    "apps/myk9show/src/components/common/index.ts",
+    "apps/myk9show/src/components/conflict/index.ts",
+    "apps/myk9show/src/components/dogs/browse/index.ts",
+    "apps/myk9show/src/components/entries/index.ts",
+    "apps/myk9show/src/components/entries/management/index.ts",
+    "apps/myk9show/src/components/exhibitor/index.ts",
+    "apps/myk9show/src/components/landing/v2/index.ts",
+    "apps/myk9show/src/components/layout/index.ts",
+    "apps/myk9show/src/components/layout/record/index.ts",
+    "apps/myk9show/src/components/layout/sidebar/index.ts",
+    "apps/myk9show/src/components/offline/index.ts",
+    "apps/myk9show/src/components/optimistic/index.ts",
+    "apps/myk9show/src/components/panels/edit/index.ts",
+    "apps/myk9show/src/components/panels/index.ts",
+    "apps/myk9show/src/components/preferences/index.ts",
+    "apps/myk9show/src/components/schedule/index.ts",
+    "apps/myk9show/src/components/scoring/index.ts"
+  ],
+  "files": [
+    {
+      "path": "apps/myk9show/src/components/admin/performance-dashboard/index.ts",
+      "role": "basename",
+      "head": "export { StatsCards } from './StatsCards';\nexport { OverviewTab } from './OverviewTab';\nexport { CoreVitalsTab } from './CoreVitalsTab';\nexport { BudgetsTab } from './BudgetsTab';\nexport { DiagnosticsTab } from './DiagnosticsTab';\nexport type { MetricCard, PerformanceData } from './types';\nexport { getVitalStatus, getStatusColor, getCoreWebVitalsCards, getCustomMetricsCards } from './helpers';"
+    },
+    {
+      "path": "apps/myk9show/src/components/alerts/index.ts",
+      "role": "basename",
+      "head": "// Alert Components Exports\n\nexport { default as AlertDashboard } from './AlertDashboard';\nexport { default as AlertNotificationCenter } from './AlertNotificationCenter';\nexport { default as AlertRuleManager } from './AlertRuleManager';\nexport { default as AlertToast, AlertToastContainer } from './AlertToast';\nexport { default as AlertInitializer } from './AlertInitializer';\n\n// Re-export types for convenience\nexport type {\n  Alert,\n  AlertRule,\n  AlertType,\n  AlertSeverity,\n  AlertStatus,\n  AlertStatistics,\n  AlertQuery,\n  AlertPreferences,\n  NotificationChannel,\n  AlertThreshold\n} from '../../types/alert-types';"
+    },
+    {
+      "path": "apps/myk9show/src/components/analytics/index.ts",
+      "role": "basename",
+      "head": "/**\n * Analytics Components Index\n *\n * Exports admin monitoring components (PerformanceGraphs, UserActivityMonitor,\n * EnhancedAnalyticsDashboard) and re-exports shared analytics types.\n */\n\nexport { PerformanceGraphs } from './PerformanceGraphs';\nexport { UserActivityMonitor } from './UserActivityMonitor';\nexport { EnhancedAnalyticsDashboard } from './EnhancedAnalyticsDashboard';\nexport { ShowStatsSubTab } from './ShowStatsSubTab';\nexport { JudgeStatsSubTab } from './JudgeStatsSubTab';\nexport { ClassBreakdownTable } from './ClassBreakdownTable';\n\n// Re-export types for convenience\nexport type {\n  SyncMetrics,\n  SyncEvent,\n  SyncAlert,\n  HealthCheckResult,\n  AnalyticsConfig,\n  UserSyncBehavior,\n  ResourceUsage,\n  PerformanceBenchmark,\n  StorageMetrics,\n  SyncQueueMetrics,\n} from '@/types/analytics-types';"
+    },
+    {
+      "path": "apps/myk9show/src/components/base/index.ts",
+      "role": "basename",
+      "head": "export { BaseEntityDialog } from './BaseEntityDialog';\nexport type { BaseEntityDialogProps } from './BaseEntityDialog';\n\nexport { DeleteConfirmationDialog } from './DeleteConfirmationDialog';\nexport type { DeleteConfirmationDialogProps } from './DeleteConfirmationDialog';\n\nexport { FormDialog } from './FormDialog';\nexport type { FormDialogProps } from './FormDialog';\n\nexport { EntitySidebar } from './EntitySidebar';\nexport type { EntitySidebarProps, EntitySidebarItem } from './EntitySidebar';\n\nexport { EntityCard } from './EntityCard';\nexport type { EntityCardProps } from './EntityCard';\n\nexport { Chip } from './Chip';\nexport type { ChipProps, ChipColor, ChipSize } from './Chip';\n\n// Skeleton loaders\nexport {\n  SkeletonCard,\n  SkeletonTable,\n  SkeletonSidebar,\n  SkeletonListItem,\n  SkeletonPageHeader,\n  SkeletonForm,\n  SkeletonStats,\n  SkeletonDetailView,\n} from './SkeletonLoaders';\n\n// Bulk operations\nexport { BulkActionsBar, BulkSelectCheckbox, BulkSelectRow } from './BulkActionsBar';\nexport { createBulkActions } from '@/utils/bulkActions';\nexport type { BulkAction } from '@/utils/bulkActions';\n\n// Form validation\nexport {\n  FieldWrapper,\n  ValidatedInput,\n  ValidatedTextarea,\n  ValidatedSelect,\n  FormSection,\n  FormGrid,\n  FormButtons,\n  FormErrorSummary,\n} from './ValidatedForm';"
+    },
+    {
+      "path": "apps/myk9show/src/components/cart/index.ts",
+      "role": "basename",
+      "head": "/**\n * Cart components\n */\n\nexport { CartPreviewPanel } from './CartPreviewPanel';\nexport { CartItemCard } from './CartItemCard';\nexport { CartSummary } from './CartSummary';"
+    },
+    {
+      "path": "apps/myk9show/src/components/classes/ClassEntriesTable/index.ts",
+      "role": "basename",
+      "head": "export { default as ClassEntriesTable } from './ClassEntriesTable';\nexport type { DisplayRow } from './ClassEntriesTable';\n\n// Types\nexport type {\n  ClassEntriesTableProps,\n  InlineEditData,\n  InlineEditEntry,\n  ErrorState,\n  ChangesSummary,\n} from './types';\n\nexport { DEFAULT_PERMISSIONS } from './types';\n\n// Utilities\nexport {\n  getStatusColor,\n  getPlacementStyle,\n  calculateChangesSummary,\n  generateCSVContent,\n  downloadEntriesAsCSV,\n  parseTimeString,\n  formatTimeComponents,\n} from './utils';\n\n// Hooks\nexport { useInlineEditing } from './hooks/useInlineEditing';\n\n// Sub-components (for advanced use cases)\nexport { DeleteDialog } from './components/DeleteDialog';\nexport { EntryActionsMenu } from './components/EntryActionsMenu';\nexport { EditableField } from './components/InlineEditCells';"
+    },
+    {
+      "path": "apps/myk9show/src/components/clubs/browse/index.ts",
+      "role": "basename",
+      "head": "export { ClubsGridView } from './ClubsGridView';\nexport { ClubsListView } from './ClubsListView';"
+    },
+    {
+      "path": "apps/myk9show/src/components/common/index.ts",
+      "role": "basename",
+      "head": "/**\n * Design System Component Library\n *\n * Centralized exports for all Premium design system components.\n * Import from here to ensure consistent usage across the application.\n */\n\n// Layout Components\nexport {\n  DashboardLayout,\n  StatsDashboardLayout,\n  createRefreshAction,\n  createExportAction,\n  createSettingsAction,\n  createPrimaryAction,\n} from '../layouts/DashboardLayout';\n\nexport {\n  StandardPageLayout,\n  DetailPageLayout,\n  ListPageLayout,\n  FormPageLayout,\n} from '../layouts/StandardPageLayout';\n\n// Card Components\nexport { PremiumCard, FeatureCard, StatsCard, ShowCard } from './PremiumCard';\n\nexport { GlassCard } from './GlassCard';\n\n// Button Components\nexport {\n  PremiumButton,\n  CTAButton,\n  IconButton,\n  ButtonGroup,\n  FloatingActionButton,\n} from './PremiumButton';\n\n// Icon Components\nexport {\n  IconContainer,\n  StatusIcon,\n  FeatureIcon,\n  MetricIcon,\n  IconGrid,\n  QuickActionIcon,\n} from './IconContainer';\n\n// State Components\nexport {\n  EmptyState,\n  NoDataEmptyState,\n  SearchEmptyState,\n  ErrorEmptyState,\n  LoadingEmptyState,\n  MaintenanceEmptyState,\n  PermissionEmptyState,\n} from './EmptyState';\n\n// Type Exports\n... [48 more lines]"
+    }
+  ]
+}

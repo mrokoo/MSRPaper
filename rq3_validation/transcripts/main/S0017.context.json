@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0017",
+  "repo_name": "TorinKS/WinKernelLite",
+  "anchor_sha": "e9a45f20778f264ee618e47e4da399608f168704",
+  "tree_n": 115,
+  "code_path": "src/KernelHeap.c",
+  "task_text": "- [x] 1.1 Move `GetGlobalState`, `TrackAllocation`, `UntrackAllocation`, `CheckForDoubleFree`, `_ExFreePoolWithTracking`, `PrintMemoryLeaks` implementations from `KernelHeap.h` to `src/KernelHeap.c`. Replace inline definitions in header with function prototypes inside the existing `extern \"C\"` block. Keep `ExAllocatePoolWithTag` and `ExFreePoolWithTag` as thin inline wrappers calling the moved fun",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "src/KernelHeap.c",
+      "role": "cited",
+      "head": "/*\n * Copyright 2025 WinKernelLite Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *     http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */\n\n#include \"include/KernelHeap.h\"\n#include \"include/Debug.h\"\n\n/* Global state variable definition - single instance across all translation units */\nGLOBAL_STATE* g_WinKernelLite_GlobalState = NULL;\n\nGLOBAL_STATE* GetGlobalState(void) {\n    if (g_WinKernelLite_GlobalState == NULL) {\n        HEAP_TRACE(\"GetGlobalState: Creating new global state\");\n        GLOBAL_STATE* temp = (GLOBAL_STATE*)HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, sizeof(GLOBAL_STATE));\n        if (temp != NULL) {\n            HEAP_VERBOSE(\"GetGlobalState: Allocated global state at %p (size: %zu)\", temp, sizeof(GLOBAL_STATE));\n            /* CriticalSection initialization removed for performance */\n            temp->HeapHandle = GetProcessHeap();\n            HEAP_VERBOSE(\"GetGlobalState: Using heap handle %p\", temp->HeapHandle);\n            /* Initialize the linked lists immediately when creating global state */\n            InitializeListHead(&temp->MemoryAllocations);\n            InitializeListHead(&temp->FreedMemoryList);\n            /* Initialize other fields to safe defaults */\n            temp->AllocationCount = 0;\n            temp->TotalBytesAllocated = 0;\n            temp->CurrentBytesAllocated = 0;\n            temp->PeakBytesAllocated = 0;\n            temp->DoubleFreeCount = 0;\n            temp->FreedEntryCount = 0;\n            temp->MaxFreedEntries = 1000; /* Default: keep track of last 1000 freed allocations */\n            temp->NextAllocationId = 1; /* Start allocation IDs at 1 */\n            temp->SuppressErrors = FALSE;\n            temp->TrackFreedMemory = TRUE; /* Enable double-free tracking by default */\n            g_WinKernelLite_GlobalState = temp;\n            HEAP_INFO(\"GetGlobalState: Global state initialized successfully\");\n        } else {\n            HEAP_ERROR(\"GetGlobalState: Failed to allocate global state\");\n        }\n    }\n    return g_WinKernelLite_GlobalState;\n}\n\nBOOL InitHeap(void) {\n    GLOBAL_STATE* state = GetGlobalState();\n    if (!state || !state->HeapHandle) {\n        return FALSE;\n    }\n\n... [494 more lines]"
+    }
+  ]
+}

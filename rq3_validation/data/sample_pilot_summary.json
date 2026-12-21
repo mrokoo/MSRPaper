@@ -1,0 +1,61 @@
+{
+  "tier": "pilot",
+  "seed": 20261206,
+  "n_refs": 39,
+  "n_repos": 10,
+  "n_ghost": 19,
+  "n_exists": 20,
+  "strata": [
+    {
+      "stratum": "0%",
+      "N_repos": 272,
+      "m_repos": 1,
+      "ghost_refs_in_stratum": 3180,
+      "sampled_refs": 4
+    },
+    {
+      "stratum": "(0,25%]",
+      "N_repos": 77,
+      "m_repos": 1,
+      "ghost_refs_in_stratum": 2173,
+      "sampled_refs": 4
+    },
+    {
+      "stratum": "(25,50%]",
+      "N_repos": 240,
+      "m_repos": 1,
+      "ghost_refs_in_stratum": 1962,
+      "sampled_refs": 2
+    },
+    {
+      "stratum": "(50,75%]",
+      "N_repos": 507,
+      "m_repos": 1,
+      "ghost_refs_in_stratum": 5404,
+      "sampled_refs": 4
+    },
+    {
+      "stratum": "(75,100%)",
+      "N_repos": 2650,
+      "m_repos": 2,
+      "ghost_refs_in_stratum": 21508,
+      "sampled_refs": 5
+    }
+  ],
+  "exists_stratum": {
+    "N_repos": 6086,
+    "m_repos": 4
+  },
+  "weight_sum": 346696.5,
+  "population": {
+    "refs_total": 435401,
+    "done": 340914,
+    "done_checkable": 332049,
+    "ghost": 34227,
+    "exists_done": 297822,
+    "ghost_repos": 3746,
+    "ghost_bare_share": 0.42565810617348876,
+    "ghost_tech_share": 0.09156513863324277,
+    "ghost_glob_share": 0.06006953574663278
+  }
+}

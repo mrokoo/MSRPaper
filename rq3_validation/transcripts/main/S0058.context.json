@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0058",
+  "repo_name": "ghobs91/polaris-maps",
+  "anchor_sha": "a8a23dd2fa778e62e4626d5f443aea67b01ac06b",
+  "tree_n": 556,
+  "code_path": "src/services/transit/wmataFetcher.ts",
+  "task_text": "- [x] 3.1 Create `src/services/transit/wmataFetcher.ts`",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "src/services/transit/wmataFetcher.ts",
+      "role": "cited",
+      "head": "/**\n * WMATA (Washington Metropolitan Area Transit Authority) API fetcher.\n *\n * Provides route lines + stops for the DC Metro rail system (Red, Orange,\n * Blue, Green, Yellow, Silver).\n *\n * API: https://developer.wmata.com/\n * Key: EXPO_PUBLIC_WMATA_API_KEY (free, 1,000 calls/day)\n */\n\nimport type { TransitMode, TransitRouteLine, TransitRouteLineStop } from '../../models/transit';\n\nconst WMATA_BASE = 'https://api.wmata.com/Rail.svc/json';\nconst FETCH_TIMEOUT_MS = 20_000;\n\nfunction wmataApiKey(): string {\n  return (typeof process !== 'undefined' && process.env?.EXPO_PUBLIC_WMATA_API_KEY) || '';\n}\n\nfunction wmataUrl(path: string): string {\n  const key = wmataApiKey();\n  const sep = path.includes('?') ? '&' : '?';\n  return `${WMATA_BASE}/${path}${sep}api_key=${key}`;\n}\n\n// ── WMATA line number → colour (official WMATA colours) ──────────────\n\nconst WMATA_LINE_COLORS: Record<string, string> = {\n  RD: 'BF0D3E',\n  OR: 'ED8B00',\n  BL: '0076C0',\n  YL: 'F9E300',\n  GR: '00B050',\n  SV: '919D9D',\n};\n\n// ── Types ─────────────────────────────────────────────────────────────\n\ninterface WmataLine {\n  LineCode: string;\n  DisplayName: string;\n  InternalDestination1?: string;\n  InternalDestination2?: string;\n}\n\ninterface WmataStation {\n  Code: string;\n  Name: string;\n  Lat: number;\n  Lon: number;\n  LineCode1: string;\n  LineCode2?: string;\n  LineCode3?: string;\n  LineCode4?: string;\n  StationTogether1?: string;\n  StationTogether2?: string;\n}\n\n// ── Cache ─────────────────────────────────────────────────────────────\n\n... [152 more lines]"
+    }
+  ]
+}

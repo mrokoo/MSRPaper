@@ -1,0 +1,15 @@
+{
+  "sample_id": "S0039",
+  "repo_name": "dtg01100/vacation_calendar_updater",
+  "anchor_sha": "39e1f9bb5ec7da6a2377dd0ee200e58f70ec9ae7",
+  "tree_n": 102,
+  "code_path": "conftest.py",
+  "task_text": "### 2.1 Enhance conftest.py with mock_api fixture || - [x] 2.1.1 Add `mock_google_api` session-scoped fixture to conftest.py",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 1,
+  "candidate_paths": [
+    "tests/conftest.py"
+  ],
+  "files": []
+}

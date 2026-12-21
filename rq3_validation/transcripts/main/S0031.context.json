@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0031",
+  "repo_name": "cosmoosejs/cosmoose",
+  "anchor_sha": "0c82f0d78b9f5705d87ad76481f5f96ff87578fb",
+  "tree_n": 113,
+  "code_path": "packages/cosmoose/integration/model.integration.spec.ts",
+  "task_text": "- [x] 4.1 Create `packages/cosmoose/integration/model.integration.spec.ts` — CRUD operations (create, findById, replaceById, patchById, deleteById)",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "packages/cosmoose/integration/model.integration.spec.ts",
+      "role": "cited",
+      "head": "import { describe, it, expect, beforeAll, afterAll } from 'vitest';\n\nimport { Cosmoose } from '~/connection/cosmoose.js';\nimport { Model } from '~/model/model.js';\nimport { Schema } from '~/schema/schema.js';\nimport { Type } from '~/types/type.js';\nimport { cleanupDatabase, createConnectedCosmoose, uniqueDatabaseName } from './helpers.js';\n\ninterface User {\n  name: string;\n  email: string;\n  age: number;\n}\n\ndescribe('Model CRUD Integration', () => {\n  let cosmoose: Cosmoose;\n  let userModel: Model<User>;\n  const dbName = uniqueDatabaseName('model');\n\n  const userSchema = new Schema<User>({\n    name: { type: Type.STRING },\n    email: { type: Type.EMAIL },\n    age: { type: Type.NUMBER },\n  }, {\n    timestamps: true,\n    container: { partitionKey: '/name' },\n  });\n\n  beforeAll(async () => {\n    cosmoose = await createConnectedCosmoose(dbName);\n    userModel = cosmoose.model('Users', userSchema);\n    await cosmoose.syncContainers();\n  });\n\n  afterAll(async () => {\n    await cleanupDatabase(cosmoose);\n  });\n\n  describe('create', () => {\n    it('should create a document and return it with id and timestamps', async () => {\n      const user = await userModel.create({ name: 'Alice', email: 'alice@test.com', age: 30 });\n\n      expect(user.id).toBeDefined();\n      expect(user.name).toBe('Alice');\n      expect(user.email).toBe('alice@test.com');\n      expect(user.age).toBe(30);\n      expect(user.createdAt).toBeInstanceOf(Date);\n      expect(user.updatedAt).toBeInstanceOf(Date);\n    });\n\n    it('should validate input and reject invalid data', async () => {\n      await expect(\n        userModel.create({ name: 'Bad', email: 'not-an-email', age: 25 }),\n      ).rejects.toThrow();\n    });\n  });\n\n  describe('getById', () => {\n    it('should retrieve a document by id', async () => {\n      const created = await userModel.create({ name: 'Bob', email: 'bob@test.com', age: 25 });\n... [182 more lines]"
+    }
+  ]
+}

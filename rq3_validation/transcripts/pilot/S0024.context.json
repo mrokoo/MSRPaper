@@ -1,0 +1,13 @@
+{
+  "sample_id": "S0024",
+  "repo_name": "Jonatan1014/gestion-entrevistas",
+  "anchor_sha": "ca8a35595f396b425ace2f3a9a6bfcff8044516b",
+  "tree_n": 262,
+  "code_path": "tests/{id}/results/Create.vue",
+  "task_text": "- [x] 5.4 Create Vue pages: `tests/{id}/results/Create.vue`; `MultipleChoiceGrader.vue`, `WeightedAverageDisplay.vue`",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": []
+}

@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0057",
+  "repo_name": "ghobs91/polaris-maps",
+  "anchor_sha": "a8a23dd2fa778e62e4626d5f443aea67b01ac06b",
+  "tree_n": 556,
+  "code_path": "src/services/transit/transitousClient.ts",
+  "task_text": "- [x] 1.3 Create `src/services/transit/transitousClient.ts` — thin wrapper around MOTIS client exporting typed helper functions",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "src/services/transit/transitousClient.ts",
+      "role": "cited",
+      "head": "/**\n * Transitous MOTIS 2 API client.\n *\n * Thin wrapper around fetch() for the MOTIS 2 REST API.\n * No external client library needed — just typed request/response shapes.\n *\n * Endpoint: https://api.transitous.org/api (configurable via env var)\n * Docs: https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/motis-project/motis/refs/tags/v2.8.3/openapi.yaml\n */\n\nimport { TRANSITOUS_BASE_URL } from '../../constants/config';\nimport type { TransitMode } from '../../models/transit';\n\n// ── Config ────────────────────────────────────────────────────────────\n\nconst DEFAULT_TIMEOUT_MS = 20_000;\nconst PLAN_API = '/api/v5/plan';\n\nfunction getBaseUrl(): string {\n  const url = TRANSITOUS_BASE_URL;\n  if (!url) return 'https://api.transitous.org/api';\n  return url;\n}\n\nasync function motisFetch<T>(\n  path: string,\n  params: Record<string, string>,\n  timeoutMs = DEFAULT_TIMEOUT_MS,\n): Promise<T> {\n  const url = new URL(path, getBaseUrl());\n  for (const [k, v] of Object.entries(params)) {\n    if (v !== undefined && v !== '') url.searchParams.set(k, v);\n  }\n\n  const controller = new AbortController();\n  const timer = setTimeout(() => controller.abort(), timeoutMs);\n\n  try {\n    const res = await fetch(url.toString(), {\n      signal: controller.signal,\n      headers: {\n        'User-Agent': 'PolarisMaps/1.0 (mailto:maps@polaris.app)',\n        Accept: 'application/json',\n      },\n    });\n    if (!res.ok) throw new Error(`MOTIS ${res.status}: ${await res.text().catch(() => '')}`);\n    return (await res.json()) as T;\n  } finally {\n    clearTimeout(timer);\n  }\n}\n\n// ── API Types ─────────────────────────────────────────────────────────\n\nexport interface MotisPlace {\n  name: string;\n  stopId?: string;\n  lat: number;\n  lon: number;\n  level?: number;\n... [137 more lines]"
+    }
+  ]
+}

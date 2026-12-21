@@ -1,0 +1,40 @@
+﻿sample_id,repo_name,code_path,status,detail,path_exists,candidates,first_add,added_after,matched_blob,bytes,tree_n
+S0031,Disble/stylistic-addon,src/adapters/word/ApplySuggestionCommand*.test.ts,missing,,0,"[{""path"": ""src/adapters/word/ApplySuggestionCommandContentControl.test.ts"", ""match"": ""glob""}, {""path"": ""src/adapters/word/ApplySuggestionCommandSearch.test.ts"", ""match"": ""glob""}, {""path"": ""src/adapters/word/ApplySuggestionCommandTrackingMode.test.ts"", ""match"": ""glob""}]",,0,,-1,158
+S0021,Jonatan1014/gestion-entrevistas,ReportFilters.vue,missing,,0,[],,0,,-1,262
+S0022,Jonatan1014/gestion-entrevistas,reports/Index.vue,missing,,0,[],,0,,-1,262
+S0023,Jonatan1014/gestion-entrevistas,routes/modules/applicants.php,missing,,0,[],,0,,-1,262
+S0024,Jonatan1014/gestion-entrevistas,tests/{id}/results/Create.vue,missing,,0,[],,0,,-1,262
+S0025,colesullivan660/clearmeasure-bootcamp,McpAcceptanceTestBase.cs,missing,,0,[],,0,,-1,649
+S0026,colesullivan660/clearmeasure-bootcamp,McpServerFixture.cs,missing,,0,[],,0,,-1,649
+S0027,amolenk/Admitto,ConfirmWaitlistEntryCommand.cs,missing,,0,[],,0,,-1,1992
+S0028,amolenk/Admitto,Domain/Entities/CancellationPolicy.cs,missing,,0,[],,0,,-1,1992
+S0029,amolenk/Admitto,TicketTypeAddedModuleEvent.cs,missing,,0,[],,0,,-1,1992
+S0030,amolenk/Admitto,header-context.tsx,missing,,0,[],,0,,-1,1992
+S0006,chhuax/PrismTrace,console/observer.rs,missing,,0,"[{""path"": ""crates/prismtrace-host/src/console/observer.rs"", ""match"": ""basename""}, {""path"": ""crates/prismtrace-host/src/observer.rs"", ""match"": ""basename""}, {""path"": ""crates/prismtrace-host/src/claude_observer.rs"", ""match"": ""keyword""}, {""path"": ""crates/prismtrace-host/src/codex_observer.rs"", ""match"": ""keyword""}, {""path"": ""crates/prismtrace-host/src/opencode_observer.rs"", ""match"": ""keyword""}]",,0,,-1,222
+S0007,chhuax/PrismTrace,crates/prismtrace-core/src/lib.rs,path_exists,,1,[],,0,,13397,57
+S0008,chhuax/PrismTrace,crates/prismtrace-host/src/lib.rs,path_exists,,1,[],,0,,14385,57
+S0009,chhuax/PrismTrace,crates/prismtrace-host/src/main.rs,path_exists,,1,[],,0,,15222,231
+S0010,chhuax/PrismTrace,scripts/install-prismtrace.sh,path_exists,,1,[],,0,,1821,231
+S0001,Lynnes001/LoveEssay,backend/api/fact_check.py,path_exists,,1,[],,0,,871,148
+S0002,Lynnes001/LoveEssay,backend/api/generate.py,path_exists,,1,[],,0,,10678,148
+S0003,Lynnes001/LoveEssay,backend/models/fact_check_report.py,path_exists,,1,[],,0,,1049,148
+S0004,Lynnes001/LoveEssay,backend/models/outline.py,path_exists,,1,[],,0,,1112,148
+S0005,Lynnes001/LoveEssay,frontend/student.html,path_exists,,1,[],,0,,5836,148
+S0032,eric0324/falcon,favorite-button.tsx,clone_failed,clone_failed:fatal: repository 'https://github.com/eric0324/falcon.git/' not found,0,[],,0,,-1,0
+S0033,eric0324/falcon,image.test.ts,clone_failed,clone_failed:fatal: repository 'https://github.com/eric0324/falcon.git/' not found,0,[],,0,,-1,0
+S0034,eric0324/falcon,image.test.ts,clone_failed,clone_failed:fatal: repository 'https://github.com/eric0324/falcon.git/' not found,0,[],,0,,-1,0
+S0035,eric0324/falcon,src/components/onboarding/steps/marketplace.ts,clone_failed,clone_failed:fatal: repository 'https://github.com/eric0324/falcon.git/' not found,0,[],,0,,-1,0
+S0036,yoyo930021/jetpaper,example/android/build-tdlib.sh,missing,,0,[],,0,,-1,21
+S0037,yoyo930021/jetpaper,tools/build-native/build-all.sh,missing,,0,[],,0,,-1,21
+S0038,yoyo930021/jetpaper,tools/build-native/build-openssl.sh,missing,,0,[],,0,,-1,21
+S0039,yoyo930021/jetpaper,tools/fetch-native.sh,missing,,0,[],,0,,-1,21
+S0016,trotsky1997/vibetinker,app.py,clone_failed,clone_failed:fatal: repository 'https://github.com/trotsky1997/vibetinker.git/' not found,0,[],,0,,-1,0
+S0017,trotsky1997/vibetinker,sglang_sample.py,clone_failed,clone_failed:fatal: repository 'https://github.com/trotsky1997/vibetinker.git/' not found,0,[],,0,,-1,0
+S0018,trotsky1997/vibetinker,specs/models/schemas.py,clone_failed,clone_failed:fatal: repository 'https://github.com/trotsky1997/vibetinker.git/' not found,0,[],,0,,-1,0
+S0019,trotsky1997/vibetinker,tinker/server/engine/results.py,clone_failed,clone_failed:fatal: repository 'https://github.com/trotsky1997/vibetinker.git/' not found,0,[],,0,,-1,0
+S0020,trotsky1997/vibetinker,tinker/server/proto_schema.py,clone_failed,clone_failed:fatal: repository 'https://github.com/trotsky1997/vibetinker.git/' not found,0,[],,0,,-1,0
+S0011,drosales10/OpenSpec,agents-template.ts,missing,,0,"[{""path"": ""src/core/templates/agents-template.ts"", ""match"": ""basename""}]",,0,,-1,217
+S0012,drosales10/OpenSpec,src/commands/feedback.ts,path_exists,,1,[],,0,,4961,591
+S0013,drosales10/OpenSpec,src/commands/validate.ts,path_exists,,1,[],,0,,12493,153
+S0014,drosales10/OpenSpec,src/core/schemas/change.schema.ts,path_exists,,1,[],,0,,1551,153
+S0015,drosales10/OpenSpec,test/commands/show.test.ts,path_exists,,1,[],,0,,4659,153

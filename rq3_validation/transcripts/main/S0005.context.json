@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0005",
+  "repo_name": "Polpetta/patrizio-bot",
+  "anchor_sha": "e46929e92df31601d9a76ed735e11bf33cfab55c",
+  "tree_n": 36,
+  "code_path": "internal/config/config.go",
+  "task_text": "- [x] 3.1 Create `internal/config/config.go` with viper setup: env var prefix `PATRIZIO_`, config keys for `DB_PATH` (default `./patrizio.db`) and `LOG_LEVEL` (default `info`)",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "internal/config/config.go",
+      "role": "cited",
+      "head": "// Package config provides application configuration via environment variables.\npackage config\n\nimport (\n\t\"github.com/spf13/viper\"\n)\n\nconst (\n\t// KeyDBPath is the configuration key for the SQLite database file path.\n\tKeyDBPath = \"db_path\"\n\t// KeyLogLevel is the configuration key for the log level.\n\tKeyLogLevel = \"log_level\"\n)\n\n// Load initializes viper with defaults and environment variable bindings.\n// Environment variables are prefixed with PATRIZIO_ (e.g. PATRIZIO_DB_PATH).\nfunc Load() {\n\tviper.SetEnvPrefix(\"PATRIZIO\")\n\tviper.AutomaticEnv()\n\n\tviper.SetDefault(KeyDBPath, \"./patrizio.db\")\n\tviper.SetDefault(KeyLogLevel, \"info\")\n}\n\n// DBPath returns the configured SQLite database file path.\nfunc DBPath() string {\n\treturn viper.GetString(KeyDBPath)\n}\n\n// LogLevel returns the configured log level.\nfunc LogLevel() string {\n\treturn viper.GetString(KeyLogLevel)\n}"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0004",
+  "repo_name": "Lynnes001/LoveEssay",
+  "anchor_sha": "5ef2ecb164834f5d9d158485b7e73b1813f1faa2",
+  "tree_n": 148,
+  "code_path": "backend/models/outline.py",
+  "task_text": "- [x] 2.1 新建 `backend/models/outline.py`，定义 `Outline` SQLAlchemy model，字段对应 outlines 表",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "backend/models/outline.py",
+      "role": "cited",
+      "head": "from __future__ import annotations\n\nfrom datetime import datetime\nfrom typing import Optional\n\nfrom sqlalchemy import DateTime, ForeignKey, String, func\nfrom sqlalchemy.orm import Mapped, mapped_column, relationship\nfrom sqlalchemy.dialects.postgresql import JSONB\nfrom sqlalchemy import JSON\n\nfrom db import Base\n\n\nclass Outline(Base):\n    __tablename__ = \"outlines\"\n\n    id: Mapped[int] = mapped_column(primary_key=True)\n    session_id: Mapped[int] = mapped_column(ForeignKey(\"sessions.id\", ondelete=\"CASCADE\"), nullable=False)\n    schema_version: Mapped[str] = mapped_column(String(10), nullable=False, default=\"v1\")\n    status: Mapped[str] = mapped_column(String(20), nullable=False, default=\"candidate\")\n    data: Mapped[dict] = mapped_column(JSON, nullable=False)\n    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)\n    updated_at: Mapped[datetime] = mapped_column(\n        DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False\n    )\n\n    session = relationship(\"WritingSession\", back_populates=\"outlines\")"
+    }
+  ]
+}

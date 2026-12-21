@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0047",
+  "repo_name": "erikvanzijst/caelus",
+  "anchor_sha": "3c771b7481e216a5739e49e2e8d454ef5dd6ffd6",
+  "tree_n": 559,
+  "code_path": "ui/index.html",
+  "task_text": "- [x] 1.1 `ui/index.html`: change `<title>` from \"Caelus Control\" to \"Freepod\"",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "ui/index.html",
+      "role": "cited",
+      "head": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/caelus.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>Freepod</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>"
+    }
+  ]
+}

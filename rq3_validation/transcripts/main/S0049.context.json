@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0049",
+  "repo_name": "esroyo/web-cache-api-persistence",
+  "anchor_sha": "1613d9edff5d60988f291fb4c0e4b72edcb4263a",
+  "tree_n": 67,
+  "code_path": "bench/cache-persistence.bench.ts",
+  "task_text": "bench/cache-persistence.bench.ts`. || - [x] 16.2 Update imports inside `bench/cache-persistence.bench.ts`:",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "bench/cache-persistence.bench.ts",
+      "role": "cited",
+      "head": "import { CachePersistenceDenoKv } from '../src/deno-kv/mod.ts';\nimport { CachePersistenceMemory } from '../src/memory/mod.ts';\nimport { CachePersistenceDenoRedis } from '../src/deno-redis/mod.ts';\nimport { CacheStorage } from '../src/core/cache-storage.ts';\nimport {\n    generateRandomRequest,\n    generateRandomResponse,\n    nextPort,\n    startRedis,\n    stopRedis,\n} from '../src/core/test-utils.ts';\n\n// const port = 6379;\nconst port = nextPort();\nconst server = await startRedis({ port });\n\nconst cachesRedis = new CacheStorage({\n    create: async () =>\n        new CachePersistenceDenoRedis({\n            port,\n            hostname: '127.0.0.1',\n            // max: 1,\n            // min: 1,\n        }),\n});\nconst cacheRedis = await cachesRedis.open('default');\n\nconst cachesKv = new CacheStorage({\n    create: async () =>\n        new CachePersistenceDenoKv({\n            max: 1,\n            min: 1,\n        }),\n});\nconst cacheKv = await cachesKv.open('default');\n\nconst cachesMemory = new CacheStorage(CachePersistenceMemory);\nconst cacheMemory = await cachesMemory.open('default');\n\nconst cacheNative = await caches.open('default');\n\n// ---------------------------------\n\nasync function fillCache(\n    cache: Cache,\n    num = 100,\n): Promise<() => Promise<void>> {\n    const promises: Array<Promise<void>> = [];\n    const requests: Array<Request> = [];\n    for (let i = 0; i < num; i += 1) {\n        const request = generateRandomRequest();\n        const response = generateRandomResponse();\n        promises.push(cache.put(request, response));\n        requests.push(request);\n    }\n    await Promise.allSettled(promises);\n    return async () => {\n        for (const req of requests) {\n            await cache.delete(req, {\n                ignoreMethod: true,\n... [331 more lines]"
+    }
+  ]
+}

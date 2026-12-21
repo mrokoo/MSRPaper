@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0050",
+  "repo_name": "esroyo/web-cache-api-persistence",
+  "anchor_sha": "3302da2fede597a6ca66b86811c670d5e3b2fd4d",
+  "tree_n": 74,
+  "code_path": "src/core/cache.ts",
+  "task_text": "- [x] 4.3 Update imports in `src/core/cache.ts` — no changes needed",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "src/core/cache.ts",
+      "role": "cited",
+      "head": "import type {\n  CacheBatchOperation,\n  CacheHeaderNormalizer,\n  CacheLike,\n  CachePersistenceLike,\n} from \"./types.ts\";\nimport * as webidl from \"./webidl.ts\";\n\nexport class Cache implements CacheLike {\n  protected _batchOperations: CacheBatchOperation[] = [];\n  protected _batchProcessing: PromiseWithResolvers<void> | null = null;\n\n  constructor(\n    protected _cacheName: string,\n    protected _persistence: CachePersistenceLike,\n    protected _headerNormalizer: CacheHeaderNormalizer,\n  ) {}\n\n  async [Symbol.asyncDispose]() {\n    if (!this._batchProcessing) {\n      this._processBatchOperations();\n    }\n    await this._batchProcessing?.promise;\n    await this._persistence[Symbol.asyncDispose]?.();\n  }\n\n  /**\n   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/Cache/put)\n   *\n   * [W3C Specification](https://w3c.github.io/ServiceWorker/#dom-cache-put)\n   */\n  async put(\n    requestOrUrl: RequestInfo | URL,\n    response: Response,\n  ): Promise<void> {\n    const prefix = \"Failed to execute 'put' on 'Cache'\";\n    webidl.requiredArguments(arguments.length, 2, prefix);\n    let request: Request | null = null;\n    if (requestOrUrl instanceof Request) {\n      request = requestOrUrl;\n    } else {\n      request = new Request(requestOrUrl);\n    }\n    const reqUrl = new URL(request.url);\n    if (reqUrl.protocol !== \"http:\" && reqUrl.protocol !== \"https:\") {\n      throw new TypeError(\n        `Request url protocol must be 'http:' or 'https:': received '${reqUrl.protocol}'`,\n      );\n    }\n    if (request.method !== \"GET\") {\n      throw new TypeError(\"Request method must be GET\");\n    }\n    if (response.status === 206) {\n      throw new TypeError(\"Response status must not be 206\");\n    }\n    const varyHeader = response.headers.get(\"vary\");\n    if (varyHeader) {\n      for (const fieldValue of varyHeader.toLowerCase().split(\",\")) {\n        if (fieldValue.trim() === \"*\") {\n          throw new TypeError('Vary header must not contain \"*\"');\n... [298 more lines]"
+    }
+  ]
+}

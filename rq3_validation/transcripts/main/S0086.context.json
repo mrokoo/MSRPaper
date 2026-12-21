@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0086",
+  "repo_name": "zcxiaobao/translate-assistant-ts",
+  "anchor_sha": "36244de1bac8babf1d367f92e81c1fc82e7662f3",
+  "tree_n": 59,
+  "code_path": "src/server.ts",
+  "task_text": "- [x] 5.1 在 `src/app.ts` 或 `src/server.ts` 中导入 `LLMProviderManager`、`OpenAIProvider` 和 `DeepSeekProvider`",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "src/server.ts",
+      "role": "cited",
+      "head": "import dotenv from 'dotenv';\nimport { createApp } from './app';\nimport { LLMProviderManager } from './services/llm-provider-manager';\nimport { OpenAIProvider } from './services/openai-provider';\nimport { DeepSeekProvider } from './services/deepseek-provider';\n\n// 加载环境变量\ndotenv.config();\n\n// 初始化 LLM 提供商管理器\nfunction initializeLLMProviders() {\n  const manager = LLMProviderManager.getInstance();\n\n  // 从环境变量读取 API Keys\n  const openaiApiKey = process.env.OPENAI_API_KEY;\n  const deepseekApiKey = process.env.DEEPSEEK_API_KEY;\n  const defaultProvider = process.env.DEFAULT_LLM_PROVIDER || 'deepseek';\n\n  console.log('🔧 初始化 LLM 提供商...');\n\n  // 创建并注册 OpenAI Provider（如果配置了 API Key）\n  if (openaiApiKey) {\n    const openaiProvider = new OpenAIProvider(openaiApiKey);\n    manager.registerProvider('openai', openaiProvider);\n  } else {\n    console.warn('⚠️  OPENAI_API_KEY 未配置，OpenAI 提供商将不可用');\n  }\n\n  // 创建并注册 DeepSeek Provider（如果配置了 API Key）\n  if (deepseekApiKey) {\n    const deepseekProvider = new DeepSeekProvider(deepseekApiKey);\n    manager.registerProvider('deepseek', deepseekProvider);\n  } else {\n    console.warn('⚠️  DEEPSEEK_API_KEY 未配置，DeepSeek 提供商将不可用');\n  }\n\n  // 设置默认激活的提供商\n  const registeredProviders = manager.getRegisteredProviders();\n  if (registeredProviders.length === 0) {\n    throw new Error('❌ 错误: 没有可用的 LLM 提供商，请配置至少一个 API Key');\n  }\n\n  try {\n    // 尝试设置用户指定的默认提供商\n    manager.setActiveProvider(defaultProvider);\n  } catch (error) {\n    // 如果指定的提供商不存在，回退到第一个可用的提供商\n    console.warn(\n      `⚠️  警告: 指定的默认提供商 '${defaultProvider}' 未注册，回退到 '${registeredProviders[0]}'`\n    );\n    manager.setActiveProvider(registeredProviders[0]);\n  }\n\n  console.log(`✅ 已注册的提供商: ${registeredProviders.join(', ')}`);\n  console.log(`✅ 当前激活的提供商: ${manager.getActiveProviderName()}`);\n}\n\n// 从环境变量获取端口配置\nconst PORT = parseInt(process.env.PORT || '3000');\n\n... [10 more lines]"
+    }
+  ]
+}

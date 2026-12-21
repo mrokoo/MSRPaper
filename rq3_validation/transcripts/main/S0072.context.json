@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0072",
+  "repo_name": "ogre0403/slurmtack",
+  "anchor_sha": "12d4c485ded88ae152831a5abb74adc5e8f8a7c6",
+  "tree_n": 462,
+  "code_path": "internal/orchestrator/attach_guard_test.go",
+  "task_text": "- [x] 3.3 Update `internal/orchestrator/attach_guard_test.go` for any changed slurmd command expectations and add a boot-transient-retry-then-success case",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "internal/orchestrator/attach_guard_test.go",
+      "role": "cited",
+      "head": "package orchestrator\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"strings\"\n\t\"testing\"\n\t\"time\"\n\n\t\"github.com/slurmtack/slurmtack/internal/domain\"\n\t\"github.com/slurmtack/slurmtack/internal/engine\"\n\t\"github.com/slurmtack/slurmtack/internal/remote\"\n\t\"github.com/slurmtack/slurmtack/internal/slurm\"\n\t\"github.com/slurmtack/slurmtack/internal/store\"\n)\n\ntype attachTestSlurmClient struct {\n\tnodeState         *slurm.NodeState\n\tgetNodeStateCalls int\n\tresumeCalls       int\n}\n\nfunc (c *attachTestSlurmClient) SubmitPlaceholderJob(_ context.Context, _ slurm.PlaceholderJobRequest) (*slurm.PlaceholderJobResult, error) {\n\treturn nil, nil\n}\n\nfunc (c *attachTestSlurmClient) GetNodeState(_ context.Context, _ string) (*slurm.NodeState, error) {\n\tc.getNodeStateCalls++\n\treturn c.nodeState, nil\n}\n\nfunc (c *attachTestSlurmClient) GetNodeStateWithIdentity(_ context.Context, _ string, _ slurm.WorkloadIdentity) (*slurm.NodeState, error) {\n\tc.getNodeStateCalls++\n\treturn c.nodeState, nil\n}\n\nfunc (c *attachTestSlurmClient) DrainNode(_ context.Context, _, _ string) error { return nil }\n\nfunc (c *attachTestSlurmClient) ResumeNode(_ context.Context, _ string) error {\n\tc.resumeCalls++\n\treturn nil\n}\n\nfunc (c *attachTestSlurmClient) CancelJob(_ context.Context, _ string) error { return nil }\n\nfunc (c *attachTestSlurmClient) CancelJobWithIdentity(_ context.Context, _ string, _ slurm.WorkloadIdentity) error {\n\treturn nil\n}\n\nfunc (c *attachTestSlurmClient) ListPartitions(_ context.Context) ([]slurm.Partition, error) {\n\treturn nil, nil\n}\nfunc (c *attachTestSlurmClient) GetNodes(_ context.Context) ([]slurm.NodeState, error) {\n\tif c.nodeState != nil {\n\t\treturn []slurm.NodeState{*c.nodeState}, nil\n\t}\n\treturn nil, nil\n}\n\nfunc (c *attachTestSlurmClient) GetJobState(_ context.Context, _ string, _ slurm.WorkloadIdentity) (*slurm.JobState, error) {\n... [306 more lines]"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0009",
+  "repo_name": "chhuax/PrismTrace",
+  "anchor_sha": "00542dceea880eed167c402590979c28334aa356",
+  "tree_n": 231,
+  "code_path": "crates/prismtrace-host/src/main.rs",
+  "task_text": "- [x] 2.1 新增 `prismtrace` bin alias，指向现有 `crates/prismtrace-host/src/main.rs`",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "crates/prismtrace-host/src/main.rs",
+      "role": "cited",
+      "head": "#[derive(Debug, Clone, PartialEq, Eq)]\nenum CommandSelection {\n    Console(Option<Vec<String>>),\n    ClaudeObserve(prismtrace_host::sources::claude::ClaudeObserverOptions),\n    CodexObserve(prismtrace_host::sources::codex::CodexObserverOptions),\n    OpencodeObserve(prismtrace_host::sources::opencode::OpencodeObserverOptions),\n    Discover,\n    StartupSummary,\n}\n\nfn main() -> std::io::Result<()> {\n    let result = prismtrace_host::bootstrap(std::env::current_dir()?)?;\n    let args: Vec<String> = std::env::args().skip(1).collect();\n\n    match selected_command(&args)? {\n        CommandSelection::Console(filters) => {\n            let mut stdout = std::io::stdout().lock();\n            prismtrace_host::console::run_console_server_with_target_filters(\n                &result,\n                filters.as_deref(),\n                &mut stdout,\n            )\n        }\n        CommandSelection::CodexObserve(options) => {\n            let mut stdout = std::io::stdout().lock();\n            prismtrace_host::run_codex_observer_session(&result, options, &mut stdout)?;\n            Ok(())\n        }\n        CommandSelection::ClaudeObserve(options) => {\n            let mut stdout = std::io::stdout().lock();\n            prismtrace_host::run_claude_observer_session(&result, options, &mut stdout)?;\n            Ok(())\n        }\n        CommandSelection::OpencodeObserve(options) => {\n            let mut stdout = std::io::stdout().lock();\n            prismtrace_host::run_opencode_observer_session(&result, options, &mut stdout)?;\n            Ok(())\n        }\n        CommandSelection::Discover => {\n            let snapshot = prismtrace_host::collect_host_snapshot(\n                &result,\n                &prismtrace_host::discovery::PsProcessSampleSource,\n            )?;\n\n            println!(\"{}\", prismtrace_host::discovery_report(&snapshot));\n            Ok(())\n        }\n        CommandSelection::StartupSummary => {\n            println!(\"{}\", prismtrace_host::startup_summary(&result));\n            Ok(())\n        }\n    }\n}\n\nfn arg_value<'a>(args: &'a [String], flag: &str) -> std::io::Result<Option<&'a str>> {\n    let mut index = 0;\n\n    while index < args.len() {\n        if args[index] == flag {\n            let value = args.get(index + 1).ok_or_else(|| {\n... [426 more lines]"
+    }
+  ]
+}

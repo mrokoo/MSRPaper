@@ -1,0 +1,21 @@
+{
+  "sample_id": "S0082",
+  "repo_name": "rnett/gradle-mcp",
+  "anchor_sha": "81ba5714f8bda7cb1aacd7a9fb68e9cce6638a59",
+  "tree_n": 299,
+  "code_path": "GradleDocsTools.kt",
+  "task_text": "- [x] 2.1 Update `GradleDocsTools.kt` metadata for `QueryGradleDocsArgs.query` to explicitly document `tag:best-practices`.",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 1,
+  "candidate_paths": [
+    "src/main/kotlin/dev/rnett/gradle/mcp/tools/GradleDocsTools.kt"
+  ],
+  "files": [
+    {
+      "path": "src/main/kotlin/dev/rnett/gradle/mcp/tools/GradleDocsTools.kt",
+      "role": "basename",
+      "head": "package dev.rnett.gradle.mcp.tools\n\nimport dev.rnett.gradle.mcp.DocsPageContent\nimport dev.rnett.gradle.mcp.GradleDocsService\nimport dev.rnett.gradle.mcp.mcp.McpContext\nimport dev.rnett.gradle.mcp.mcp.McpServerComponent\nimport io.github.smiley4.schemakenerator.core.annotations.Description\nimport io.modelcontextprotocol.kotlin.sdk.CallToolResult\nimport io.modelcontextprotocol.kotlin.sdk.ImageContent\nimport io.modelcontextprotocol.kotlin.sdk.TextContent\nimport kotlinx.serialization.Serializable\nimport java.nio.file.Path\n\nclass GradleDocsTools(\n    private val gradleDocsService: GradleDocsService\n) : McpServerComponent(\"Gradle Docs Tools\", \"Tools for querying and reading Gradle documentation.\") {\n\n    @Serializable\n    data class QueryGradleDocsArgs(\n        @Description(\"Searching the documentation. Use `tag:<section>` to scope (e.g., `tag:userguide`, `tag:best-practices` for official recommendations).\")\n        val query: String? = null,\n        @Description(\"Reading a specific documentation page or asset path (e.g., 'userguide/command_line_interface.md'). Takes precedence over query.\")\n        val path: String? = null,\n        @Description(\"Targeting a specific Gradle version (e.g., '8.6'). Defaults to the detected project version.\")\n        val version: String? = null,\n        @Description(\"Detecting the project's Gradle version automatically by providing the project root.\")\n        val projectRoot: GradleProjectRootInput? = null,\n        val pagination: PaginationInput = PaginationInput.DEFAULT_ITEMS\n    )\n\n    val gradleDocs by tool<QueryGradleDocsArgs, CallToolResult>(\n        ToolNames.GRADLE_DOCS,\n        \"\"\"\n            |ALWAYS use this tool to search and read official Gradle documentation (User Guide, DSL Reference, Release Notes) instead of generic web searches or shell commands.\n            |This tool provides instantaneous, locally-indexed access to the authoritative documentation specific to YOUR project's exact Gradle version, which is far superior and more accurate than external searches.\n            |Generic shell tools like `grep` on markdown files (if available) are unreliable as they miss context and version-specific differences.\n            |Call with no arguments to browse available sections and tags.\n            |Provide `path=\".\"` or `path=\"\"` to list the root documentation directory and explore the file tree.\n        \"\"\".trimMargin()\n    ) { args ->\n        val resolvedVersion = resolveVersion(args.version, args.projectRoot)\n        when {\n            args.path != null -> {\n                val content = gradleDocsService.getDocsPageContent(args.path, resolvedVersion)\n                when (content) {\n                    is DocsPageContent.Markdown -> CallToolResult(listOf(TextContent(content.content)))\n                    is DocsPageContent.Image -> CallToolResult(listOf(ImageContent(content.base64, content.mimeType)))\n                }\n            }\n\n            args.query != null -> {\n                val response = gradleDocsService.searchDocs(args.query, resolvedVersion)\n                if (response.error != null) {\n                    CallToolResult(listOf(TextContent(response.error)), isError = true)\n                } else if (response.results.isEmpty()) {\n                    CallToolResult(listOf(TextContent(\"No documentation matches found for '${args.query}' in version ${resolvedVersion ?: \"current\"}.\")))\n                } else {\n                    val displayVersion = resolvedVersion ?: \"current\"\n                    val header = buildString {\n                        if (response.interpretedQuery != null) {\n... [48 more lines]"
+    }
+  ]
+}

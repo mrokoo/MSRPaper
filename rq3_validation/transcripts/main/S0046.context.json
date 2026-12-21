@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0046",
+  "repo_name": "erikvanzijst/caelus",
+  "anchor_sha": "6a5ed83417e094337e63d349c9457af4180a5f04",
+  "tree_n": 544,
+  "code_path": "api/tests/test_hostnames.py",
+  "task_text": "- [x] 2.1 Add test case in `api/tests/test_hostnames.py` verifying that a mixed-case FQDN is detected as in-use when the lowercase variant exists in the database",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "api/tests/test_hostnames.py",
+      "role": "cited",
+      "head": "\"\"\"Tests for the hostname validation service and API endpoint.\"\"\"\nimport socket\nfrom unittest.mock import patch\nfrom uuid import UUID\n\nimport pytest\n\nfrom app.config import CaelusSettings\nfrom app.services.errors import HostnameException\nfrom app.services.hostnames import (\n    _check_format,\n    _check_reserved,\n    _check_available,\n    _check_resolving,\n    require_valid_hostname_for_deployment,\n)\nfrom app.db import get_session\nfrom app.main import app as fastapi_app\nfrom app.models import DeploymentORM, DeploymentReconcileJobORM, UserORM, ProductORM, ProductTemplateVersionORM\nfrom app.services.jobs import JobService\nfrom app.services.reconcile_constants import (\n    DEPLOYMENT_STATUS_PROVISIONING,\n    DEPLOYMENT_STATUS_DELETED,\n)\nfrom sqlmodel import select\nfrom starlette.testclient import TestClient\n\nfrom tests.conftest import client, db_session\nfrom tests.conftest import create_free_plan_template\n\n\ndef _settings(**overrides) -> CaelusSettings:\n    \"\"\"Build a CaelusSettings with test defaults, ignoring env vars.\"\"\"\n    defaults = {\"reserved_hostnames\": [], \"lb_ips\": []}\n    return CaelusSettings(**{**defaults, **overrides}, _env_file=None)\n\n\n@pytest.fixture\ndef seed_parents(db_session):\n    \"\"\"Create the minimum parent rows (user, product, template) so that\n    DeploymentORM inserts satisfy foreign key constraints.\"\"\"\n    user = UserORM(email=\"seed@example.com\")\n    db_session.add(user)\n    db_session.flush()\n\n    product = ProductORM(name=\"seed-product\")\n    db_session.add(product)\n    db_session.flush()\n\n    template = ProductTemplateVersionORM(\n        product_id=product.id,\n        chart_ref=\"oci://example/seed\",\n        chart_version=\"1.0.0\",\n    )\n    db_session.add(template)\n    db_session.flush()\n\n    return {\"user_id\": user.id, \"template_id\": template.id}\n\n\n... [531 more lines]"
+    }
+  ]
+}

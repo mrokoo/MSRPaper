@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0068",
+  "repo_name": "kadencartwright/tm",
+  "anchor_sha": "7329e5e672a4dfbce454df69834644a630fe0f2f",
+  "tree_n": 76,
+  "code_path": "internal/tmux/tmux.go",
+  "task_text": "- [x] 2.1 Modify `AttachOrCreate` in `internal/tmux/tmux.go` to check `IsNestedSession()` and `IsTerminal()`",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "internal/tmux/tmux.go",
+      "role": "cited",
+      "head": "package tmux\n\nimport (\n\t\"crypto/sha1\"\n\t\"fmt\"\n\t\"io\"\n\t\"os\"\n\t\"os/exec\"\n\t\"path/filepath\"\n\t\"regexp\"\n\t\"strings\"\n\n\t\"golang.org/x/term\"\n)\n\ntype Commander interface {\n\tLookPath(file string) (string, error)\n\tRun(args []string, dir string, in io.Reader, out, errOut io.Writer) error\n}\n\ntype ExecCommander struct{}\n\nfunc (ExecCommander) LookPath(file string) (string, error) {\n\treturn exec.LookPath(file)\n}\n\nfunc (ExecCommander) Run(args []string, dir string, in io.Reader, out, errOut io.Writer) error {\n\tcmd := exec.Command(\"tmux\", args...)\n\tcmd.Dir = dir\n\tcmd.Stdin = in\n\tcmd.Stdout = out\n\tcmd.Stderr = errOut\n\treturn cmd.Run()\n}\n\ntype Launcher struct {\n\tcommander Commander\n\tin        io.Reader\n\tout       io.Writer\n\terrOut    io.Writer\n}\n\nfunc NewLauncher(commander Commander, in io.Reader, out, errOut io.Writer) *Launcher {\n\treturn &Launcher{commander: commander, in: in, out: out, errOut: errOut}\n}\n\nfunc SessionName(path string) string {\n\tclean := filepath.Clean(path)\n\tbase := sanitize(filepath.Base(clean))\n\tif base == \"\" {\n\t\tbase = \"tm\"\n\t}\n\thash := sha1.Sum([]byte(clean))\n\treturn fmt.Sprintf(\"%s-%x\", base, hash[:4])\n}\n\n// IsNestedSession returns true if the current process is running inside a tmux session\nfunc IsNestedSession() bool {\n\treturn os.Getenv(\"TMUX\") != \"\"\n}\n... [58 more lines]"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0053",
+  "repo_name": "esroyo/web-cache-api-persistence",
+  "anchor_sha": "3302da2fede597a6ca66b86811c670d5e3b2fd4d",
+  "tree_n": 74,
+  "code_path": "src/deno_kv/mod.ts",
+  "task_text": "- [x] 4.10 Update imports in `src/deno_kv/mod.ts` and `src/deno_kv/mod_test.ts`",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "src/deno_kv/mod.ts",
+      "role": "cited",
+      "head": "import { createPool, type Pool } from \"generic-pool\";\nimport { get as kvToolboxGet } from \"@kitsonk/kv-toolbox/blob\";\nimport { batchedAtomic } from \"@kitsonk/kv-toolbox/batched_atomic\";\n\nimport type {\n  CachePersistenceDenoKvOptions,\n  CachePersistenceFactory,\n  CachePersistenceLike,\n  PlainReqRes,\n} from \"../core/types.ts\";\nimport { CachePersistenceBase } from \"../core/cache_persistence_base.ts\";\nimport * as webidl from \"../core/webidl.ts\";\nimport * as sorted from \"sorted\";\n\nexport type { CachePersistenceDenoKvOptions };\n\nexport class CachePersistenceDenoKv extends CachePersistenceBase\n  implements CachePersistenceLike {\n  protected override _options: CachePersistenceDenoKvOptions;\n  protected _dbPool: Pool<Deno.Kv>;\n  protected override get _defaultOptions(): CachePersistenceDenoKvOptions {\n    return {\n      ...super._defaultOptions,\n      consistency: \"strong\" satisfies Deno.KvConsistencyLevel,\n      // Pool defaults\n      evictionRunIntervalMillis: 60 * 1000,\n      max: 1,\n      min: 1,\n    };\n  }\n\n  constructor(options?: CachePersistenceDenoKvOptions) {\n    super(options);\n    this._options = { ...this._defaultOptions, ...options };\n    this._dbPool = createPool<Deno.Kv>({\n      create: async () => Deno.openKv(this._options.path),\n      destroy: async (kv) => {\n        kv.close();\n      },\n    }, this._options);\n  }\n\n  async keys(): Promise<string[]> {\n    const cacheNames = new Set<string>();\n    const persistenceKey = (await this._persistenceKey(\"\")).slice(0, -1);\n    for (const key of await this._dbScan(persistenceKey)) {\n      cacheNames.add(key[1]);\n    }\n    return [...cacheNames];\n  }\n\n  async put(\n    cacheName: string,\n    request: Request,\n    response: Response,\n  ): Promise<boolean> {\n    const pair = await this._pairToPlain(request, response);\n\n    if (!pair) {\n      return false;\n... [211 more lines]"
+    }
+  ]
+}

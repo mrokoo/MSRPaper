@@ -1,0 +1,13 @@
+{
+  "sample_id": "S0025",
+  "repo_name": "colesullivan660/clearmeasure-bootcamp",
+  "anchor_sha": "6ebc483120dc5619d6cb716956a05254012a6abc",
+  "tree_n": 649,
+  "code_path": "McpAcceptanceTestBase.cs",
+  "task_text": "- [x] 7.4 Create `McpAcceptanceTestBase.cs` base class providing access to `McpClient`, `IList<McpClientTool>`, and a configured `IChatClient` with MCP tools wired in via `UseFunctionInvocation()`",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": []
+}

@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0062",
+  "repo_name": "julia-script/resend",
+  "anchor_sha": "48eb1b0a79b118c1f5c04670e65c3ac8ebe5c9da",
+  "tree_n": 92,
+  "code_path": "src/lib/errors.ts",
+  "task_text": "- [x] 1.2 Create `src/lib/errors.ts` with `ApiError` + `Result` + one `ApiErrorSchema`; update all importers (`db/*`, `domain/*` + tests, `lib/api/**`)",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "src/lib/errors.ts",
+      "role": "cited",
+      "head": "import { z } from \"zod\";\n\nexport class ApiError extends Error {\n  code: string;\n  constructor(options: { code: string; message: string; cause?: unknown }) {\n    super(options.message, { cause: options.cause });\n    this.name = \"ApiError\";\n    this.code = options.code;\n  }\n\n  toJson(): { code: string; message: string } {\n    return { code: this.code, message: this.message };\n  }\n\n  isTagged(tag: string): boolean {\n    return this.code === tag;\n  }\n}\n\nexport const ApiErrorSchema = z.object({\n  code: z.string(),\n  message: z.string(),\n});\n\nexport type Result<S, F> =\n  | { type: \"success\"; value: S }\n  | { type: \"failure\"; error: F };"
+    }
+  ]
+}

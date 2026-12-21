@@ -1,0 +1,21 @@
+{
+  "sample_id": "S0001",
+  "repo_name": "LIlGG/plugin-live2d",
+  "anchor_sha": "e559ce8f337106f2e2b31eb2c4c2e4b8d3578bf0",
+  "tree_n": 302,
+  "code_path": "Demo.tsx",
+  "task_text": "- [x] 12.1 Integrate DevTools into `Demo.tsx` (dev-only)",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 1,
+  "candidate_paths": [
+    "packages/live2d/src/Demo.tsx"
+  ],
+  "files": [
+    {
+      "path": "packages/live2d/src/Demo.tsx",
+      "role": "basename",
+      "head": "import React from \"react\";\nimport ReactDOM from \"react-dom/client\";\nimport \"./components/Live2dContext\";\nimport \"./components/Live2dDevTools\";\nimport { MODEL_READY_EVENT_NAME } from \"./events/model-ready\";\n\nconst rootEl = document.getElementById(\"root\");\nif (rootEl) {\n  const root = ReactDOM.createRoot(rootEl);\n  root.render(\n    <React.StrictMode>\n      {React.createElement(\"live2d-context\")}\n    </React.StrictMode>,\n  );\n}\n\n// Initialize DevTools in dev mode\nif (import.meta.env.DEV) {\n  window.addEventListener(MODEL_READY_EVENT_NAME, (e) => {\n    const model = (e as CustomEvent).detail.model;\n    const controller = model.getController();\n\n    // Find or create devtools element\n    let devtools = document.querySelector(\"live2d-dev-tools\") as\n      | HTMLElement\n      | null;\n    if (!devtools) {\n      devtools = document.createElement(\"live2d-dev-tools\");\n      document.body.appendChild(devtools);\n    }\n    (devtools as HTMLElement & { setController?: (c: unknown) => void })\n      .setController?.(controller);\n  });\n}"
+    }
+  ]
+}

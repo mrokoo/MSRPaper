@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0001",
+  "repo_name": "Lynnes001/LoveEssay",
+  "anchor_sha": "5ef2ecb164834f5d9d158485b7e73b1813f1faa2",
+  "tree_n": 148,
+  "code_path": "backend/api/fact_check.py",
+  "task_text": "- [x] 4.1 新建 `backend/api/fact_check.py`，实现 `POST /api/generate/fact-check`（校验 workflow_status == draft_completed，触发 FactCheckPipeline）",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "backend/api/fact_check.py",
+      "role": "cited",
+      "head": "from __future__ import annotations\n\nfrom fastapi import APIRouter, Depends, HTTPException\nfrom sqlalchemy import select\nfrom sqlalchemy.orm import Session\n\nfrom db import get_db\nfrom models.fact_check_report import FactCheckReport\nfrom schemas.fact_check import FactCheckReportRead\n\nrouter = APIRouter(prefix=\"/api\", tags=[\"fact-check\"])\n\n\n@router.get(\"/sessions/{session_id}/fact-check-report\", response_model=FactCheckReportRead)\ndef get_fact_check_report(session_id: int, db: Session = Depends(get_db)) -> FactCheckReport:\n    stmt = (\n        select(FactCheckReport)\n        .where(FactCheckReport.session_id == session_id)\n        .order_by(FactCheckReport.id.desc())\n        .limit(1)\n    )\n    report = db.execute(stmt).scalar_one_or_none()\n    if report is None:\n        raise HTTPException(status_code=404, detail=\"No fact check report found\")\n    return report"
+    }
+  ]
+}

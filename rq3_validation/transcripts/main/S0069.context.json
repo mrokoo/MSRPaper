@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0069",
+  "repo_name": "lushangkan/pi-auto-prompt",
+  "anchor_sha": "948d2828939125c0a26d9295ac604cbe9e0a4006",
+  "tree_n": 24,
+  "code_path": "extensions/model-prompts/index.ts",
+  "task_text": "- [x] 1.2 Add a selector helper in `extensions/model-prompts/index.ts` that validates matched model family, available versions, and `ctx.hasUI` before opening UI.",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "extensions/model-prompts/index.ts",
+      "role": "cited",
+      "head": "import type {\n\tExtensionAPI,\n\tExtensionCommandContext,\n} from \"@earendil-works/pi-coding-agent\";\nimport {\n\tassembleSystemPrompt,\n\tformatResolutionStatus,\n\tresolvePrompts,\n\tsetSelectedVersion,\n\ttype ResolutionResult,\n} from \"./core.js\";\n\nconst EXPLICIT_USAGE =\n\t\"Use /model-prompt status, /model-prompt use <version>, or /model-prompt reset.\";\n\nexport async function selectPromptVariant(\n\tctx: ExtensionCommandContext,\n\tresult: ResolutionResult,\n): Promise<void> {\n\tif (!result.matchedModelKey) {\n\t\tctx.ui.notify(\n\t\t\t`No model prompt family matches the active model. ${EXPLICIT_USAGE}`,\n\t\t\t\"warning\",\n\t\t);\n\t\treturn;\n\t}\n\n\tif (!result.availableVersions.length) {\n\t\tctx.ui.notify(\n\t\t\t`No prompt variants are available for '${result.matchedModelKey}'. ${EXPLICIT_USAGE}`,\n\t\t\t\"warning\",\n\t\t);\n\t\treturn;\n\t}\n\n\tif (!ctx.hasUI) {\n\t\tctx.ui.notify(\n\t\t\t`Interactive model prompt selection is unavailable in this session. ${EXPLICIT_USAGE}`,\n\t\t\t\"warning\",\n\t\t);\n\t\treturn;\n\t}\n\n\tconst selected = await ctx.ui.select(\n\t\t`Select prompt variant for '${result.matchedModelKey}':`,\n\t\tresult.availableVersions,\n\t);\n\tif (!selected) {\n\t\tctx.ui.notify(\n\t\t\t\"Model prompt selection cancelled; previous selection unchanged.\",\n\t\t\t\"info\",\n\t\t);\n\t\treturn;\n\t}\n\n\tif (selected === \"default\") {\n\t\tsetSelectedVersion(ctx.cwd, result.matchedModelKey, undefined);\n\t\tctx.ui.notify(\n\t\t\t`Selected 'default' for '${result.matchedModelKey}' and cleared persisted selection.`,\n\t\t\t\"info\",\n... [116 more lines]"
+    }
+  ]
+}

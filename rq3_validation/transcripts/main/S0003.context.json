@@ -1,0 +1,39 @@
+{
+  "sample_id": "S0003",
+  "repo_name": "LIlGG/plugin-live2d",
+  "anchor_sha": "e559ce8f337106f2e2b31eb2c4c2e4b8d3578bf0",
+  "tree_n": 302,
+  "code_path": "model.ts",
+  "task_text": "- [x] 4.1 Optionally refactor `model.ts` head hit area detection to use semantic `head` lookup",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 4,
+  "candidate_paths": [
+    "packages/live2d/src/live2d/model.ts",
+    "packages/live2d/src/live2d/tools/custom-tool-actions/actions/load-model.ts",
+    "packages/live2d/src/live2d/tools/custom-tool-actions/actions/switch-model.ts",
+    "packages/live2d/src/live2d/tools/switch-model.ts"
+  ],
+  "files": [
+    {
+      "path": "packages/live2d/src/live2d/model.ts",
+      "role": "basename",
+      "head": "import type { Live2dConfig } from \"@/live2d/context/config-context\";\nimport { ModelLayoutEvent } from \"@/live2d/events/model-layout\";\nimport { loadMergedTips } from \"@/live2d/helpers/loadMergedTips\";\nimport { sendMessage } from \"@/live2d/helpers/sendMessage\";\nimport { logConsoleStatus } from \"@/live2d/live2d/console-status\";\nimport { isNotEmptyString } from \"@/live2d/utils/isString\";\nimport * as PIXI from \"pixi.js\";\nimport \"@/live2d/libs/live2d.min.js\";\nimport \"@/live2d/libs/live2dcubismcore.min.js\";\nimport { Live2DModel } from \"untitled-pixi-live2d-engine\";\nimport { Live2dRuntimeController } from \"@/live2d/runtime/controller\";\nimport { SemanticParameterLayer } from \"@/live2d/runtime/semantic\";\nimport type { BehaviorFSM } from \"@/live2d/runtime/behavior\";\nimport type { EmotionTimeline } from \"@/live2d/runtime/emotion\";\n\ndeclare global {\n  interface Window {\n    PIXI: typeof PIXI;\n  }\n}\n\nwindow.PIXI = PIXI;\n\ninterface ModelTexturesResult {\n  textures: {\n    id: number;\n  };\n}\n\ninterface ModelResult {\n  model: {\n    id: number;\n    message: string;\n  };\n}\n\ninterface EyeTrackingCleanup {\n  _cleanupEyeTracking?: () => void;\n}\n\nconst LIVE2D_CANVAS_SIZE = 300;\nconst LIVE2D_MODEL_PADDING = 1;\nconst LIVE2D_BOTTOM_OFFSET = 1;\nconst MESSAGE_TIMEOUT_MS = 4000;\nconst LOADING_MESSAGE_DELAY_MS = 1200;\nconst DEFAULT_LOADING_MESSAGE =\n  \"稍等一下下哦，人家正在梳理小裙摆，马上就来陪你啦～\";\nconst HEAD_HIT_AREA_PATTERN = /(head|flickhead)/i;\n\nconst SPEECH_ANCHOR_MIN_RATIO = 0.04;\nconst SPEECH_ANCHOR_MAX_RATIO = 0.14;\n\ninterface LoadModelOptions {\n  loadSequence?: number;\n  showLoadingMessage?: boolean;\n  loadingMessageDelayMs?: number;\n  successMessage?: string | string[];\n}\n\nclass Model {\n... [460 more lines]"
+    },
+    {
+      "path": "packages/live2d/src/live2d/tools/custom-tool-actions/actions/load-model.ts",
+      "role": "keyword",
+      "head": "import { pickNumber, pickString } from \"@/live2d/config/normalize-helpers\";\nimport { defineCustomToolAction } from \"@/live2d/live2d/tools/custom-tool-actions/types\";\n\nexport default defineCustomToolAction({\n  type: \"load-model\",\n  normalize: (action) => {\n    const modelId = pickNumber(action.modelId);\n    if (modelId === undefined) {\n      return;\n    }\n\n    return {\n      type: \"load-model\",\n      modelId,\n      modelTexturesId: pickNumber(action.modelTexturesId),\n      message: pickString(action.message),\n    };\n  },\n  execute: ({ model }, action) => {\n    if (!model) {\n      return;\n    }\n    return model.loadModel(\n      action.modelId,\n      action.modelTexturesId ?? 0,\n      action.message,\n    );\n  },\n});"
+    },
+    {
+      "path": "packages/live2d/src/live2d/tools/custom-tool-actions/actions/switch-model.ts",
+      "role": "keyword",
+      "head": "import { defineCustomToolAction } from \"@/live2d/live2d/tools/custom-tool-actions/types\";\n\nexport default defineCustomToolAction({\n  type: \"switch-model\",\n  normalize: () => ({ type: \"switch-model\" }),\n  execute: ({ model }) => {\n    if (!model) {\n      return;\n    }\n    return model.loadOtherModel();\n  },\n});"
+    },
+    {
+      "path": "packages/live2d/src/live2d/tools/switch-model.ts",
+      "role": "keyword",
+      "head": "import { isNotEmptyString } from \"@/live2d/utils/isString\";\nimport { Tool } from \"./tools\";\n\n/**\n * 切换模型工具\n */\nexport class SwitchModelTool extends Tool {\n  priority = 70;\n  private static readonly COOLDOWN_MS = 1500;\n\n  name(): string {\n    return \"switch-model\";\n  }\n\n  icon() {\n    const icon = this.getConfig().switchModelIcon;\n    return isNotEmptyString(icon) ? icon : \"ph-arrows-counter-clockwise-fill\";\n  }\n\n  execute() {\n    const model = this.getModel();\n    if (model) {\n      return model.loadOtherModel();\n    }\n  }\n\n  protected cooldownMs(): number {\n    return SwitchModelTool.COOLDOWN_MS;\n  }\n}"
+    }
+  ]
+}

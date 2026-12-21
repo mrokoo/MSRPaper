@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0070",
+  "repo_name": "ogre0403/slurmtack",
+  "anchor_sha": "bf2119cb2db1665e2cfbdfa1d92589f7f74bd82b",
+  "tree_n": 151,
+  "code_path": "cmd/placeholder-agent/main.go",
+  "task_text": "- [x] 1.1 Create `cmd/placeholder-agent/main.go` with entrypoint: parse env vars, validate required vars, exit 1 on missing",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "cmd/placeholder-agent/main.go",
+      "role": "cited",
+      "head": "package main\n\nimport (\n\t\"context\"\n\t\"encoding/json\"\n\t\"fmt\"\n\t\"net/http\"\n\t\"os\"\n\t\"os/signal\"\n\t\"strings\"\n\t\"syscall\"\n\t\"time\"\n\n\tamqp \"github.com/rabbitmq/amqp091-go\"\n)\n\nconst (\n\texitSuccess        = 0\n\texitStartupFailure = 1\n\texitPollTimeout    = 2\n\texitMQFailure      = 3\n)\n\ntype agentConfig struct {\n\tExecutionID  string\n\tAMQPURL      string\n\tSlurmAPIURL  string\n\tSlurmJWT     string\n\tSlurmJobID   string\n\tPollInterval time.Duration\n\tPollTimeout  time.Duration\n}\n\nfunc main() {\n\tcfg, err := loadConfig()\n\tif err != nil {\n\t\tfmt.Fprintf(os.Stderr, \"startup error: %v\\n\", err)\n\t\tos.Exit(exitStartupFailure)\n\t}\n\n\tlogger := newLogger(cfg.ExecutionID)\n\n\tctx, cancel := context.WithCancel(context.Background())\n\tdefer cancel()\n\n\tsigCh := make(chan os.Signal, 1)\n\tsignal.Notify(sigCh, syscall.SIGTERM, syscall.SIGINT)\n\tgo func() {\n\t\t<-sigCh\n\t\tlogger.Info(\"received signal, shutting down\")\n\t\tcancel()\n\t}()\n\n\thostname := discoverHostname()\n\tlogger.Info(fmt.Sprintf(\"discovered hostname: %s\", hostname))\n\n\tconn, ch, err := connectMQ(cfg.AMQPURL)\n\tif err != nil {\n\t\tlogger.Error(fmt.Sprintf(\"MQ connection failed: %v\", err))\n\t\tos.Exit(exitStartupFailure)\n... [276 more lines]"
+    }
+  ]
+}

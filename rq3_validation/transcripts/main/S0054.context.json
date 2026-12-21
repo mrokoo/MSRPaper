@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0054",
+  "repo_name": "ghobs91/polaris-maps",
+  "anchor_sha": "a8a23dd2fa778e62e4626d5f443aea67b01ac06b",
+  "tree_n": 556,
+  "code_path": "__tests__/unit/bartFetcher.test.ts",
+  "task_text": "- [x] 9.3 Write `__tests__/unit/bartFetcher.test.ts` — mock BART API",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "__tests__/unit/bartFetcher.test.ts",
+      "role": "cited",
+      "head": "import { fetchBartLines, clearBartCache } from '../../src/services/transit/bartFetcher';\n\ndescribe('bartFetcher', () => {\n  const mockFetch = jest.fn();\n  (global as any).fetch = mockFetch;\n\n  beforeEach(() => {\n    mockFetch.mockReset();\n    clearBartCache();\n  });\n\n  const routeXml = `\n    <?xml version=\"1.0\"?>\n    <root>\n      <routes>\n        <route>\n          <name>Antioch to SFO</name>\n          <abbr>YELLOW</abbr>\n          <number>1</number>\n          <color>YELLOW</color>\n          <hexcolor>#FFE800</hexcolor>\n        </route>\n        <route>\n          <name>Combined Yellow/Blue</name>\n          <abbr></abbr>\n          <number>99</number>\n          <color>BROWN</color>\n          <hexcolor>#62361b</hexcolor>\n        </route>\n      </routes>\n    </root>\n  `;\n\n  const routeInfoXml = `\n    <?xml version=\"1.0\"?>\n    <root>\n      <routes>\n        <route>\n          <name>Antioch to SFO</name>\n          <abbr>YELLOW</abbr>\n          <number>1</number>\n          <color>YELLOW</color>\n          <hexcolor>#FFE800</hexcolor>\n          <config>\n            <station>\n              <name>Antioch</name>\n              <abbr>ANTC</abbr>\n              <gtfs_latitude>38.0182</gtfs_latitude>\n              <gtfs_longitude>-121.7790</gtfs_longitude>\n            </station>\n            <station>\n              <name>Pittsburg Center</name>\n              <abbr>PITT</abbr>\n              <gtfs_latitude>38.0190</gtfs_latitude>\n              <gtfs_longitude>-121.8870</gtfs_longitude>\n            </station>\n            <station>\n              <name>SFIA</name>\n              <abbr>SFIA</abbr>\n              <gtfs_latitude>37.6165</gtfs_latitude>\n... [44 more lines]"
+    }
+  ]
+}

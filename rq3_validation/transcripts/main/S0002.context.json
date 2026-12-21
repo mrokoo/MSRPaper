@@ -1,0 +1,68 @@
+{
+  "sample_id": "S0002",
+  "repo_name": "LIlGG/plugin-live2d",
+  "anchor_sha": "e559ce8f337106f2e2b31eb2c4c2e4b8d3578bf0",
+  "tree_n": 302,
+  "code_path": "index.ts",
+  "task_text": "- [x] 12.2 Ensure DevTools is NOT imported in `index.ts` (production entry)",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 13,
+  "candidate_paths": [
+    "packages/live2d/src/components/Live2dDevTools/index.ts",
+    "packages/live2d/src/events/index.ts",
+    "packages/live2d/src/index.ts",
+    "packages/live2d/src/live2d/tools/custom-tool-actions/index.ts",
+    "packages/live2d/src/live2d/tools/index.ts",
+    "packages/live2d/src/runtime/behavior/index.ts",
+    "packages/live2d/src/runtime/controller/index.ts",
+    "packages/live2d/src/runtime/emotion/index.ts",
+    "packages/live2d/src/runtime/filters/index.ts",
+    "packages/live2d/src/runtime/motion/index.ts",
+    "packages/live2d/src/runtime/procedural/index.ts",
+    "packages/live2d/src/runtime/semantic/index.ts",
+    "packages/live2d/index.html"
+  ],
+  "files": [
+    {
+      "path": "packages/live2d/src/components/Live2dDevTools/index.ts",
+      "role": "basename",
+      "head": "import { Live2dDevTools } from \"./Live2dDevTools\";\n\nexport { Live2dDevTools };"
+    },
+    {
+      "path": "packages/live2d/src/events/index.ts",
+      "role": "basename",
+      "head": "import \"./tip-events\";"
+    },
+    {
+      "path": "packages/live2d/src/index.ts",
+      "role": "basename",
+      "head": "import { Live2dContext } from \"./components/Live2dContext\";\nimport { Live2dToggle } from \"./components/Live2dToggle\";\nimport { Live2dWidget } from \"./components/Live2dWidget\";\nimport { Live2dRuntime, createLive2d } from \"./live2d/runtime\";\n\nexport { Live2dToggle, Live2dWidget, Live2dContext };\nexport { createLive2d, Live2dRuntime };\n\nconst live2d = createLive2d();\n\nif (typeof window !== \"undefined\" && !window.live2d) {\n  window.live2d = live2d;\n}\n\nexport default live2d;"
+    },
+    {
+      "path": "packages/live2d/src/live2d/tools/custom-tool-actions/index.ts",
+      "role": "basename",
+      "head": "import { isRecord } from \"@/live2d/config/normalize-helpers\";\nimport {\n  CUSTOM_TOOL_ACTION_TYPES,\n  type CustomToolAction,\n  customToolActionDefinitions,\n} from \"@/live2d/live2d/tools/custom-tool-actions/actions.generated\";\nimport type {\n  CustomToolActionDefinition,\n  CustomToolActionHandler,\n  CustomToolExecutionContext,\n} from \"@/live2d/live2d/tools/custom-tool-actions/types\";\n\nexport const isCustomToolActionType = (\n  value: unknown,\n): value is CustomToolAction[\"type\"] =>\n  CUSTOM_TOOL_ACTION_TYPES.includes(String(value) as CustomToolAction[\"type\"]);\n\nconst isCustomToolActionDefinition = (\n  value: unknown,\n): value is CustomToolActionDefinition =>\n  isRecord(value) &&\n  isCustomToolActionType(value.type) &&\n  typeof value.normalize === \"function\" &&\n  typeof value.execute === \"function\";\n\nconst createCustomToolActionRegistry = (): Record<\n  CustomToolAction[\"type\"],\n  CustomToolActionDefinition\n> => {\n  const registry: Partial<\n    Record<CustomToolAction[\"type\"], CustomToolActionDefinition>\n  > = {};\n\n  for (const actionDefinition of customToolActionDefinitions) {\n    if (!isCustomToolActionDefinition(actionDefinition)) {\n      throw new Error(\"Invalid custom tool action definition\");\n    }\n\n    const actionType = actionDefinition.type as CustomToolAction[\"type\"];\n\n    if (registry[actionType]) {\n      throw new Error(\n        `Duplicate custom tool action definition for ${actionType}`,\n      );\n    }\n\n    registry[actionType] = actionDefinition;\n  }\n\n  for (const actionType of CUSTOM_TOOL_ACTION_TYPES) {\n    if (!registry[actionType]) {\n      throw new Error(\n        `Missing custom tool action registration for ${actionType}`,\n      );\n    }\n  }\n\n  return registry as Record<\n    CustomToolAction[\"type\"],\n    CustomToolActionDefinition\n... [40 more lines]"
+    },
+    {
+      "path": "packages/live2d/src/live2d/tools/index.ts",
+      "role": "basename",
+      "head": "import { DEFAULT_TOOL_NAMES } from \"@/live2d/config/default-config\";\nimport type { Live2dConfig } from \"@/live2d/context/config-context\";\nimport type Model from \"@/live2d/live2d/model\";\nimport type { Tool } from \"@/live2d/live2d/tools/tools\";\nimport { AIChatTool } from \"./ai-chat\";\nimport { AsteroidsTool } from \"./asteroids\";\nimport { ExitTool } from \"./exit\";\nimport { HitokotoTool } from \"./hitokoto\";\nimport { InfoTool } from \"./info\";\nimport { ScreenshotTool } from \"./screenshot\";\nimport { SwitchModelTool } from \"./switch-model\";\nimport { SwitchTextureTool } from \"./switch-texture\";\n\nexport type ToolConstructor = new (\n  config: Live2dConfig,\n  model?: Model | null,\n) => Tool;\n\nexport const toolRegistry: Record<string, ToolConstructor> = {\n  asteroids: AsteroidsTool,\n  chat: AIChatTool,\n  openai: AIChatTool,\n  hitokoto: HitokotoTool,\n  quit: ExitTool,\n  info: InfoTool,\n  photo: ScreenshotTool,\n  screenshot: ScreenshotTool,\n  \"switch-model\": SwitchModelTool,\n  \"switch-texture\": SwitchTextureTool,\n};\n\nexport const defaultToolNames = [...DEFAULT_TOOL_NAMES];\n\nexport const presetTools = Array.from(new Set(Object.values(toolRegistry)));\n\nexport default presetTools;"
+    },
+    {
+      "path": "packages/live2d/src/runtime/behavior/index.ts",
+      "role": "basename",
+      "head": "export { BehaviorFSM } from \"./fsm\";\nexport { mergeProfiles, buildProfile } from \"./profile\";\nexport { builtInStates, registerBuiltInStates } from \"./built-in-states\";\nexport type {\n  StateName,\n  MotionLayerEffect,\n  BehaviorProfile,\n  BehaviorState,\n  TransitionGuard,\n  BehaviorContext,\n  BehaviorFSMConfig,\n} from \"./types\";"
+    },
+    {
+      "path": "packages/live2d/src/runtime/controller/index.ts",
+      "role": "basename",
+      "head": "export { Live2dRuntimeController } from \"./controller\";\nexport { ParameterCoordinator } from \"./coordinator\";\nexport { SystemPriority } from \"./types\";\nexport type {\n  ControllerConfig,\n  ControllerState,\n  ConflictEntry,\n  ParameterWrite,\n  TransitionOptions,\n} from \"./types\";"
+    },
+    {
+      "path": "packages/live2d/src/runtime/emotion/index.ts",
+      "role": "basename",
+      "head": "export { EmotionTimeline } from \"./timeline\";\nexport { EMOTION_REGISTRY, getDefaultEmotionProfile } from \"./registry\";\nexport type {\n  EmotionName,\n  EmotionProfile,\n  EmotionTimelineConfig,\n  TransitionState,\n  EmotionTimelineContext,\n} from \"./types\";"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0008",
+  "repo_name": "chhuax/PrismTrace",
+  "anchor_sha": "341ec2a9728afbc656f3b7d12e45dc1594e6d82f",
+  "tree_n": 57,
+  "code_path": "crates/prismtrace-host/src/lib.rs",
+  "task_text": "- [x] 4.2.4 在 `crates/prismtrace-host/src/lib.rs` 中接入 attach snapshot/report 和 host 侧集成测试",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "crates/prismtrace-host/src/lib.rs",
+      "role": "cited",
+      "head": "pub mod attach;\npub mod discovery;\npub mod readiness;\n\nuse attach::{AttachBackend, AttachController, attach_report};\nuse discovery::{ProcessSampleSource, discover_targets};\nuse prismtrace_core::{AttachFailure, AttachReadiness, AttachSession, ProcessTarget};\nuse readiness::evaluate_targets;\nuse prismtrace_storage::StorageLayout;\nuse std::io;\nuse std::path::PathBuf;\n\npub const DEFAULT_BIND_ADDR: &str = \"127.0.0.1:7799\";\n\n#[derive(Debug, Clone, PartialEq, Eq)]\npub struct AppConfig {\n    pub workspace_root: PathBuf,\n    pub state_root: PathBuf,\n    pub bind_addr: String,\n}\n\nimpl AppConfig {\n    pub fn from_workspace_root(root: impl Into<PathBuf>) -> Self {\n        let workspace_root = root.into();\n        let state_root = workspace_root.join(\".prismtrace\");\n\n        Self {\n            workspace_root,\n            state_root,\n            bind_addr: DEFAULT_BIND_ADDR.to_string(),\n        }\n    }\n}\n\n#[derive(Debug, Clone, PartialEq, Eq)]\npub struct BootstrapResult {\n    pub config: AppConfig,\n    pub storage: StorageLayout,\n}\n\n#[derive(Debug, Clone, PartialEq, Eq)]\npub struct HostSnapshot {\n    pub summary: String,\n    pub discovered_targets: Vec<ProcessTarget>,\n}\n\n#[derive(Debug, Clone, PartialEq, Eq)]\npub struct ReadinessSnapshot {\n    pub summary: String,\n    pub readiness_results: Vec<AttachReadiness>,\n}\n\n#[derive(Debug, Clone, PartialEq, Eq)]\npub struct AttachSnapshot {\n    pub summary: String,\n    pub attach_result: Result<AttachSession, AttachFailure>,\n}\n\npub fn bootstrap(root: impl Into<PathBuf>) -> io::Result<BootstrapResult> {\n    let config = AppConfig::from_workspace_root(root);\n... [401 more lines]"
+    }
+  ]
+}

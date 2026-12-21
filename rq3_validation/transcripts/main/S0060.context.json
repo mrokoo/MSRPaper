@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0060",
+  "repo_name": "julia-script/resend",
+  "anchor_sha": "3eef3a891b6cc5fef28e89b7009651f1cb8a883c",
+  "tree_n": 169,
+  "code_path": "src/app/(protected)/domains/[id]/RemoveButton.tsx",
+  "task_text": "- [x] 3.4 `src/app/(protected)/domains/[id]/RemoveButton.tsx`: render `remove.error` in a `role=\"alert\"` element so a failed delete shows a message and the user stays on the page",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "src/app/(protected)/domains/[id]/RemoveButton.tsx",
+      "role": "cited",
+      "head": "\"use client\";\nimport { useRouter } from \"next/navigation\";\nimport { useDeleteDomain } from \"@/hooks/domains\";\nimport { strings } from \"@/lib/strings\";\n\nexport const RemoveButton = ({ id, name }: { id: string; name: string }) => {\n  const router = useRouter();\n  const remove = useDeleteDomain(id);\n  const onRemove = () => {\n    if (!window.confirm(strings.domainPage.removeConfirm(name))) return;\n    remove.mutate(undefined, { onSuccess: () => router.push(\"/\") });\n  };\n\n  return (\n    <div className=\"flex items-center gap-3\">\n      <button\n        type=\"button\"\n        onClick={onRemove}\n        disabled={remove.isPending}\n        className=\"text-sm text-peach-foreground hover:underline disabled:opacity-50\"\n      >\n        {remove.isPending\n          ? strings.domainPage.removing\n          : strings.domainPage.remove}\n      </button>\n      {remove.isError && (\n        <p role=\"alert\" className=\"text-sm text-peach-foreground\">\n          {strings.domainPage.removeError}\n        </p>\n      )}\n    </div>\n  );\n};"
+    }
+  ]
+}

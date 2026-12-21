@@ -1,0 +1,21 @@
+{
+  "sample_id": "S0011",
+  "repo_name": "drosales10/OpenSpec",
+  "anchor_sha": "6f7cc2abd20cac5c11a6b3fbb46c75ad1d423874",
+  "tree_n": 217,
+  "code_path": "agents-template.ts",
+  "task_text": "- [x] Rename `src/core/templates/readme-template.ts` to `agents-template.ts`",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 1,
+  "candidate_paths": [
+    "src/core/templates/agents-template.ts"
+  ],
+  "files": [
+    {
+      "path": "src/core/templates/agents-template.ts",
+      "role": "basename",
+      "head": "export const agentsTemplate = `# OpenSpec Instructions\n\nInstructions for AI coding assistants using OpenSpec for spec-driven development.\n\n## TL;DR Quick Checklist\n\n- Search existing work: \\`openspec spec list --long\\`, \\`openspec list\\` (use \\`rg\\` only for full-text search)\n- Decide scope: new capability vs modify existing capability\n- Pick a unique \\`change-id\\`: kebab-case, verb-led (\\`add-\\`, \\`update-\\`, \\`remove-\\`, \\`refactor-\\`)\n- Scaffold: \\`proposal.md\\`, \\`tasks.md\\`, \\`design.md\\` (only if needed), and delta specs per affected capability\n- Write deltas: use \\`## ADDED|MODIFIED|REMOVED|RENAMED Requirements\\`; include at least one \\`#### Scenario:\\` per requirement\n- Validate: \\`openspec validate [change-id] --strict\\` and fix issues\n- Request approval: Do not start implementation until proposal is approved\n\n## Three-Stage Workflow\n\n### Stage 1: Creating Changes\nCreate proposal when you need to:\n- Add features or functionality\n- Make breaking changes (API, schema)\n- Change architecture or patterns  \n- Optimize performance (changes behavior)\n- Update security patterns\n\nTriggers (examples):\n- \"Help me create a change proposal\"\n- \"Help me plan a change\"\n- \"Help me create a proposal\"\n- \"I want to create a spec proposal\"\n- \"I want to create a spec\"\n\nLoose matching guidance:\n- Contains one of: \\`proposal\\`, \\`change\\`, \\`spec\\`\n- With one of: \\`create\\`, \\`plan\\`, \\`make\\`, \\`start\\`, \\`help\\`\n\nSkip proposal for:\n- Bug fixes (restore intended behavior)\n- Typos, formatting, comments\n- Dependency updates (non-breaking)\n- Configuration changes\n- Tests for existing behavior\n\n**Workflow**\n1. Review \\`openspec/project.md\\`, \\`openspec list\\`, and \\`openspec list --specs\\` to understand current context.\n2. Choose a unique verb-led \\`change-id\\` and scaffold \\`proposal.md\\`, \\`tasks.md\\`, optional \\`design.md\\`, and spec deltas under \\`openspec/changes/<id>/\\`.\n3. Draft spec deltas using \\`## ADDED|MODIFIED|REMOVED Requirements\\` with at least one \\`#### Scenario:\\` per requirement.\n4. Run \\`openspec validate <id> --strict\\` and resolve any issues before sharing the proposal.\n\n### Stage 2: Implementing Changes\n1. **Read proposal.md** - Understand what's being built\n2. **Read design.md** (if exists) - Review technical decisions\n3. **Read tasks.md** - Get implementation checklist\n4. **Implement tasks sequentially** - Complete in order\n5. **Mark complete immediately** - Update \\`- [x]\\` after each task\n6. **Approval gate** - Do not start implementation until the proposal is reviewed and approved\n\n### Stage 3: Archiving Changes\nAfter deployment, create separate PR to:\n- Move \\`changes/[name]/\\` → \\`changes/archive/YYYY-MM-DD-[name]/\\`\n- Update \\`specs/\\` if capabilities changed\n... [395 more lines]"
+    }
+  ]
+}

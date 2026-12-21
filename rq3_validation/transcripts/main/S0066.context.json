@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0066",
+  "repo_name": "kadencartwright/tm",
+  "anchor_sha": "6908b632eb2f20fb794b458bdee4e845f5f53bc1",
+  "tree_n": 63,
+  "code_path": "internal/selector/selector.go",
+  "task_text": "- [x] 1.1 Enable direct typing in bubbletea list: modify `internal/selector/selector.go` to handle character keys as filter input",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "internal/selector/selector.go",
+      "role": "cited",
+      "head": "package selector\n\nimport (\n\t\"fmt\"\n\t\"io\"\n\t\"os\"\n\t\"strings\"\n\n\t\"github.com/charmbracelet/bubbles/list\"\n\ttea \"github.com/charmbracelet/bubbletea\"\n\t\"golang.org/x/term\"\n\n\t\"tm/internal/discovery\"\n\t\"tm/internal/worktree\"\n)\n\ntype Choice struct {\n\tLabel   string\n\tDetails string\n\tValue   string\n}\n\nfunc (c Choice) Title() string {\n\treturn c.Label\n}\n\nfunc (c Choice) Description() string {\n\treturn c.Details\n}\n\nfunc (c Choice) FilterValue() string {\n\treturn strings.TrimSpace(c.Label + \"\\n\" + c.Details)\n}\n\ntype BubbleSelector struct {\n\tin  *os.File\n\tout io.Writer\n}\n\nfunc NewBubbleSelector(in *os.File, out io.Writer) *BubbleSelector {\n\treturn &BubbleSelector{in: in, out: out}\n}\n\nfunc IsTTY() bool {\n\tstdinOK := term.IsTerminal(int(os.Stdin.Fd()))\n\tstdoutOK := term.IsTerminal(int(os.Stdout.Fd()))\n\treturn stdinOK && stdoutOK\n}\n\nfunc RepoChoices(repos []discovery.Repo) []Choice {\n\tchoices := make([]Choice, 0, len(repos))\n\tfor _, repo := range repos {\n\t\tchoices = append(choices, Choice{Label: repo.Name, Details: repo.Path, Value: repo.Path})\n\t}\n\treturn choices\n}\n\nfunc TargetChoices(targets []worktree.Target) []Choice {\n\tchoices := make([]Choice, 0, len(targets))\n\tfor _, target := range targets {\n... [85 more lines]"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "sample_id": "S0059",
+  "repo_name": "julia-script/resend",
+  "anchor_sha": "48eb1b0a79b118c1f5c04670e65c3ac8ebe5c9da",
+  "tree_n": 92,
+  "code_path": "domain/dkim.ts",
+  "task_text": "- [x] 1.4 Move `db/validationschemas.ts` → `src/shared/domain.ts` (git mv) and add `dkimRecordName`/`dkimRecordValue` one-liners; update all importers; UI and `domain/dkim.ts` use the shared templates || - [x] 2.1 Add `import \"server-only\"` to: `db/client.ts`, `db/domains.ts`, `db/users.ts`, `lib/env.ts`, `domain/verification.ts`, `domain/notifications.ts`, `domain/dkim.ts`, `domain/dns.ts`, `doma",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 12,
+  "candidate_paths": [
+    "src/domain/dkim.ts",
+    "src/shared/domain.ts",
+    "src/db/client.ts",
+    "src/lib/api/client.ts",
+    "src/components/Domains.tsx",
+    "src/db/domains.ts",
+    "src/hooks/domains.ts",
+    "src/db/users.ts",
+    "src/lib/env.ts",
+    "src/domain/verification.ts",
+    "src/domain/notifications.ts",
+    "src/domain/dns.ts"
+  ],
+  "files": [
+    {
+      "path": "src/db/client.ts",
+      "role": "keyword",
+      "head": "import \"server-only\";\nimport { drizzle } from \"drizzle-orm/postgres-js\";\nimport { env } from \"@/lib/env\";\n\n// HMR re-evaluates this module; reuse the pool or dev leaks a connection per reload.\nconst globalForDb = globalThis as unknown as {\n  db?: ReturnType<typeof drizzle>;\n};\nexport const db = globalForDb.db ?? drizzle(env.databaseUrl);\nif (env.nodeEnv !== \"production\") globalForDb.db = db;"
+    },
+    {
+      "path": "src/lib/api/client.ts",
+      "role": "keyword",
+      "head": "import { up } from \"up-fetch\";\n\nexport const api = up(fetch, () => ({\n  headers: { \"Content-Type\": \"application/json\" },\n  credentials: \"same-origin\",\n}));"
+    },
+    {
+      "path": "src/components/Domains.tsx",
+      "role": "keyword",
+      "head": "\"use client\";\n\nimport Link from \"next/link\";\nimport { useState } from \"react\";\nimport { isNameTakenError, useCreateDomain, useDomains } from \"@/hooks/domains\";\nimport { strings } from \"@/lib/strings\";\nimport { dkimRecordName } from \"@/shared/domain\";\nimport { StatusBadge } from \"./StatusBadge\";\n\nconst CreateDomain = () => {\n  const [name, setName] = useState(\"\");\n  const mutation = useCreateDomain();\n  // The exact name the 409 was for, so confirming claims what was submitted.\n  const takenName = isNameTakenError(mutation.error)\n    ? mutation.variables?.name\n    : undefined;\n  return (\n    <div>\n      <form\n        className=\"flex gap-2\"\n        onSubmit={(e) => {\n          e.preventDefault();\n          if (name.trim())\n            mutation.mutate(\n              { name: name.trim(), enforce: false },\n              { onSuccess: () => setName(\"\") },\n            );\n        }}\n      >\n        <input\n          type=\"text\"\n          value={name}\n          onChange={(e) => setName(e.target.value)}\n          placeholder={strings.domainList.placeholder}\n          className=\"w-full rounded-md border border-border bg-background px-3 py-1.5 text-sm outline-none placeholder:text-muted/60 focus:border-accent-foreground/40\"\n        />\n        <button\n          type=\"submit\"\n          disabled={mutation.isPending || !name.trim()}\n          className=\"shrink-0 rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-80 disabled:opacity-50\"\n        >\n          {mutation.isPending\n            ? strings.domainList.adding\n            : strings.domainList.add}\n        </button>\n      </form>\n      {takenName ? (\n        <div className=\"mt-2 rounded-md bg-peach px-3 py-2 text-xs text-peach-foreground\">\n          <p>\n            <strong>{takenName}</strong> {strings.domainList.claimWarning}\n          </p>\n          <button\n            type=\"button\"\n            disabled={mutation.isPending}\n            onClick={() =>\n              mutation.mutate(\n                { name: takenName, enforce: true },\n                { onSuccess: () => setName(\"\") },\n              )\n            }\n... [83 more lines]"
+    },
+    {
+      "path": "src/db/domains.ts",
+      "role": "keyword",
+      "head": "import \"server-only\";\nimport { and, asc, eq, inArray, lte, ne, sql } from \"drizzle-orm\";\nimport { encryptPrivateKey } from \"@/domain/crypto\";\nimport { env } from \"@/lib/env\";\nimport { ApiError } from \"@/lib/errors\";\nimport type { CheckLogEntry, PartialDomain } from \"@/shared/domain\";\nimport { db } from \"./client\";\nimport { domains } from \"./schema\";\n\n// // class CreateDomainError extends Schema.TaggedErrorClass<CreateDomainError>()(\n//   \"CreateDomainError\",\n//   {\n//     message: Schema.String,\n//   },\n// ) {}\n\n// type DomainInsert = Pick<\n//   typeof domains.$inferInsert,\n//   \"name\" | \"userId\" | \"publicKey\"\n// > & { privateKey: string };\n\nconst partialDomainTable = {\n  id: domains.id,\n  name: domains.name,\n  userId: domains.userId,\n  selector: domains.selector,\n  publicKey: domains.publicKey,\n  status: domains.status,\n  statusReason: domains.statusReason,\n  gracePeriodStartedAt: domains.gracePeriodStartedAt,\n  gracePeriodWarningSentAt: domains.gracePeriodWarningSentAt,\n  checkLog: domains.checkLog,\n  nextCheckAt: domains.nextCheckAt,\n  deadlineAt: domains.deadlineAt,\n  verifiedAt: domains.verifiedAt,\n  createdAt: domains.createdAt,\n  updatedAt: domains.updatedAt,\n};\n\nexport const getDomainsByUserId = async (\n  userId: string,\n): Promise<PartialDomain[]> => {\n  try {\n    const result = await db\n      .select(partialDomainTable)\n      .from(domains)\n      .where(eq(domains.userId, userId))\n      .execute();\n    return result;\n  } catch (error) {\n    throw new ApiError({\n      code: \"db/get_domains_by_user_id_failed\",\n      message: \"Failed to get domains by user id\",\n      cause: error,\n    });\n  }\n};\n\nexport const getDomainById = async (\n  id: string,\n... [212 more lines]"
+    },
+    {
+      "path": "src/hooks/domains.ts",
+      "role": "keyword",
+      "head": "import {\n  queryOptions,\n  useMutation,\n  useQuery,\n  useQueryClient,\n} from \"@tanstack/react-query\";\nimport { isResponseError } from \"up-fetch\";\nimport { api } from \"@/lib/api/client\";\nimport {\n  type CreateDomainInput,\n  DomainListResponseSchema,\n  DomainResponseSchema,\n} from \"@/shared/api\";\nimport type { PartialDomain } from \"@/shared/domain\";\nimport { useSession } from \"./session\";\n\nexport const isInGrace = (domain: PartialDomain) =>\n  domain.status === \"verified\" && domain.gracePeriodStartedAt !== null;\n\nconst domainsQueryOptions = queryOptions({\n  queryKey: [\"domains\"],\n  queryFn: () => api(\"/api/domains\", { schema: DomainListResponseSchema }),\n});\n\nexport const useDomains = () => {\n  const { data: session } = useSession();\n  return useQuery({ ...domainsQueryOptions, enabled: !!session });\n};\n\nconst domainQueryOptions = (id: string) =>\n  queryOptions({\n    queryKey: [\"domains\", id],\n    queryFn: () => api(`/api/domains/${id}`, { schema: DomainResponseSchema }),\n  });\n\nexport const useDomain = (id: string) =>\n  useQuery({\n    ...domainQueryOptions(id),\n    refetchInterval: (query) => {\n      const d = query.state.data?.data;\n      if (!d) return false;\n      return d.status === \"in_progress\" || isInGrace(d) ? 5000 : false;\n    },\n  });\n\nexport const useVerifyDomain = (id: string) => {\n  const queryClient = useQueryClient();\n  return useMutation({\n    mutationFn: () =>\n      api(`/api/domains/${id}/verify`, {\n        method: \"POST\",\n        schema: DomainResponseSchema,\n      }),\n    onSuccess: (fresh) =>\n      queryClient.setQueryData(domainQueryOptions(id).queryKey, fresh),\n  });\n};\n\nexport const useCreateDomain = () => {\n  const queryClient = useQueryClient();\n... [22 more lines]"
+    },
+    {
+      "path": "src/db/users.ts",
+      "role": "keyword",
+      "head": "import \"server-only\";\nimport { inArray } from \"drizzle-orm\";\nimport { ApiError } from \"@/lib/errors\";\nimport { db } from \"./client\";\nimport { users } from \"./schema\";\n\nexport const getUserEmails = async (\n  userIds: string[],\n): Promise<Map<string, string>> => {\n  if (userIds.length === 0) return new Map();\n  try {\n    const result = await db\n      .select({ id: users.id, email: users.email })\n      .from(users)\n      .where(inArray(users.id, userIds))\n      .execute();\n    return new Map(\n      result.flatMap((row) =>\n        row.email ? [[row.id, row.email] as const] : [],\n      ),\n    );\n  } catch (error) {\n    throw new ApiError({\n      code: \"db/get_user_emails_failed\",\n      message: \"Failed to get user emails\",\n      cause: error,\n    });\n  }\n};"
+    },
+    {
+      "path": "src/lib/env.ts",
+      "role": "keyword",
+      "head": "import \"server-only\";\nimport { z } from \"zod\";\n\nconst MINUTE_IN_MS = 1000 * 60;\nconst DAY_IN_MS = 1000 * 60 * 60 * 24;\nconst ms = z.coerce.number().int().positive();\n\nconst EnvSchema = z.object({\n  authSecret: z.string(),\n  authResendKey: z.string(),\n  databaseUrl: z.string(),\n  encryptionKey: z.string(),\n  cronSecret: z.string(),\n  nodeEnv: z.enum([\"development\", \"test\", \"production\"]).default(\"development\"),\n\n  // Verification timings (ms). Defaults match the shipped behavior.\n  pendingRecheckMs: ms.default(MINUTE_IN_MS),\n  successRecheckMs: ms.default(DAY_IN_MS),\n  gracePeriodMs: ms.default(DAY_IN_MS),\n  gracePeriodWarningMs: ms.default(60 * MINUTE_IN_MS),\n  verificationWindowMs: ms.default(2 * DAY_IN_MS),\n  notificationsFrom: z.string().default(\"Resend <notifications@jlort.com>\"),\n});\nexport const env = EnvSchema.parse({\n  authSecret: process.env.AUTH_SECRET,\n  authResendKey: process.env.AUTH_RESEND_KEY,\n  databaseUrl: process.env.DATABASE_URL,\n  encryptionKey: process.env.ENCRYPTION_KEY,\n  cronSecret: process.env.CRON_SECRET,\n  nodeEnv: process.env.NODE_ENV,\n  pendingRecheckMs: process.env.PENDING_RECHECK_MS,\n  successRecheckMs: process.env.SUCCESS_RECHECK_MS,\n  gracePeriodMs: process.env.GRACE_PERIOD_MS,\n  gracePeriodWarningMs: process.env.GRACE_PERIOD_WARNING_MS,\n  verificationWindowMs: process.env.VERIFICATION_WINDOW_MS,\n  notificationsFrom: process.env.NOTIFICATIONS_FROM,\n});"
+    },
+    {
+      "path": "src/domain/verification.ts",
+      "role": "keyword",
+      "head": "import \"server-only\";\nimport {\n  type DomainUpdate,\n  getVerifiedDomainsByName,\n  updateDomain,\n} from \"@/db/domains\";\nimport { env } from \"@/lib/env\";\nimport type { ApiError } from \"@/lib/errors\";\nimport type { CheckLogEntry, PartialDomain } from \"@/shared/domain\";\nimport type { RequiredBy } from \"@/shared/types\";\nimport type { CheckDkimResult } from \"./dkim\";\nimport * as Dkim from \"./dkim\";\nimport type { Notification } from \"./notifications\";\n\n// ponytail: unbounded jsonb growth otherwise; raise if the log needs history.\nconst CHECK_LOG_MAX_ENTRIES = 100;\n\nconst addMs = (date: Date, ms: number) => new Date(date.getTime() + ms);\nconst isPast = (date: Date, now: Date) => date.getTime() < now.getTime();\n\nconst failureReason = (\n  error: ApiError,\n): Extract<CheckLogEntry, { status: \"failed\" }>[\"reason\"] => {\n  if (error.isTagged(\"dkim/key_mismatch\")) return \"key_mismatch\";\n  if (error.isTagged(\"dkim/record_not_found\")) return \"record_not_found\";\n  if (error.isTagged(\"dkim/domain_not_found\")) return \"domain_not_found\";\n  return \"unexpected_error\";\n};\n\nexport type VerificationEvent =\n  | \"notifyVerificationSucceeded\"\n  | \"notifyVerificationFailed\"\n  | \"notifyGracePeriodExpired\"\n  | \"notifyGracePeriodWarning\"\n  | \"notifyGracePeriodStarted\"\n  | \"notifyDomainSuperseded\";\nexport type Transition = {\n  update: RequiredBy<DomainUpdate, \"checkLog\">;\n  events?: VerificationEvent[];\n};\n\n/** True when anything was logged for this domain more recently than throttleMs. */\nexport const isCheckThrottled = (\n  domain: PartialDomain,\n  now: Date,\n  throttleMs: number,\n): boolean => {\n  const lastActivityAt = domain.checkLog?.at(-1)?.checkedAt ?? 0;\n  return now.getTime() - lastActivityAt < throttleMs;\n};\n\nexport type VerifyAction = \"start\" | \"restart\" | \"rotate\" | \"check\";\n\n/**\n * What a manual verify request should do for a domain in its current state:\n * - `start`: begin the first verification (not_started)\n * - `restart`: verify again with the existing keys — the record may simply\n *   have arrived late or come back (failed: expired / grace_period_expired)\n * - `rotate`: generate new keys before restarting — the name was taken over\n *   by another account, so the old record must never validate again\n... [223 more lines]"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0010",
+  "repo_name": "chhuax/PrismTrace",
+  "anchor_sha": "00542dceea880eed167c402590979c28334aa356",
+  "tree_n": 231,
+  "code_path": "scripts/install-prismtrace.sh",
+  "task_text": "- [x] 3.2 新增 `scripts/install-prismtrace.sh`，支持默认 `/usr/local` 与 `--prefix` / `PREFIX`",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "scripts/install-prismtrace.sh",
+      "role": "cited",
+      "head": "#!/usr/bin/env bash\n\nset -euo pipefail\n\nusage() {\n  cat <<'USAGE'\nInstall PrismTrace.\n\nUsage:\n  install.sh [--prefix <dir>]\n\nEnvironment:\n  PREFIX  Installation prefix. Defaults to /usr/local.\n\nExamples:\n  ./install.sh\n  ./install.sh --prefix \"$HOME/.local\"\n  PREFIX=\"$HOME/.local\" ./install.sh\nUSAGE\n}\n\nprefix=\"${PREFIX:-/usr/local}\"\n\nwhile [[ $# -gt 0 ]]; do\n  case \"$1\" in\n    --prefix)\n      if [[ $# -lt 2 || \"$2\" == --* ]]; then\n        echo \"error: missing value after --prefix\" >&2\n        exit 2\n      fi\n      prefix=\"$2\"\n      shift 2\n      ;;\n    -h|--help)\n      usage\n      exit 0\n      ;;\n    *)\n      echo \"error: unknown argument: $1\" >&2\n      usage >&2\n      exit 2\n      ;;\n  esac\ndone\n\nscript_dir=\"$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" && pwd)\"\nsource_bin=\"$script_dir/bin/prismtrace\"\ntarget_dir=\"$prefix/bin\"\ntarget_bin=\"$target_dir/prismtrace\"\n\nif [[ ! -f \"$source_bin\" ]]; then\n  echo \"error: expected PrismTrace binary at $source_bin\" >&2\n  exit 1\nfi\n\nif [[ -e \"$target_dir\" ]]; then\n  if [[ ! -w \"$target_dir\" ]]; then\n    echo \"error: install destination is not writable: $target_dir\" >&2\n    echo 'hint: rerun with --prefix \"$HOME/.local\" or PREFIX=\"$HOME/.local\", or use sudo for a system-wide install.' >&2\n    exit 1\n... [20 more lines]"
+    }
+  ]
+}

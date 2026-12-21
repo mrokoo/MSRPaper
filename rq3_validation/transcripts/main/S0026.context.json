@@ -1,0 +1,27 @@
+{
+  "sample_id": "S0026",
+  "repo_name": "ckaznable/hi",
+  "anchor_sha": "0dc5a1aa797055f3bf51005107f3ab3ed71b66fc",
+  "tree_n": 207,
+  "code_path": "main.rs",
+  "task_text": "- [x] 1.1 Create a new binary crate under `bin/hi` with `main.rs` as system entrypoint.",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 2,
+  "candidate_paths": [
+    "package/hi-tui/src/main.rs",
+    "src/main.rs"
+  ],
+  "files": [
+    {
+      "path": "package/hi-tui/src/main.rs",
+      "role": "basename",
+      "head": "use anyhow::Result;\n\n#[tokio::main(worker_threads = 4)]\nasync fn main() -> Result<()> {\n    hi_tui::run_tui(None).await\n}"
+    },
+    {
+      "path": "src/main.rs",
+      "role": "basename",
+      "head": "use std::path::PathBuf;\n\nuse anyhow::Result;\nuse argh::FromArgs;\nuse tokio::signal::unix::{SignalKind, signal};\nuse tracing::{error, info};\n\n/// Terminal LLM chat tool\n#[derive(FromArgs, Debug, PartialEq)]\nstruct Cli {\n    /// path to config file (overrides default location)\n    #[argh(option, short = 'c')]\n    config: Option<PathBuf>,\n\n    #[argh(subcommand)]\n    command: Commands,\n}\n\n#[derive(FromArgs, Debug, PartialEq)]\n#[argh(subcommand)]\nenum Commands {\n    Init(InitCommand),\n    Tui(TuiCommand),\n    Remote(RemoteCommand),\n    Config(ConfigCommand),\n}\n\n/// Create a starter config template at the default config path\n#[derive(FromArgs, Debug, PartialEq)]\n#[argh(subcommand, name = \"init\")]\nstruct InitCommand {}\n\n/// Start interactive terminal chat UI\n#[derive(FromArgs, Debug, PartialEq)]\n#[argh(subcommand, name = \"tui\")]\nstruct TuiCommand {}\n\n/// Start Telegram bot long-polling mode\n#[derive(FromArgs, Debug, PartialEq)]\n#[argh(subcommand, name = \"remote\")]\nstruct RemoteCommand {}\n\n/// Config management commands\n#[derive(FromArgs, Debug, PartialEq)]\n#[argh(subcommand, name = \"config\")]\nstruct ConfigCommand {\n    #[argh(subcommand)]\n    subcommand: ConfigSubcommands,\n}\n\n#[derive(FromArgs, Debug, PartialEq)]\n#[argh(subcommand)]\nenum ConfigSubcommands {\n    Validate(ValidateCommand),\n}\n\n/// Validate config by sending a test message to the configured LLM provider\n#[derive(FromArgs, Debug, PartialEq)]\n#[argh(subcommand, name = \"validate\")]\nstruct ValidateCommand {}\n... [157 more lines]"
+    }
+  ]
+}

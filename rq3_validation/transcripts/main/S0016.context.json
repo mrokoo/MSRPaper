@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0016",
+  "repo_name": "TorinKS/WinKernelLite",
+  "anchor_sha": "e9a45f20778f264ee618e47e4da399608f168704",
+  "tree_n": 115,
+  "code_path": "src/File.c",
+  "task_text": "- [x] 3.1 Move `ZwCreateFile` implementation from `File.h` to new `src/File.c`. Replace inline definition in header with function prototype.",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "src/File.c",
+      "role": "cited",
+      "head": "/*\n * Copyright 2025 WinKernelLite Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *     http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */\n\n#include \"include/File.h\"\n\nNTSTATUS ZwCreateFile(\n    OUT PHANDLE FileHandle,\n    IN ACCESS_MASK DesiredAccess,\n    IN POBJECT_ATTRIBUTES ObjectAttributes,\n    OUT PIO_STATUS_BLOCK IoStatusBlock,\n    IN PLARGE_INTEGER AllocationSize OPTIONAL,\n    IN ULONG FileAttributes,\n    IN ULONG ShareAccess,\n    IN ULONG CreateDisposition,\n    IN ULONG CreateOptions,\n    IN PVOID EaBuffer OPTIONAL,\n    IN ULONG EaLength\n)\n{\n    DWORD dwCreationDisposition;\n\n    /* Validate parameters */\n    if (!FileHandle || !ObjectAttributes || !ObjectAttributes->ObjectName || !IoStatusBlock) {\n        return STATUS_INVALID_PARAMETER;\n    }\n\n    UNREFERENCED_PARAMETER(AllocationSize);\n    UNREFERENCED_PARAMETER(EaBuffer);\n    UNREFERENCED_PARAMETER(EaLength);\n\n    /* Convert NT CreateDisposition to Win32 CreateDisposition */\n    switch (CreateDisposition) {\n        case FILE_SUPERSEDE:\n        case FILE_OVERWRITE_IF:\n            dwCreationDisposition = CREATE_ALWAYS;\n            break;\n        case FILE_CREATE:\n            dwCreationDisposition = CREATE_NEW;\n            break;\n        case FILE_OPEN:\n            dwCreationDisposition = OPEN_EXISTING;\n            break;\n        case FILE_OPEN_IF:\n            dwCreationDisposition = OPEN_ALWAYS;\n            break;\n        case FILE_OVERWRITE:\n            dwCreationDisposition = TRUNCATE_EXISTING;\n... [33 more lines]"
+    }
+  ]
+}

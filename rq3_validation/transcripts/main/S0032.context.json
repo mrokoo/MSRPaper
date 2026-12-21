@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0032",
+  "repo_name": "cosmoosejs/cosmoose",
+  "anchor_sha": "0c82f0d78b9f5705d87ad76481f5f96ff87578fb",
+  "tree_n": 113,
+  "code_path": "packages/cosmoose/integration/spike.integration.spec.ts",
+  "task_text": "- [x] 3.1 Create `packages/cosmoose/integration/spike.integration.spec.ts` — test custom indexing policies, container replace, unique keys, TTL, and basic CRUD against the emulator",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "packages/cosmoose/integration/spike.integration.spec.ts",
+      "role": "cited",
+      "head": "import { CosmosClient, PartitionKeyKind } from '@azure/cosmos';\nimport { describe, it, expect, beforeAll, afterAll } from 'vitest';\n\nimport { cleanupDatabase, createConnectedCosmoose, uniqueDatabaseName } from './helpers.js';\nimport { Cosmoose } from '~/connection/cosmoose.js';\nimport { Schema } from '~/schema/schema.js';\nimport { Type } from '~/types/type.js';\n\ndescribe('Spike: Emulator Capability Verification', () => {\n  let cosmoose: Cosmoose;\n  const dbName = uniqueDatabaseName('spike');\n\n  beforeAll(async () => {\n    cosmoose = await createConnectedCosmoose(dbName);\n  });\n\n  afterAll(async () => {\n    await cleanupDatabase(cosmoose);\n  });\n\n  describe('Basic CRUD', () => {\n    it('should create and read a document', async () => {\n      const schema = new Schema({\n        name: { type: Type.STRING },\n        age: { type: Type.NUMBER },\n      }, {\n        container: { partitionKey: '/name' },\n      });\n\n      const model = cosmoose.model('SpikeUsers', schema);\n      await cosmoose.syncContainers();\n\n      const created = await model.create({ name: 'Alice', age: 30 });\n      expect(created.id).toBeDefined();\n      expect(created.name).toBe('Alice');\n      expect(created.age).toBe(30);\n\n      const found = await model.getById(created.id, { partitionKeyValue: 'Alice' });\n      expect(found).toBeDefined();\n      expect(found!.name).toBe('Alice');\n      expect(found!.age).toBe(30);\n    });\n  });\n\n  describe('Partition key', () => {\n    it('should create a container with a partition key', async () => {\n      const endpoint = process.env['COSMOS_ENDPOINT']!;\n      const key = process.env['COSMOS_KEY']!;\n      const client = new CosmosClient({ endpoint, key });\n\n      const db = client.database(dbName);\n      const { resource } = await db.container('SpikeUsers').read();\n\n      expect(resource).toBeDefined();\n      expect(resource!.partitionKey?.paths).toContain('/name');\n    });\n  });\n\n  describe('Unique keys', () => {\n    it('should create a container with unique keys', async () => {\n... [186 more lines]"
+    }
+  ]
+}

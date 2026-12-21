@@ -1,0 +1,44 @@
+{
+  "pilot": {
+    "n_recheckable": 30,
+    "n_excluded_unreachable": 9,
+    "ghost": {
+      "n": 15,
+      "published_resolved_empty": 15,
+      "exact_absent": 15,
+      "both_empty_and_absent": 15
+    },
+    "exists": {
+      "n": 15,
+      "resolved_equals_code_path": 13,
+      "resolved_other_path": 2,
+      "resolved_empty_but_exists1": 1,
+      "exact_present": 13,
+      "agree_when_resolved_equals": 13,
+      "agree_when_resolved_other": 2
+    },
+    "rule_reproduced_n": 30,
+    "rule_reproduced_share": 1.0
+  },
+  "main": {
+    "n_recheckable": 372,
+    "n_excluded_unreachable": 43,
+    "ghost": {
+      "n": 284,
+      "published_resolved_empty": 284,
+      "exact_absent": 284,
+      "both_empty_and_absent": 284
+    },
+    "exists": {
+      "n": 88,
+      "resolved_equals_code_path": 63,
+      "resolved_other_path": 25,
+      "resolved_empty_but_exists1": 7,
+      "exact_present": 63,
+      "agree_when_resolved_equals": 63,
+      "agree_when_resolved_other": 25
+    },
+    "rule_reproduced_n": 372,
+    "rule_reproduced_share": 1.0
+  }
+}

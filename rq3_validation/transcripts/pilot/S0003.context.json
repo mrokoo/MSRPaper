@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0003",
+  "repo_name": "Lynnes001/LoveEssay",
+  "anchor_sha": "5ef2ecb164834f5d9d158485b7e73b1813f1faa2",
+  "tree_n": 148,
+  "code_path": "backend/models/fact_check_report.py",
+  "task_text": "- [x] 2.1 新建 `backend/models/fact_check_report.py`，定义 `FactCheckReport` SQLAlchemy model",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "backend/models/fact_check_report.py",
+      "role": "cited",
+      "head": "from __future__ import annotations\n\nfrom datetime import datetime\nfrom typing import Optional\n\nfrom sqlalchemy import Boolean, DateTime, ForeignKey, Integer, func\nfrom sqlalchemy.orm import Mapped, mapped_column, relationship\n\nfrom db import Base\nfrom sqlalchemy import JSON\n\n\nclass FactCheckReport(Base):\n    __tablename__ = \"fact_check_reports\"\n\n    id: Mapped[int] = mapped_column(primary_key=True)\n    session_id: Mapped[int] = mapped_column(ForeignKey(\"sessions.id\", ondelete=\"CASCADE\"), nullable=False)\n    document_id: Mapped[Optional[int]] = mapped_column(ForeignKey(\"documents.id\", ondelete=\"SET NULL\"), nullable=True)\n    pass_: Mapped[bool] = mapped_column(\"pass_\", Boolean, nullable=False)\n    issues: Mapped[list] = mapped_column(JSON, nullable=False)\n    repair_attempt: Mapped[int] = mapped_column(Integer, nullable=False, default=0)\n    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)\n\n    session = relationship(\"WritingSession\", back_populates=\"fact_check_reports\")"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "sample_id": "S0026",
+  "repo_name": "colesullivan660/clearmeasure-bootcamp",
+  "anchor_sha": "6ebc483120dc5619d6cb716956a05254012a6abc",
+  "tree_n": 649,
+  "code_path": "McpServerFixture.cs",
+  "task_text": "- [x] 7.3 Create `McpServerFixture.cs` (`[SetUpFixture]`) that starts the MCP server via `StdioClientTransport` and creates an `McpClient` with cached tool list",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": []
+}

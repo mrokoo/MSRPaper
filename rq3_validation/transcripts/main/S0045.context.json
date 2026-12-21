@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0045",
+  "repo_name": "erikvanzijst/caelus",
+  "anchor_sha": "7972a91531843f4baad2aeddbaba41f507385526",
+  "tree_n": 413,
+  "code_path": "api/tests/test_cli.py",
+  "task_text": "- [x] 5.3 In `api/tests/test_cli.py`: update CLI flag from `--default-values-json` to `--system-values-json` and rename assertion field",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "api/tests/test_cli.py",
+      "role": "cited",
+      "head": "from __future__ import annotations\n\nimport json\nfrom typing import Any\n\nimport yaml\nfrom PIL import Image\n\nfrom app.db import session_scope\nfrom app.models import DeploymentORM, DeploymentReconcileJobORM\nfrom app.services.jobs import JobService\nfrom app.services import templates as template_service, reconcile as reconcile_service\nfrom sqlmodel import select\n\n\ndef _stdout(result) -> str:\n    return getattr(result, \"stdout\", result.output)\n\n\ndef _stderr(result) -> str:\n    return getattr(result, \"stderr\", result.output)\n\n\ndef _parse_yaml_stdout(result) -> Any:\n    return yaml.safe_load(_stdout(result))\n\n\ndef _seed_deployment_via_services() -> tuple[int, int]:\n    from app.db import session_scope\n    from app.models import UserCreate, ProductCreate, ProductTemplateVersionCreate, DeploymentCreate\n    from app.services import (\n        users as user_service,\n        products as product_service,\n        templates as template_service,\n        deployments as deployment_service,\n    )\n\n    with session_scope() as session:\n        user = user_service.create_user(session, UserCreate(email=\"getdep@example.com\"))\n        product = product_service.create_product(\n            session, payload=ProductCreate(name=\"dep-product\", description=\"dep desc\")\n        )\n        template = template_service.create_template(\n            session,\n            ProductTemplateVersionCreate(\n                product_id=product.id,\n                chart_ref=\"oci://example/chart\",\n                chart_version=\"1.0.0\",\n                values_schema_json={\n                    \"type\": \"object\",\n                    \"properties\": {\"domain\": {\"type\": \"string\", \"title\": \"hostname\"}},\n                },\n            ),\n        )\n        deployment = deployment_service.create_deployment(\n            session,\n            payload=DeploymentCreate(\n                user_id=user.id,\n                desired_template_id=template.id,\n                user_values_json={\"domain\": \"dep.example.com\"},\n... [932 more lines]"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0051",
+  "repo_name": "esroyo/web-cache-api-persistence",
+  "anchor_sha": "8c2852a4a6a6ce38f28989e0147668a3e3d13407",
+  "tree_n": 69,
+  "code_path": "src/core/utils.ts",
+  "task_text": "- [x] 1.1 Create `src/core/utils.ts` with `freshnessLifetimeMs(response, now?)`",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "src/core/utils.ts",
+      "role": "cited",
+      "head": "import type { CacheHeaderNormalizer } from \"./types.ts\";\n\nexport function freshnessLifetimeMs(response: Response, now?: number): number {\n  now = now ?? Date.now();\n  const cacheControl = response.headers.get(\"cache-control\");\n  const cacheControlParts = cacheControl?.split(\",\");\n  if (cacheControl && cacheControlParts) {\n    const includesMaxAge = cacheControl.includes(\"max-age\");\n    const includesSharedMaxAge = cacheControl.includes(\"s-maxage\");\n    const priorityFieldName = includesSharedMaxAge ? \"s-maxage\" : \"max-age\";\n    if (includesMaxAge || includesSharedMaxAge) {\n      for (const fieldValue of cacheControlParts) {\n        const [field, value] = fieldValue.trim().split(\"=\");\n        if (field === priorityFieldName) {\n          const dateValue = response.headers.get(\"date\");\n          const ageValue = Number(response.headers.get(\"age\")) || 0;\n          const dateTime = dateValue ? new Date(dateValue).getTime() : now;\n          const correctedReceivedAge = Math.max(\n            (now - dateTime) / 1000,\n            ageValue,\n          );\n          const msLeft = Math.max(\n            (+value - correctedReceivedAge) * 1000,\n            0,\n          );\n          return Math.round(msLeft);\n        }\n      }\n    }\n  }\n  const expireDate = response.headers.get(\"expires\");\n  if (expireDate) {\n    const expireEpochMs = new Date(expireDate).getTime();\n    const msLeft = Math.max(expireEpochMs - now, 0);\n    return Math.round(msLeft);\n  }\n  return 0;\n}\n\nexport function isFreshResponse(response: Response, now?: number): boolean {\n  return freshnessLifetimeMs(response, now) > 0;\n}\n\nexport function isStaleResponse(response: Response, now?: number): boolean {\n  return freshnessLifetimeMs(response, now) <= 0;\n}\n\nexport function requestMatches(\n  query: Request,\n  cached: Request,\n  response?: Response | null,\n  options?: CacheQueryOptions & { ignoreRetention?: boolean },\n  normalizer?: CacheHeaderNormalizer,\n): boolean {\n  const normalize = normalizer ??\n    ((_name: string, value: string | null) => value);\n\n  if (!options?.ignoreMethod && cached.method !== \"GET\") {\n    return false;\n  }\n... [33 more lines]"
+    }
+  ]
+}

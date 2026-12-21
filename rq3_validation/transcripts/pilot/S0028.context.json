@@ -1,0 +1,13 @@
+{
+  "sample_id": "S0028",
+  "repo_name": "amolenk/Admitto",
+  "anchor_sha": "7ef8dfeecf3b68673dfc42f1835c623bed33abce",
+  "tree_n": 1992,
+  "code_path": "Domain/Entities/CancellationPolicy.cs",
+  "task_text": "- [x] 1.5 Add `CancellationPolicy` aggregate (`Domain/Entities/CancellationPolicy.cs`) with `LateCancellationCutoff : DateTimeOffset?` and `Classify(now)` helper.",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": []
+}

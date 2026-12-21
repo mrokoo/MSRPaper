@@ -1,0 +1,13 @@
+{
+  "sample_id": "S0021",
+  "repo_name": "Jonatan1014/gestion-entrevistas",
+  "anchor_sha": "ca8a35595f396b425ace2f3a9a6bfcff8044516b",
+  "tree_n": 262,
+  "code_path": "ReportFilters.vue",
+  "task_text": "- [x] 7.4 Create `reports/Index.vue` (Tabs: Comparison, Pipeline, Averages, Interviews); `ReportFilters.vue`",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": []
+}

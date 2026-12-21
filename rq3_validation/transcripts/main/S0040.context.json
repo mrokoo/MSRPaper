@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0040",
+  "repo_name": "dtg01100/vacation_calendar_updater",
+  "anchor_sha": "39e1f9bb5ec7da6a2377dd0ee200e58f70ec9ae7",
+  "tree_n": 102,
+  "code_path": "tests/fixtures/__init__.py",
+  "task_text": "- [x] 1.2.2 Create `tests/fixtures/__init__.py`",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "tests/fixtures/__init__.py",
+      "role": "cited",
+      "head": "\"\"\"Fixtures package for Vacation Calendar Updater tests.\"\"\"\n\nfrom .mock_api import *\nfrom .sample_data import *"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0021",
+  "repo_name": "Wizarck/ai-playbook",
+  "anchor_sha": "b4da949e5f1e7c98a14d51e12385d4e81e625614",
+  "tree_n": 1674,
+  "code_path": "scripts/bootstrap.py",
+  "task_text": "- [x] 3.1 In `scripts/bootstrap.py` `copy_templates` (first-run only; `--update`",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "scripts/bootstrap.py",
+      "role": "cited",
+      "head": "\"\"\"Bootstrap a new consumer project with the ai-playbook submodule + templates.\n\nPopulated in T22e. Supersedes the T14a stub that merely printed args.\n\nResponsibilities (per docs/concepts/migration-guide.md + templates/new-project/):\n\n1. Resolve target directory (--path or <cwd>/<project-name>). Create if absent;\n   error if a non-directory collision exists.\n2. Resolve owner email (--owner > $GIT_AUTHOR_EMAIL > `git config user.email` >\n   fallback sentinel matching schema_validate._guess_owner_email).\n3. Add the playbook as a git submodule at .ai-playbook/ pinned to --playbook-pin.\n   Offline fallback: --playbook-path <local> plus --force-with-reason skips\n   GitHub and copies from a local clone.\n4. Copy templates/new-project/ into the target with placeholder substitution:\n      {{TODAY}} → today ISO date\n      {{PROJECT_NAME}} → slug\n      {{OWNER_EMAIL}} → resolved owner\n      {{PLAYBOOK_PIN}} → the tag from --playbook-pin (DEFAULT_PIN, read\n                        lazily from the playbook's VERSION file)\n   Other placeholders ({{ACTIVE_OPENSPEC_CHANGE_OR_NONE}}, …) are left verbatim\n   so the dev fills them.\n5. Best-effort `pre-commit install`; warn if pre-commit is absent.\n6. Run `python -m scripts.doctor` with CWD=project dir; print summary.\n7. Run `python -m scripts.discover_projects --add <project-dir>`.\n8. If --personal, inject `personal: true` into AGENTS.md frontmatter.\n9. Print a \"next steps\" block.\n\nExit codes\n----------\n    0  success (or break-glass override applied)\n    1  template / filesystem error\n    2  missing prerequisites (git unavailable, playbook URL unreachable\n       without --playbook-path + --force-with-reason)\n    3  reserved for `OVERRIDE: none` refusal paths (not used by this script\n       but honoured via the shared break-glass helper)\n\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport json\nimport os\nimport re\nimport shutil\nimport subprocess\nimport sys\nimport tempfile\nfrom dataclasses import dataclass\nfrom datetime import date\nfrom pathlib import Path\nfrom typing import Any\n\n# Force UTF-8 stdio — sigils in output.\nfor _stream in (sys.stdout, sys.stderr):\n    try:\n        _stream.reconfigure(encoding=\"utf-8\")  # type: ignore[union-attr]\n    except (AttributeError, OSError):\n        pass\n\n# Make sibling-script imports work whether invoked via `-m scripts.bootstrap`\n# or by direct path (`python .ai-playbook/scripts/bootstrap.py …`).\n... [1007 more lines]"
+    }
+  ]
+}

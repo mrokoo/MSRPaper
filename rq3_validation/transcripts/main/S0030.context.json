@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0030",
+  "repo_name": "cosmoosejs/cosmoose",
+  "anchor_sha": "a2f01a16bd3ff852f049b64609225fbe76697fd0",
+  "tree_n": 177,
+  "code_path": "docs/components/version-selector.tsx",
+  "task_text": "- [x] 4.1 Create `docs/components/version-selector.tsx` — a client-side dropdown that reads versions from config, shows the current version, and navigates to the equivalent page in the selected version",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "docs/components/version-selector.tsx",
+      "role": "cited",
+      "head": "'use client';\n\nimport { usePathname, useRouter } from 'next/navigation';\n\ninterface VersionSelectorProps {\n  current: string;\n  versions: string[];\n  latest: string;\n}\n\nexport function VersionSelector({ current, versions, latest }: VersionSelectorProps) {\n  const router = useRouter();\n  const pathname = usePathname();\n\n  if (versions.length <= 1) return null;\n\n  const isLatest = current === latest;\n\n  function handleChange(e: React.ChangeEvent<HTMLSelectElement>) {\n    const selected = e.target.value;\n    const selectedIsLatest = selected === latest;\n\n    // Extract the slug from the current path\n    let slug: string;\n    if (isLatest) {\n      // Current URL: /docs/guide/schema → slug = guide/schema\n      slug = pathname.replace(/^\\/docs\\/?/, '');\n    } else {\n      // Current URL: /docs/v0.1/guide/schema → slug = guide/schema\n      slug = pathname.replace(new RegExp(`^/docs/${current}/?`), '');\n    }\n\n    // Build target URL\n    const targetPath = selectedIsLatest\n      ? `/docs/${slug}`\n      : `/docs/${selected}/${slug}`;\n\n    router.push(targetPath);\n  }\n\n  return (\n    <select\n      value={current}\n      onChange={handleChange}\n      className=\"w-full rounded-md border border-fd-border bg-fd-background px-3 py-1.5 text-sm text-fd-foreground\"\n    >\n      {versions.map((v) => (\n        <option key={v} value={v}>\n          {v === latest ? `Latest (${v})` : v}\n        </option>\n      ))}\n    </select>\n  );\n}"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0002",
+  "repo_name": "Lynnes001/LoveEssay",
+  "anchor_sha": "5ef2ecb164834f5d9d158485b7e73b1813f1faa2",
+  "tree_n": 148,
+  "code_path": "backend/api/generate.py",
+  "task_text": "- [x] 6.1 在 `backend/api/generate.py` 新增 `POST /api/generate/outline` 路由，触发 OutlinePipeline，SSE 推流",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "backend/api/generate.py",
+      "role": "cited",
+      "head": "from __future__ import annotations\n\nimport asyncio\nimport json\n\nfrom fastapi import APIRouter, Depends, HTTPException, Request\nfrom fastapi.responses import StreamingResponse\nfrom sqlalchemy import select\nfrom sqlalchemy.orm import Session\n\nfrom db import get_db\nfrom models.document import Document\nfrom models.fact_check_report import FactCheckReport\nfrom models.outline import Outline\nfrom models.session import WritingSession\nfrom models.task import GenerationTask\nfrom schemas.generation import GenerateRequest, GenerateResponse\nfrom services.event_store import EventStore\nfrom services.session_reset import reset_from\nfrom tasks.fact_check_generation import enqueue_fact_check_task, enqueue_repair_task\nfrom tasks.outline_generation import enqueue_draft_task, enqueue_finetune_task, enqueue_outline_task\n\nrouter = APIRouter(prefix=\"/api\", tags=[\"generation\"])\n\n_COMPLETABLE_STATUSES = {\"finetuned_ready\", \"fact_check_done\", \"repaired\"}\n\n\n# ---------------------------------------------------------------------------\n# Phase 1: Outline (extraction + outline_draft)\n# ---------------------------------------------------------------------------\n\n@router.post(\"/generate/outline\", response_model=GenerateResponse, status_code=202)\ndef create_outline_task(payload: GenerateRequest, db: Session = Depends(get_db)) -> GenerateResponse:\n    \"\"\"Start or restart Phase 1. Creates a new session or resets an existing one.\"\"\"\n    session = WritingSession(\n        name=payload.name,\n        prompt_payload_json=payload.model_dump(),\n        workflow_status=\"start\",\n    )\n    db.add(session)\n    db.commit()\n    db.refresh(session)\n\n    task = GenerationTask(session_id=session.id, status=\"pending\", phase=\"outline\")\n    db.add(task)\n    db.commit()\n    db.refresh(task)\n\n    enqueue_outline_task(task.id)\n    return GenerateResponse(task_id=task.id, session_id=session.id)\n\n\n@router.post(\"/generate/outline/{session_id}/regenerate\", response_model=GenerateResponse, status_code=202)\ndef regenerate_outline_task(session_id: int, payload: GenerateRequest, db: Session = Depends(get_db)) -> GenerateResponse:\n    \"\"\"Regenerate outline for an existing session (truncates all downstream artifacts).\"\"\"\n    session = _require_session(session_id, db)\n    reset_from(db, session, \"outline\")\n\n    # Update input payload in case the user edited it\n    session.prompt_payload_json = payload.model_dump()\n... [210 more lines]"
+    }
+  ]
+}

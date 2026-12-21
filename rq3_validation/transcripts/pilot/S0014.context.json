@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0014",
+  "repo_name": "drosales10/OpenSpec",
+  "anchor_sha": "7ced2a87916e7dd95d378d22f2356fb1321086fe",
+  "tree_n": 153,
+  "code_path": "src/core/schemas/change.schema.ts",
+  "task_text": "- [x] 1.4 Create src/core/schemas/change.schema.ts with DeltaSchema and ChangeSchema",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "src/core/schemas/change.schema.ts",
+      "role": "cited",
+      "head": "import { z } from 'zod';\nimport { RequirementSchema } from './base.schema.js';\nimport { \n  MIN_WHY_SECTION_LENGTH,\n  MAX_WHY_SECTION_LENGTH,\n  MAX_DELTAS_PER_CHANGE,\n  VALIDATION_MESSAGES \n} from '../validation/constants.js';\n\nexport const DeltaOperationType = z.enum(['ADDED', 'MODIFIED', 'REMOVED', 'RENAMED']);\n\nexport const DeltaSchema = z.object({\n  spec: z.string().min(1, VALIDATION_MESSAGES.DELTA_SPEC_EMPTY),\n  operation: DeltaOperationType,\n  description: z.string().min(1, VALIDATION_MESSAGES.DELTA_DESCRIPTION_EMPTY),\n  requirement: RequirementSchema.optional(),\n  requirements: z.array(RequirementSchema).optional(),\n  rename: z.object({\n    from: z.string(),\n    to: z.string(),\n  }).optional(),\n});\n\nexport const ChangeSchema = z.object({\n  name: z.string().min(1, VALIDATION_MESSAGES.CHANGE_NAME_EMPTY),\n  why: z.string()\n    .min(MIN_WHY_SECTION_LENGTH, VALIDATION_MESSAGES.CHANGE_WHY_TOO_SHORT)\n    .max(MAX_WHY_SECTION_LENGTH, VALIDATION_MESSAGES.CHANGE_WHY_TOO_LONG),\n  whatChanges: z.string().min(1, VALIDATION_MESSAGES.CHANGE_WHAT_EMPTY),\n  deltas: z.array(DeltaSchema)\n    .min(1, VALIDATION_MESSAGES.CHANGE_NO_DELTAS)\n    .max(MAX_DELTAS_PER_CHANGE, VALIDATION_MESSAGES.CHANGE_TOO_MANY_DELTAS),\n  metadata: z.object({\n    version: z.string().default('1.0.0'),\n    format: z.literal('openspec-change'),\n    sourcePath: z.string().optional(),\n  }).optional(),\n});\n\nexport type DeltaOperation = z.infer<typeof DeltaOperationType>;\nexport type Delta = z.infer<typeof DeltaSchema>;\nexport type Change = z.infer<typeof ChangeSchema>;"
+    }
+  ]
+}

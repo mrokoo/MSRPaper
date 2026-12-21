@@ -1,0 +1,13 @@
+{
+  "sample_id": "S0029",
+  "repo_name": "amolenk/Admitto",
+  "anchor_sha": "7ef8dfeecf3b68673dfc42f1835c623bed33abce",
+  "tree_n": 1992,
+  "code_path": "TicketTypeAddedModuleEvent.cs",
+  "task_text": "- [x] 3.3 Delete `TicketTypeAddedModuleEvent.cs` from `Admitto.Module.Organization.Contracts/`",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": []
+}

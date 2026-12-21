@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0023",
+  "repo_name": "alibaba/druid",
+  "anchor_sha": "608b12b2a6497b5f467f59d6fea6dedb2811f1b1",
+  "tree_n": 6584,
+  "code_path": "core/src/main/java/com/alibaba/druid/sql/parser/SQLStatementParser.java",
+  "task_text": "- [x] 1.1 Identify giant methods in `core/src/main/java/com/alibaba/druid/sql/parser/SQLStatementParser.java` and define phase-1 split scope",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "core/src/main/java/com/alibaba/druid/sql/parser/SQLStatementParser.java",
+      "role": "cited",
+      "head": "/*\n * Copyright 1999-2017 Alibaba Group Holding Ltd.\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */\npackage com.alibaba.druid.sql.parser;\n\nimport com.alibaba.druid.DbType;\nimport com.alibaba.druid.sql.ast.*;\nimport com.alibaba.druid.sql.ast.SQLParameter.ParameterType;\nimport com.alibaba.druid.sql.ast.expr.*;\nimport com.alibaba.druid.sql.ast.statement.*;\nimport com.alibaba.druid.sql.ast.statement.SQLCreateTriggerStatement.TriggerType;\nimport com.alibaba.druid.sql.dialect.hive.ast.HiveInsert;\nimport com.alibaba.druid.sql.dialect.hive.ast.HiveInsertStatement;\nimport com.alibaba.druid.sql.dialect.hive.ast.HiveMultiInsertStatement;\nimport com.alibaba.druid.sql.dialect.hive.stmt.HiveCreateFunctionStatement;\nimport com.alibaba.druid.sql.dialect.hive.stmt.HiveMsckRepairStatement;\nimport com.alibaba.druid.sql.dialect.mysql.ast.FullTextType;\nimport com.alibaba.druid.sql.dialect.mysql.ast.statement.*;\nimport com.alibaba.druid.sql.dialect.mysql.parser.MySqlExprParser;\nimport com.alibaba.druid.sql.dialect.oracle.parser.OracleExprParser;\nimport com.alibaba.druid.sql.repository.SchemaRepository;\nimport com.alibaba.druid.util.FnvHash;\nimport com.alibaba.druid.util.FnvHash.Constants;\nimport com.alibaba.druid.util.MySqlUtils;\nimport com.alibaba.druid.util.StringUtils;\n\nimport java.math.BigDecimal;\nimport java.sql.SQLException;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.TimeZone;\nimport java.util.UUID;\n\nimport static com.alibaba.druid.sql.parser.DialectFeature.ParserFeature.*;\nimport static com.alibaba.druid.sql.parser.Token.*;\n\npublic class SQLStatementParser extends SQLParser {\n    protected SchemaRepository repository;\n    protected SQLExprParser exprParser;\n    protected boolean parseCompleteValues = true;\n    protected int parseValuesSize = 3;\n    protected SQLSelectListCache selectListCache;\n    protected InsertColumnsCache insertColumnsCache;\n\n    protected java.sql.Timestamp now;\n    protected java.sql.Date currentDate;\n\n    protected Token expectedNextToken;\n... [7903 more lines]"
+    }
+  ]
+}

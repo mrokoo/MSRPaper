@@ -1,0 +1,38 @@
+﻿sample_id,part,final_code,ai_verdict,ai_note
+S0001,exists,E1,implemented_here,原路径存在且 871B（>=800B 规则）
+S0002,exists,E1,implemented_here,原路径存在且 10678B（>=800B 规则）
+S0003,exists,E1,implemented_here,原路径存在且 1049B（>=800B 规则）
+S0004,exists,E1,implemented_here,原路径存在且 1112B（>=800B 规则）
+S0005,exists,E1,implemented_here,原路径存在且 5836B（>=800B 规则）
+S0007,exists,E1,implemented_here,原路径存在且 13397B（>=800B 规则）
+S0008,exists,E1,implemented_here,原路径存在且 14385B（>=800B 规则）
+S0009,exists,E1,implemented_here,原路径存在且 15222B（>=800B 规则）
+S0010,exists,E1,implemented_here,原路径存在且 1821B（>=800B 规则）
+S0012,exists,E1,implemented_here,原路径存在且 4961B（>=800B 规则）
+S0013,exists,E1,implemented_here,原路径存在且 12493B（>=800B 规则）
+S0014,exists,E1,implemented_here,原路径存在且 1551B（>=800B 规则）
+S0015,exists,E1,implemented_here,原路径存在且 4659B（>=800B 规则）
+S0016,exists,G7,unverifiable,仓库/锚点不可达
+S0017,exists,G7,unverifiable,仓库/锚点不可达
+S0018,exists,G7,unverifiable,仓库/锚点不可达
+S0019,exists,G7,unverifiable,仓库/锚点不可达
+S0020,exists,G7,unverifiable,仓库/锚点不可达
+S0021,ghost,G1,not_found,全树无同名、无关键词命中
+S0022,ghost,G1,not_found,全树无同名、无关键词命中
+S0023,ghost,G1,not_found,全树无同名、无关键词命中
+S0024,ghost,G5,not_a_path,通配未命中任何文件
+S0025,ghost,G1,not_found,全树无同名、无关键词命中
+S0026,ghost,G1,not_found,全树无同名、无关键词命中
+S0027,ghost,G8,deletion_task,任务本身要求删除/重命名该路径
+S0028,ghost,G1,not_found,全树无同名、无关键词命中
+S0029,ghost,G8,deletion_task,任务本身要求删除/重命名该路径
+S0030,ghost,G8,deletion_task,任务本身要求删除/重命名该路径
+S0031,ghost,G9,glob_expands,通配展开命中 3 个真实文件
+S0032,ghost,G7,unverifiable,仓库/锚点不可达
+S0033,ghost,G7,unverifiable,仓库/锚点不可达
+S0034,ghost,G7,unverifiable,仓库/锚点不可达
+S0035,ghost,G7,unverifiable,仓库/锚点不可达
+S0036,ghost,G1,not_found,全树无同名、无关键词命中
+S0037,ghost,G1,not_found,全树无同名、无关键词命中
+S0038,ghost,G1,not_found,全树无同名、无关键词命中
+S0039,ghost,G1,not_found,全树无同名、无关键词命中

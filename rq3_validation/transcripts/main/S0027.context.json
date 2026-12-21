@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0027",
+  "repo_name": "ckaznable/hi",
+  "anchor_sha": "0dc5a1aa797055f3bf51005107f3ab3ed71b66fc",
+  "tree_n": 207,
+  "code_path": "package/hi-history/src/history.rs",
+  "task_text": "- [x] 2.1 Extend `package/hi-history/src/history.rs` with API to apply summary-based compaction while preserving recent turns",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "package/hi-history/src/history.rs",
+      "role": "cited",
+      "head": "use anyhow::{Context, Result};\nuse rig::completion::message::Message;\nuse serde::{Deserialize, Serialize};\nuse std::io::{Read, Write};\nuse std::path::PathBuf;\n\nuse shared::config::MemoryConfig;\nuse shared::memory::evaluate_reclamation;\n\n#[derive(Debug, Clone, Serialize, Deserialize)]\npub struct ChatMessage {\n    pub role: String,\n    pub content: String,\n}\n\nimpl ChatMessage {\n    pub fn user(content: impl Into<String>) -> Self {\n        Self {\n            role: \"user\".to_string(),\n            content: content.into(),\n        }\n    }\n\n    pub fn assistant(content: impl Into<String>) -> Self {\n        Self {\n            role: \"assistant\".to_string(),\n            content: content.into(),\n        }\n    }\n\n    pub fn system(content: impl Into<String>) -> Self {\n        Self {\n            role: \"system\".to_string(),\n            content: content.into(),\n        }\n    }\n\n    pub fn to_rig_message(&self) -> Message {\n        match self.role.as_str() {\n            \"user\" | \"system\" => Message::user(&self.content),\n            \"assistant\" => Message::assistant(&self.content),\n            _ => Message::user(&self.content),\n        }\n    }\n}\n\npub struct ChatHistory {\n    messages: Vec<ChatMessage>,\n    history_path: PathBuf,\n    memory_config: MemoryConfig,\n}\n\nimpl ChatHistory {\n    pub fn load(data_dir: &std::path::Path) -> Result<Self> {\n        let history_path = data_dir.join(\"history.json.lz4\");\n        let messages = if history_path.exists() {\n            let compressed =\n                std::fs::read(&history_path).with_context(|| \"Failed to read history file\")?;\n            let mut decoder = lz4_flex::frame::FrameDecoder::new(&compressed[..]);\n            let mut json_bytes = Vec::new();\n... [350 more lines]"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "sample_id": "S0081",
+  "repo_name": "rnett/gradle-mcp",
+  "anchor_sha": "664dd572b437b5524d07280942f1f7dc666680c9",
+  "tree_n": 272,
+  "code_path": "GradleBuildLookupTools.kt",
+  "task_text": "- [x] 2.2 Update `inspect_build` tool description in `GradleBuildLookupTools.kt`",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 1,
+  "candidate_paths": [
+    "src/main/kotlin/dev/rnett/gradle/mcp/tools/GradleBuildLookupTools.kt"
+  ],
+  "files": [
+    {
+      "path": "src/main/kotlin/dev/rnett/gradle/mcp/tools/GradleBuildLookupTools.kt",
+      "role": "basename",
+      "head": "package dev.rnett.gradle.mcp.tools\n\nimport dev.rnett.gradle.mcp.gradle.BuildId\nimport dev.rnett.gradle.mcp.gradle.BuildManager\nimport dev.rnett.gradle.mcp.gradle.ProblemId\nimport dev.rnett.gradle.mcp.gradle.build.Build\nimport dev.rnett.gradle.mcp.gradle.build.BuildOutcome\nimport dev.rnett.gradle.mcp.gradle.build.FailureId\nimport dev.rnett.gradle.mcp.gradle.build.FinishedBuild\nimport dev.rnett.gradle.mcp.gradle.build.RunningBuild\nimport dev.rnett.gradle.mcp.gradle.build.TaskOutcome\nimport dev.rnett.gradle.mcp.gradle.build.TestOutcome\nimport dev.rnett.gradle.mcp.gradle.build.failuresIfFailed\nimport dev.rnett.gradle.mcp.mcp.McpServerComponent\nimport io.github.smiley4.schemakenerator.core.annotations.Description\nimport kotlinx.coroutines.async\nimport kotlinx.coroutines.cancelChildren\nimport kotlinx.coroutines.coroutineScope\nimport kotlinx.coroutines.flow.firstOrNull\nimport kotlinx.coroutines.selects.onTimeout\nimport kotlinx.coroutines.selects.select\nimport kotlinx.coroutines.withTimeoutOrNull\nimport kotlinx.serialization.Serializable\nimport kotlin.io.path.absolutePathString\nimport kotlin.time.Clock\nimport kotlin.time.Duration.Companion.seconds\nimport kotlin.time.ExperimentalTime\nimport kotlin.uuid.ExperimentalUuidApi\n\nclass GradleBuildLookupTools(val buildResults: BuildManager) : McpServerComponent(\"Lookup Tools\", \"Tools for looking up detailed information about past Gradle builds ran by this MCP server.\") {\n\n    @Serializable\n    enum class LookupMode {\n        @Description(\"Return a summary list of items. Ideal for high-level overviews.\")\n        summary,\n\n        @Description(\"Return authoritative, exhaustive information about a specific item. This is the professionally recommended way to get full test failures, stack traces, and console logs.\")\n        details\n    }\n\n    @Serializable\n    data class InspectBuildArgs(\n        @Description(\"The managed BuildId to inspect authoritatively. If omitted, returns the high-level build dashboard showing active and recently completed builds.\")\n        val buildId: BuildId? = null,\n\n        @Description(\"Applying a surgical lookup mode: 'summary' (default) or 'details'. Use 'details' for exhaustive, deep-dive information.\")\n        val mode: LookupMode = LookupMode.summary,\n\n        @Description(\"Maximum seconds to wait for an active build to reach a state or finish authoritatively. Use this for managed progress monitoring.\")\n        val wait: Double? = null,\n        @Description(\"Regex pattern to wait for in the build logs authoritatively. Ideal for detecting when a server has started or a specific event has occurred.\")\n        val waitFor: String? = null,\n        @Description(\"Task path to wait for completion authoritatively. The most surgical way to monitor specific task progress.\")\n        val waitForTask: String? = null,\n        @Description(\"Setting to true only looks for matches emitted after this call. Only applies if 'wait' and ('waitFor' or 'waitForTask') are provided.\")\n        val afterCall: Boolean = false,\n\n        val pagination: PaginationInput = PaginationInput.DEFAULT_ITEMS,\n\n        @Description(\"Filter task results. In 'summary' mode, a prefix of the task path. In 'details' mode, the full path of the task. Specify this to get task details.\")\n... [409 more lines]"
+    }
+  ]
+}

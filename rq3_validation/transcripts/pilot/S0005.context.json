@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0005",
+  "repo_name": "Lynnes001/LoveEssay",
+  "anchor_sha": "5ef2ecb164834f5d9d158485b7e73b1813f1faa2",
+  "tree_n": 148,
+  "code_path": "frontend/student.html",
+  "task_text": "- [x] 8.1 新建 `frontend/student.html`，展示学生列表（name、email）",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "frontend/student.html",
+      "role": "cited",
+      "head": "<!doctype html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>AdmissionCraft — Students</title>\n    <link rel=\"stylesheet\" href=\"/css/base.css\" />\n    <style>\n      .page-shell {\n        width: min(960px, calc(100% - 32px));\n        margin: 32px auto;\n      }\n      .page-header {\n        display: flex;\n        align-items: center;\n        justify-content: space-between;\n        margin-bottom: 24px;\n        gap: 16px;\n      }\n      .page-header h1 { margin: 0; font-size: 1.5rem; }\n      .page-header .eyebrow { margin: 0 0 4px; }\n      .btn-primary {\n        background: var(--accent);\n        color: #fff;\n        border: none;\n        border-radius: 6px;\n        padding: 8px 16px;\n        cursor: pointer;\n        font-weight: 500;\n        font-size: 0.9rem;\n      }\n      .btn-primary:hover { opacity: 0.9; }\n      .btn-secondary {\n        background: var(--panel);\n        color: var(--ink);\n        border: 1px solid var(--line);\n        border-radius: 6px;\n        padding: 8px 16px;\n        cursor: pointer;\n        font-size: 0.9rem;\n      }\n      .btn-secondary:hover { background: var(--panel-subtle); }\n      .student-list { list-style: none; padding: 0; margin: 0; }\n      .student-item {\n        display: flex;\n        align-items: center;\n        justify-content: space-between;\n        padding: 14px 18px;\n        border: 1px solid var(--line);\n        border-radius: 8px;\n        margin-bottom: 8px;\n        background: var(--panel);\n        cursor: pointer;\n        transition: background 0.1s;\n      }\n      .student-item:hover { background: var(--panel-subtle); }\n      .student-item__name { font-weight: 600; font-size: 0.95rem; }\n      .student-item__meta { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }\n      .student-item__actions { display: flex; gap: 8px; }\n      .students-empty { color: var(--muted); font-size: 0.9rem; padding: 32px 0; text-align: center; }\n... [102 more lines]"
+    }
+  ]
+}

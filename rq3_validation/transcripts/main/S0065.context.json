@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0065",
+  "repo_name": "kadencartwright/tm",
+  "anchor_sha": "2178480d9957e823444ac35af0aa9454ecc6a695",
+  "tree_n": 70,
+  "code_path": "cmd/root_test.go",
+  "task_text": "- [x] 4.2 Verify `cmd/root_test.go` fake selector still works (should use interface)",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "cmd/root_test.go",
+      "role": "cited",
+      "head": "package cmd\n\nimport (\n\t\"bytes\"\n\t\"io\"\n\t\"os\"\n\t\"path/filepath\"\n\t\"testing\"\n\n\t\"tm/internal/config\"\n\t\"tm/internal/discovery\"\n\t\"tm/internal/selector\"\n\t\"tm/internal/tmux\"\n\t\"tm/internal/worktree\"\n)\n\ntype fakeSelector struct {\n\tchoices []selector.Choice\n\tok      bool\n\terr     error\n\ttitles  []string\n\tseen    [][]selector.Choice\n}\n\nfunc (f *fakeSelector) Select(title string, items []selector.Choice) (selector.Choice, bool, error) {\n\tf.titles = append(f.titles, title)\n\tf.seen = append(f.seen, items)\n\tif f.err != nil {\n\t\treturn selector.Choice{}, false, f.err\n\t}\n\treturn f.choices[len(f.titles)-1], f.ok, nil\n}\n\ntype fakeTmuxCommander struct {\n\tlast []string\n\terr  error\n}\n\nfunc (f *fakeTmuxCommander) LookPath(string) (string, error) { return \"/usr/bin/tmux\", nil }\nfunc (f *fakeTmuxCommander) Run(args []string, dir string, _ io.Reader, _, _ io.Writer) error {\n\tf.last = append([]string{dir}, args...)\n\treturn f.err\n}\n\nfunc TestRootCommandNonTTYError(t *testing.T) {\n\troot := t.TempDir()\n\tsearchPath := filepath.Join(root, \"repos\")\n\trepoPath := filepath.Join(searchPath, \"alpha\")\n\tif err := os.MkdirAll(filepath.Join(repoPath, \".git\"), 0o755); err != nil {\n\t\tt.Fatalf(\"mkdir: %v\", err)\n\t}\n\n\tstore := config.NewTestStore(root)\n\tif err := store.Save(config.Config{SearchPath: searchPath}); err != nil {\n\t\tt.Fatalf(\"save config: %v\", err)\n\t}\n\n\tvar stdout bytes.Buffer\n\tdeps := Dependencies{\n\t\tConfigStore:  store,\n... [129 more lines]"
+    }
+  ]
+}

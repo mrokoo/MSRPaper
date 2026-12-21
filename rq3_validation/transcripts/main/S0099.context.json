@@ -1,0 +1,13 @@
+{
+  "sample_id": "S0099",
+  "repo_name": "IZGateway/izg-transformation-ui",
+  "anchor_sha": "433dbaafaa7b1ae5aa87cec546cb9401a3c7dda0",
+  "tree_n": 303,
+  "code_path": "src/components/HelpButton.tsx",
+  "task_text": "- [x] 2.1 Create `src/components/HelpButton.tsx` — MUI `<IconButton>` with `HelpOutline` icon and `aria-label=\"Help\"`",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": []
+}

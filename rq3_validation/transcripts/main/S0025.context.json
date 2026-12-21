@@ -1,0 +1,15 @@
+{
+  "sample_id": "S0025",
+  "repo_name": "ckaznable/hi",
+  "anchor_sha": "0dc5a1aa797055f3bf51005107f3ab3ed71b66fc",
+  "tree_n": 207,
+  "code_path": "hi-core/src/scheduler.rs",
+  "task_text": "- [x] 2.1 Update `hi-core/src/scheduler.rs` to use `ScheduleStore` for loading tasks",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 1,
+  "candidate_paths": [
+    "package/hi-core/src/scheduler.rs"
+  ],
+  "files": []
+}

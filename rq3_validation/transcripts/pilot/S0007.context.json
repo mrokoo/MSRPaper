@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0007",
+  "repo_name": "chhuax/PrismTrace",
+  "anchor_sha": "341ec2a9728afbc656f3b7d12e45dc1594e6d82f",
+  "tree_n": 57,
+  "code_path": "crates/prismtrace-core/src/lib.rs",
+  "task_text": "- [x] 4.1.1 先在 `crates/prismtrace-core/src/lib.rs` 中补充 attach session、attach state、probe bootstrap 和结构化 failure 的失败测试 || - [x] 4.1.3 在 `crates/prismtrace-core/src/lib.rs` 中实现 attach 领域模型与摘要输出",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "crates/prismtrace-core/src/lib.rs",
+      "role": "cited",
+      "head": "use std::path::PathBuf;\n\n#[derive(Debug, Clone, Copy, PartialEq, Eq)]\npub enum RuntimeKind {\n    Node,\n    Electron,\n    Unknown,\n}\n\nimpl RuntimeKind {\n    pub const fn label(self) -> &'static str {\n        match self {\n            Self::Node => \"node\",\n            Self::Electron => \"electron\",\n            Self::Unknown => \"unknown\",\n        }\n    }\n}\n\n#[derive(Debug, Clone, PartialEq, Eq)]\npub struct ProcessTarget {\n    pub pid: u32,\n    pub app_name: String,\n    pub executable_path: PathBuf,\n    pub runtime_kind: RuntimeKind,\n}\n\nimpl ProcessTarget {\n    pub fn display_name(&self) -> &str {\n        if !self.app_name.is_empty() {\n            return &self.app_name;\n        }\n\n        self.executable_path\n            .file_name()\n            .and_then(|name| name.to_str())\n            .unwrap_or(\"unknown\")\n    }\n}\n\n#[derive(Debug, Clone, PartialEq, Eq)]\npub struct ProcessSample {\n    pub pid: u32,\n    pub process_name: String,\n    pub executable_path: PathBuf,\n}\n\nimpl ProcessSample {\n    pub fn runtime_kind(&self) -> RuntimeKind {\n        let process_name = self.process_name.to_ascii_lowercase();\n        let executable_name = self\n            .executable_path\n            .file_name()\n            .and_then(|name| name.to_str())\n            .unwrap_or_default()\n            .to_ascii_lowercase();\n\n        if process_name == \"node\" || executable_name == \"node\" {\n            RuntimeKind::Node\n        } else if process_name == \"electron\"\n... [413 more lines]"
+    }
+  ]
+}

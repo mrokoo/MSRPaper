@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0035",
+  "repo_name": "craneyu/VideoConvert_FBIGDownload",
+  "anchor_sha": "3618316ecd98a24e57f7d4d309321037c2eac535",
+  "tree_n": 118,
+  "code_path": "src-tauri/src/commands/settings.rs",
+  "task_text": "- [x] 2.3 在 `src-tauri/src/commands/mod.rs` 註冊新的設定相關指令，並將實作放在新的 `src-tauri/src/commands/settings.rs` 中。驗證方式：前端可成功 Invoke 這些指令，實現「使用單一資料表儲存設定」決策。",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "src-tauri/src/commands/settings.rs",
+      "role": "cited",
+      "head": "use serde::{Deserialize, Serialize};\nuse serde_json::Value as JsonValue;\nuse tauri::State;\nuse tauri_plugin_sql::{DbInstances, DbPool};\nuse sqlx::Row;\n\n#[derive(Debug, Serialize, Deserialize, Clone)]\npub struct Settings {\n    pub download_path: String,\n    pub auto_organize: bool,\n    pub transcoding_preset: String,\n}\n\nimpl Default for Settings {\n    fn default() -> Self {\n        let download_path = dirs::download_dir()\n            .map(|p| p.to_string_lossy().into_owned())\n            .unwrap_or_else(|| \"\".to_string());\n\n        Self {\n            download_path,\n            auto_organize: false,\n            transcoding_preset: \"Balanced\".to_string(),\n        }\n    }\n}\n\nimpl Settings {\n    pub fn merge(mut self, db_values: Vec<(String, String)>) -> Self {\n        for (key, value) in db_values {\n            match key.as_str() {\n                \"download_path\" => self.download_path = value,\n                \"auto_organize\" => {\n                    if let Ok(b) = value.parse::<bool>() {\n                        self.auto_organize = b;\n                    }\n                }\n                \"transcoding_preset\" => self.transcoding_preset = value,\n                _ => {}\n            }\n        }\n        self\n    }\n}\n\n#[tauri::command]\npub async fn get_settings(\n    db_instances: State<'_, DbInstances>,\n) -> Result<Settings, String> {\n    let instances = db_instances.0.read().await;\n    let db = instances\n        .get(\"sqlite:vidbridge.db\")\n        .ok_or(\"Database not loaded\")?;\n\n    let mut db_values = Vec::new();\n    let DbPool::Sqlite(pool) = db;\n    let rows = sqlx::query(\"SELECT key, value FROM settings\")\n        .fetch_all(pool)\n        .await\n        .map_err(|e| e.to_string())?;\n... [71 more lines]"
+    }
+  ]
+}

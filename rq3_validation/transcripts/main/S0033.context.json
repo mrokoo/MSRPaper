@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0033",
+  "repo_name": "cosmoosejs/cosmoose",
+  "anchor_sha": "0ac8fc6b8fb727b561b920968b3c8b8f1282fb17",
+  "tree_n": 50,
+  "code_path": "packages/cosmoose/src/index.ts",
+  "task_text": "- [x] 2.4 Create `packages/cosmoose/src/index.ts` placeholder entry point",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "packages/cosmoose/src/index.ts",
+      "role": "cited",
+      "head": "export {};"
+    }
+  ]
+}

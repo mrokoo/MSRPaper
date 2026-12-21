@@ -1,0 +1,27 @@
+{
+  "sample_id": "S0019",
+  "repo_name": "Wizarck/ai-playbook",
+  "anchor_sha": "b4da949e5f1e7c98a14d51e12385d4e81e625614",
+  "tree_n": 1674,
+  "code_path": "render.py",
+  "task_text": "- [x] 4.2 CLI: `--absorb` opt-in flag in `render.py` (runs before load_layers so",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 2,
+  "candidate_paths": [
+    "scripts/mcp/render.py",
+    "tests/test_mcp_render.py"
+  ],
+  "files": [
+    {
+      "path": "scripts/mcp/render.py",
+      "role": "basename",
+      "head": "\"\"\"Render per-CLI MCP config files from the 3-layer YAML merge.\n\nOutputs (written next to the consumer repo root):\n\n- ``<consumer>/.mcp.json``           — Claude Code format.\n- ``<consumer>/.gemini/settings.json`` — Gemini CLI / Antigravity format.\n\nMerge precedence is the same as ``scripts.mcp.validate``:\n**personal > project > base**, field-by-field deep merge. This module reuses the\nloader / merger / renderer helpers from ``validate.py`` so the two stay in sync.\n\nPersonal-layer servers are only included in the rendered output when the personal\nlayer file is present on this machine (detected via the resolver). CI machines\nwithout a personal layer still get a valid base+project render.\n\nUsage::\n\n    python -m scripts.mcp.render                    # write both files\n    python -m scripts.mcp.render --dry-run          # print rendered content to stdout\n    python -m scripts.mcp.render --project web      # tag output with project name\n\nTODO: verify against Gemini CLI docs — shape assumption documented in\n``render_gemini`` in ``validate.py``.\n\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport json\nimport os\nimport subprocess\nimport sys\nfrom pathlib import Path\nfrom typing import Any\n\n# Force UTF-8 stdio.\nfor _stream in (sys.stdout, sys.stderr):\n    try:\n        _stream.reconfigure(encoding=\"utf-8\")  # type: ignore[union-attr]\n    except (AttributeError, OSError):\n        pass\n\nfrom scripts._enforce_state import disabled_mcps as _disabled_mcps_state  # noqa: E402\nfrom scripts.mcp.validate import (  # noqa: E402\n    CanonicalError,\n    _apply_break_glass,\n    _emit,\n    _path_str,\n    load_layers,\n    merge_servers,\n    render_claude_code,\n    render_gemini,\n    resolve_personal_file,\n    resolve_playbook_root,\n)\n\n\ndef _build_parser() -> argparse.ArgumentParser:\n    parser = argparse.ArgumentParser(\n        prog=\"scripts.mcp.render\",\n        description=\"Render Claude Code + Gemini MCP configs from the 3-layer YAML SSOT.\",\n... [379 more lines]"
+    },
+    {
+      "path": "tests/test_mcp_render.py",
+      "role": "keyword",
+      "head": "\"\"\"Tests for scripts/mcp/render.py — 3-layer MCP SSOT renderer.\"\"\"\nfrom __future__ import annotations\n\nimport json\nfrom pathlib import Path\n\nimport pytest\nimport yaml\n\nfrom scripts.mcp import render as mcp_render\nfrom scripts.mcp import validate as mcp_validate\n\nBASE_MIN = {\n    \"schema\": \"mcp-servers/v1\",\n    \"version\": \"0.2.0\",\n    \"layer\": \"base\",\n    \"servers\": {\n        \"hindsight\": {\n            \"id\": \"hindsight\",\n            \"description\": \"Episodic memory.\",\n            \"transport\": \"http\",\n            \"endpoint\": None,\n            \"command\": None,\n            \"env\": {\"required\": [], \"optional\": []},\n            \"auth\": \"bearer\",\n            \"scope\": \"universal\",\n            \"capabilities_hint\": [\"recall\"],\n        },\n        \"rag\": {\n            \"id\": \"rag\",\n            \"description\": \"Vault RAG.\",\n            \"transport\": \"stdio\",\n            \"endpoint\": None,\n            \"command\": \"python -m vault_rag\",\n            \"env\": {\"required\": [], \"optional\": []},\n            \"auth\": \"none\",\n            \"scope\": \"universal\",\n            \"capabilities_hint\": [\"search\"],\n        },\n    },\n}\n\nPROJECT_MIN = {\n    \"schema\": \"mcp-servers/v1\",\n    \"layer\": \"project\",\n    \"servers\": {\n        \"hindsight\": {\"endpoint\": \"https://project.example/mcp/\"},\n    },\n}\n\n\ndef _write_yaml(path: Path, data: dict) -> None:\n    path.parent.mkdir(parents=True, exist_ok=True)\n    path.write_text(yaml.safe_dump(data, sort_keys=False), encoding=\"utf-8\")\n\n\ndef _stack(tmp_path: Path, *, base: dict | None = None, project: dict | None = None,\n           personal: dict | None = None) -> tuple[Path, Path, Path]:\n    playbook = tmp_path / \"playbook\"\n    consumer = tmp_path / \"consumer\"\n... [271 more lines]"
+    }
+  ]
+}

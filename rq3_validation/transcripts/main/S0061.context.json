@@ -1,0 +1,21 @@
+{
+  "sample_id": "S0061",
+  "repo_name": "julia-script/resend",
+  "anchor_sha": "0c480d2435896c20e22e49840ef6556418372c21",
+  "tree_n": 114,
+  "code_path": "src/lib/detectprovider.ts",
+  "task_text": "- [x] 1.1 Move src/lib/detectprovider.ts to src/domain/detectprovider.ts; add `import \"server-only\"`, resolve NS/SOA on `tldts.getDomain(name)`, switch fingerprints to label-boundary matching (keeping `awsdns-` as an explicit prefix pattern), add `cacheLife(\"days\")`",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 1,
+  "candidate_paths": [
+    "src/domain/detectprovider.ts"
+  ],
+  "files": [
+    {
+      "path": "src/domain/detectprovider.ts",
+      "role": "basename",
+      "head": "\"use cache\";\nimport \"server-only\";\nimport { resolveNs, resolveSoa } from \"node:dns/promises\";\nimport { cacheLife } from \"next/cache\";\nimport * as tldts from \"tldts\";\n\nexport interface DnsProviderResult {\n  provider: string;\n  confidence: \"high\" | \"medium\" | \"low\";\n  matchedBy: \"ns\" | \"soa\" | \"unknown\";\n}\n\n// Nameserver fingerprints. Plain entries match on a label boundary\n// (exact host or dot-suffix); entries ending in \"-\" match as a label\n// prefix (Route 53 hosts look like ns-123.awsdns-45.com).\nconst PROVIDERS: Record<string, string[]> = {\n  Cloudflare: [\"cloudflare.com\"],\n  AWS: [\"awsdns-\"],\n  Google: [\"googledomains.com\", \"google.com\"],\n  Azure: [\"azure-dns.com\", \"azure-dns.net\", \"azure-dns.org\", \"azure-dns.info\"],\n  DigitalOcean: [\"digitalocean.com\"],\n  Namecheap: [\"registrar-servers.com\"],\n  GoDaddy: [\"domaincontrol.com\"],\n  Bluehost: [\"bluehost.com\"],\n  HostGator: [\"hostgator.com\"],\n  DreamHost: [\"dreamhost.com\"],\n  Squarespace: [\"squarespacedns.com\"],\n  Wix: [\"wixdns.net\"],\n  Vercel: [\"vercel-dns.com\"],\n};\n\nconst matchesFingerprint = (hostname: string, fingerprint: string) =>\n  fingerprint.endsWith(\"-\")\n    ? hostname.split(\".\").some((label) => label.startsWith(fingerprint))\n    : hostname === fingerprint || hostname.endsWith(`.${fingerprint}`);\n\nfunction matchProvider(hostname: string): string | undefined {\n  const host = hostname.toLowerCase().replace(/\\.$/, \"\");\n  for (const [provider, fingerprints] of Object.entries(PROVIDERS)) {\n    if (fingerprints.some((f) => matchesFingerprint(host, f))) {\n      return provider;\n    }\n  }\n  return undefined;\n}\n\n/**\n * Best-effort guess at where a domain's DNS is managed, from its\n * nameservers (SOA as fallback for vanity NS). Advisory only: callers\n * must treat \"Unknown\" / low confidence as \"show the generic guide\".\n */\nexport async function detectDnsProvider(\n  name: string,\n): Promise<DnsProviderResult> {\n  cacheLife(\"days\");\n  // Subdomains rarely have their own NS; query the registrable domain.\n  const zone = tldts.getDomain(name) ?? name;\n\n  try {\n    const ns = await resolveNs(zone);\n... [22 more lines]"
+    }
+  ]
+}

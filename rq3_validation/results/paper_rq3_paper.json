@@ -1,0 +1,94 @@
+{
+  "tier": "paper",
+  "population": {
+    "done_all": 340914,
+    "done_checkable": 332049,
+    "ghost_archived": 25165,
+    "ghost_proposed": 9062,
+    "exists_checkable": 297822,
+    "ghost_total": 34227
+  },
+  "n_ghost_evaluable": 335,
+  "n_exists_evaluable": 68,
+  "n_ghost_repos": 332,
+  "n_unverifiable": 77,
+  "ghost_code_dist": {
+    "G1": {
+      "share": 0.4737653035094684,
+      "label": "truly missing",
+      "implied_n": 16215.565043218574
+    },
+    "G2": {
+      "share": 0.06892959158886244,
+      "label": "exists at another path",
+      "implied_n": 2359.253131311995
+    },
+    "G4": {
+      "share": 0.0,
+      "label": "implemented in another repo",
+      "implied_n": 0.0
+    },
+    "G5": {
+      "share": 0.25078426280917804,
+      "label": "not a code path",
+      "implied_n": 8583.592963169736
+    },
+    "G6": {
+      "share": 0.0,
+      "label": "created after the anchor",
+      "implied_n": 0.0
+    },
+    "G8": {
+      "share": 0.1706154605195992,
+      "label": "deletion / rename task",
+      "implied_n": 5839.655367204322
+    },
+    "G9": {
+      "share": 0.03590538157289195,
+      "label": "glob expands to real files",
+      "implied_n": 1228.9334950953728
+    }
+  },
+  "ppv_path_absent": 0.4737653035094684,
+  "ppv_true_ghost": 0.4737653035094684,
+  "ppv_true_ghost_archived": 0.4315600837821738,
+  "ppv_path_absent_archived": 0.4315600837821738,
+  "n_archived": 248,
+  "ppv_true_ghost_proposed": 0.5961234661149023,
+  "ppv_path_absent_proposed": 0.5961234661149023,
+  "n_proposed": 87,
+  "fn": 0.0,
+  "fn_upper95_rule3": 0.04411764705882353,
+  "corrected_true_ghost": {
+    "count": 16262.28035831165,
+    "rate_checkable": 0.048975543845371165,
+    "rate_alldone": 0.047702002142216655
+  },
+  "corrected_path_absent": {
+    "count": 16215.565043218574,
+    "rate_checkable": 0.0488348558291655,
+    "rate_alldone": 0.047564972524503465
+  },
+  "ci95": {
+    "ppv_true_ghost": [
+      0.42013891740682363,
+      0.5268677418435539
+    ],
+    "ppv_path_absent": [
+      0.42013891740682363,
+      0.5268677418435539
+    ],
+    "fn": [
+      0.0,
+      0.0
+    ],
+    "corrected_rate_checkable": [
+      0.04330714661415439,
+      0.054308557472178255
+    ]
+  },
+  "wilson_ppv": [
+    0.42089650741751655,
+    0.5272289687676504
+  ]
+}

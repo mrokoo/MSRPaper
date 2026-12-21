@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0044",
+  "repo_name": "erikvanzijst/caelus",
+  "anchor_sha": "6a5ed83417e094337e63d349c9457af4180a5f04",
+  "tree_n": 544,
+  "code_path": "api/app/services/deployments.py",
+  "task_text": "- [x] 1.2 Lowercase the return value of `_derive_hostname()` in `api/app/services/deployments.py` so stored hostnames are always canonical lowercase",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "api/app/services/deployments.py",
+      "role": "cited",
+      "head": "from __future__ import annotations\nfrom dataclasses import dataclass\nfrom datetime import UTC, datetime\nimport logging\nfrom typing import Any\nfrom uuid import UUID, uuid4\n\nfrom sqlalchemy import update as sa_update\nfrom sqlalchemy.exc import IntegrityError\nfrom sqlmodel import Session, select\n\nfrom app.models import (\n    DeploymentCreate,\n    DeploymentORM,\n    DeploymentRead,\n    MolliePaymentORM,\n    MolliePaymentStatus,\n    PaymentStatus,\n    PlanTemplateVersionORM,\n    ProductTemplateVersionORM,\n    UserORM,\n    DeploymentUpdate,\n)\nfrom app.services.jobs import JobService\nfrom app.services import subscriptions as subscription_service\nfrom app.services import template_values\nfrom app.services.errors import DeploymentInProgressException, IntegrityException, NotFoundException, ValidationException\nfrom app.services.hostnames import require_valid_hostname_for_deployment\nfrom app.config import get_settings\nfrom app.services.mollie import PaymentProvider\nfrom app.services.reconcile_constants import (\n    DEPLOYMENT_STATUS_DELETING,\n    DEPLOYMENT_STATUS_ERROR,\n    DEPLOYMENT_STATUS_PENDING,\n    DEPLOYMENT_STATUS_PROVISIONING,\n    DEPLOYMENT_STATUS_READY,\n    JOB_REASON_CREATE,\n    JOB_REASON_DELETE,\n    JOB_REASON_UPDATE,\n    DEPLOYMENT_STATUS_DELETED,\n)\nfrom app.services.reconcile_naming import generate_deployment_name, generate_deployment_namespace\nfrom app.util import amend_url\n\n\n@dataclass\nclass DeploymentCreateResult:\n    deployment: DeploymentRead\n    checkout_url: str | None = None\n\nlogger = logging.getLogger(__name__)\n\n\ndef _enqueue_reconcile_job(session: Session, *, deployment_id: UUID, reason: str) -> None:\n    logger.debug(\"Queueing reconcile job deployment_id=%s reason=%s\", deployment_id, reason)\n    JobService(session).enqueue_job(deployment_id=deployment_id, reason=reason)\n\n\ndef _get_deployment_orm(\n    session: Session,\n... [351 more lines]"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0063",
+  "repo_name": "julia-script/resend",
+  "anchor_sha": "0c480d2435896c20e22e49840ef6556418372c21",
+  "tree_n": 114,
+  "code_path": "src/lib/strings.ts",
+  "task_text": "- [x] 3.1 Add `dnsProviders` strings (intro line, name-field hint, dashboard URL) for Cloudflare, GoDaddy, Namecheap, AWS Route 53 in src/lib/strings.ts",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "src/lib/strings.ts",
+      "role": "cited",
+      "head": "import type { VerifyAction } from \"@/domain/verification\";\nimport type { CheckLogEntry, PartialDomain } from \"@/shared/domain\";\n\ntype Status = PartialDomain[\"status\"];\ntype StatusReason = NonNullable<PartialDomain[\"statusReason\"]>;\ntype FailedReason = Extract<CheckLogEntry, { status: \"failed\" }>[\"reason\"];\ntype RevokedReason = Extract<CheckLogEntry, { status: \"revoked\" }>[\"reason\"];\n\n// All user-facing copy, keyed by the domain enums (localization-style).\n// `satisfies` keeps every enum value covered: adding a status/reason without\n// a label is a type error here, not a blank spot in the UI.\nexport const strings = {\n  loading: \"Loading…\",\n\n  status: {\n    not_started: \"Not started\",\n    in_progress: \"In progress\",\n    verified: \"Verified\",\n    failed: \"Failed\",\n  } satisfies Record<Status, string>,\n\n  // What happened + what to do next, shown when a domain is failed.\n  statusReason: {\n    expired:\n      \"We kept looking for your DNS record for the whole verification window, but it never appeared. Double-check the record below, then start verification again.\",\n    superseded:\n      \"Another account verified ownership of this domain, so your verification was revoked. Re-verifying will generate a brand-new DNS record for you to add — the old one won't work anymore.\",\n    grace_period_expired:\n      \"Your DNS record disappeared and didn't come back within the grace period, so the domain was unverified. Restore or re-add the record below and verify again.\",\n    canceled: \"Verification was canceled. Start again whenever you're ready.\",\n  } satisfies Record<StatusReason, string>,\n\n  verifyButton: {\n    start: \"I’ve added the record — verify\",\n    restart: \"Try again\",\n    rotate: \"Get a new record & re-verify\",\n    check: \"Check again now\",\n  } satisfies Record<VerifyAction, string>,\n  verifyButtonPending: \"Checking…\",\n  verifyError: \"Couldn’t start verification. Try again.\",\n\n  checkLog: {\n    ok: \"Record found — all good\",\n    expired: \"Verification window expired\",\n    rotated: \"New DKIM record generated\",\n    failed: {\n      record_not_found: \"Record not found yet\",\n      key_mismatch: \"Found a record, but with a different key\",\n      domain_not_found: \"Domain doesn’t resolve\",\n      unexpected_error: \"Check hit an unexpected error\",\n    } satisfies Record<FailedReason, string>,\n    revoked: {\n      superseded: \"Revoked — verified by another account\",\n      grace_period_expired: \"Revoked — grace period ran out\",\n      user_canceled: \"Canceled\",\n    } satisfies Record<RevokedReason, string>,\n  },\n\n  banner: {\n    inProgress:\n... [71 more lines]"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0015",
+  "repo_name": "TorinKS/WinKernelLite",
+  "anchor_sha": "b13227be436a22352da01b87a72a66ba6a19a751",
+  "tree_n": 108,
+  "code_path": "include/KernelPerf.h",
+  "task_text": "- [x] 1.1 Create `include/KernelPerf.h` with `WINKERNEL_KERNELPERF_H_` include guard, `extern \"C\"` block, and `__forceinline` implementation of `KeQueryPerformanceCounter` delegating to `QueryPerformanceCounter` / `QueryPerformanceFrequency`",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "include/KernelPerf.h",
+      "role": "cited",
+      "head": "/*\n * Copyright 2025 WinKernelLite Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *     http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */\n\n#ifndef WINKERNEL_KERNELPERF_H_\n#define WINKERNEL_KERNELPERF_H_\n\n#include <Windows.h>\n\n#ifdef __cplusplus\nextern \"C\" {\n#endif\n\n__forceinline\nLARGE_INTEGER\nKeQueryPerformanceCounter(\n    _Out_opt_ PLARGE_INTEGER PerformanceFrequency\n)\n{\n    LARGE_INTEGER counter;\n    QueryPerformanceCounter(&counter);\n    if (PerformanceFrequency) {\n        QueryPerformanceFrequency(PerformanceFrequency);\n    }\n    return counter;\n}\n\n#ifdef __cplusplus\n}\n#endif\n\n#endif  /* WINKERNEL_KERNELPERF_H_ */"
+    }
+  ]
+}

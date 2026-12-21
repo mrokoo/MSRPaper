@@ -1,0 +1,21 @@
+{
+  "sample_id": "S0096",
+  "repo_name": "IZGateway/izg-transformation-ui",
+  "anchor_sha": "433dbaafaa7b1ae5aa87cec546cb9401a3c7dda0",
+  "tree_n": 303,
+  "code_path": "Node.js",
+  "task_text": "- [x] 8.4 Write `public/help/contributing.md` — instructions for re-running the capture script: prerequisites (Node.js, Playwright, running Xform Console instance), the `XFORM_BASE_URL` env var, and the `npm run capture-screenshots` command",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 1,
+  "candidate_paths": [
+    "public/help/contributing.md"
+  ],
+  "files": [
+    {
+      "path": "public/help/contributing.md",
+      "role": "keyword",
+      "head": "# Contributing to the User Guide\n\n← [Home](index.md)\n\nThis page explains how to update the user guide content and refresh the screenshots.\n\n## Guide Structure\n\nAll guide content lives under `public/help/`:\n\n```\npublic/help/\n├── index.md                  # Table of contents\n├── login.md\n├── navigation.md\n├── mappings/\n│   ├── index.md\n│   └── create-edit.md\n├── solutions/\n│   ├── index.md\n│   ├── create-edit.md\n│   ├── operations.md\n│   └── preconditions.md\n├── pipelines/\n│   ├── index.md\n│   ├── create-edit.md\n│   └── preconditions.md\n├── images/                   # Screenshots (committed to repo)\n└── contributing.md           # This file\n```\n\nMarkdown files use **relative paths** for images. Top-level files (e.g., `login.md`,\n`navigation.md`) reference images as `images/foo.png`. Files in subdirectories (e.g.,\n`solutions/create-edit.md`) reference images as `../images/foo.png`. This keeps links\nvalid both in GitHub and in editors.\n\n## Editing Content\n\n1. Edit the relevant `.md` file in `public/help/`.\n2. Preview by opening the file in GitHub or any Markdown-aware editor.\n3. If you add a new page, add it to `public/help/index.md` and wire a `HelpButton` /\n   `HelpPanel` to the relevant application page (see the \"HelpPanel Wiring\" section of\n   `tasks.md`).\n\n## Refreshing Screenshots\n\nScreenshots are committed to `public/help/images/`. When the application UI changes,\nre-run the capture script to update them.\n\n### Prerequisites\n\n- **Node.js** 18 or later\n- **Playwright browsers** installed:\n\n  ```bash\n  npx playwright install chromium\n  ```\n\n- A running Xform Console instance (test environment is recommended)\n\n... [45 more lines]"
+    }
+  ]
+}

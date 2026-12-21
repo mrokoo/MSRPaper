@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0004",
+  "repo_name": "Polpetta/patrizio-bot",
+  "anchor_sha": "51acbb5f7ac2bd7db29fef2aa517ed1724d9e50e",
+  "tree_n": 126,
+  "code_path": "internal/bot/handler_test.go",
+  "task_text": "- [x] 5.10 Add handler unit tests using mock implementations of port interfaces (AIClient, ConversationRepository, Config, rpcClient). Test `/prompt` (new thread creation, response delivery, API error, unconfigured) and thread continuation (valid continuation, non-conversation quote, no quote). Include tests for allowlist enforcement (allowed chat, denied chat, empty allowlist). Follow the project",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "internal/bot/handler_test.go",
+      "role": "cited",
+      "head": "package bot\n\nimport (\n\t\"context\"\n\t\"crypto/sha512\"\n\t\"encoding/hex\"\n\t\"fmt\"\n\t\"os\"\n\t\"path/filepath\"\n\t\"testing\"\n\n\t\"github.com/chatmail/rpc-client-go/deltachat\"\n\n\t\"github.com/polpetta/patrizio/internal/domain\"\n)\n\n// --- Mock rpcClient ---\n\ntype mockRPC struct {\n\t// GetMessage\n\tgetMessageFn func(deltachat.AccountId, deltachat.MsgId) (*deltachat.MsgSnapshot, error)\n\t// GetBasicChatInfo\n\tgetBasicChatInfoFn func(deltachat.AccountId, deltachat.ChatId) (*deltachat.BasicChatSnapshot, error)\n\t// MiscSendTextMessage\n\tsentMessages []sentMessage\n\tsendErr      error\n\t// SendMsg\n\tsentMsgData []sentMsgDataEntry\n\tsendMsgErr  error\n\t// SendReaction\n\tsentReactions []sentReaction\n\treactionErr   error\n\t// DownloadFullMessage\n\tdownloadCalled bool\n\tdownloadErr    error\n}\n\ntype sentMessage struct {\n\taccID  deltachat.AccountId\n\tchatID deltachat.ChatId\n\ttext   string\n}\n\ntype sentReaction struct {\n\taccID    deltachat.AccountId\n\tmsgID    deltachat.MsgId\n\treaction []string\n}\n\ntype sentMsgDataEntry struct {\n\taccID  deltachat.AccountId\n\tchatID deltachat.ChatId\n\tdata   deltachat.MsgData\n}\n\nfunc (m *mockRPC) GetMessage(accID deltachat.AccountId, msgID deltachat.MsgId) (*deltachat.MsgSnapshot, error) {\n\tif m.getMessageFn != nil {\n\t\treturn m.getMessageFn(accID, msgID)\n\t}\n\treturn nil, fmt.Errorf(\"GetMessage not configured\")\n... [1617 more lines]"
+    }
+  ]
+}

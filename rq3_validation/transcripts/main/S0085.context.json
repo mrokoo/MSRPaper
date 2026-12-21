@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0085",
+  "repo_name": "zcxiaobao/translate-assistant-ts",
+  "anchor_sha": "36244de1bac8babf1d367f92e81c1fc82e7662f3",
+  "tree_n": 59,
+  "code_path": "src/app.ts",
+  "task_text": "- [x] 5.1 在 `src/app.ts` 或 `src/server.ts` 中导入 `LLMProviderManager`、`OpenAIProvider` 和 `DeepSeekProvider`",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "src/app.ts",
+      "role": "cited",
+      "head": "import express, { Request, Response, NextFunction } from 'express';\nimport path from 'path';\nimport { translateRouter } from './routes/translate';\n\n/**\n * 创建 Express 应用\n */\nexport function createApp() {\n  const app = express();\n\n  // 解析 JSON 请求体\n  app.use(express.json());\n\n  // 配置静态文件服务 (public 目录)\n  app.use(express.static(path.join(__dirname, '../public')));\n\n  // 翻译路由\n  app.use('/api', translateRouter);\n\n  // 错误处理中间件\n  app.use((err: Error, req: Request, res: Response, next: NextFunction) => {\n    console.error('Error:', err.message);\n    res.status(500).json({\n      error: err.message || '服务器内部错误',\n    });\n  });\n\n  return app;\n}"
+    }
+  ]
+}

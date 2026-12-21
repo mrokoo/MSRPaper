@@ -1,0 +1,13 @@
+{
+  "sample_id": "S0037",
+  "repo_name": "yoyo930021/jetpaper",
+  "anchor_sha": "2a6fa20fea633f86f69629b27e98061b6ec9a1f9",
+  "tree_n": 21,
+  "code_path": "tools/build-native/build-all.sh",
+  "task_text": "- [x] 2a.6 `tools/build-native/build-all.sh` 依序呼叫上三腳本",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": []
+}

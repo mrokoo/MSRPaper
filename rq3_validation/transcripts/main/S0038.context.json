@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0038",
+  "repo_name": "craneyu/VideoConvert_FBIGDownload",
+  "anchor_sha": "60483a3e134970e862fcaf378348e89316d1397e",
+  "tree_n": 107,
+  "code_path": "src/routes/+page.svelte",
+  "task_text": "- [x] 2.1 更新 `src/routes/+page.svelte`，在呼叫 `download_video` 時傳遞正確的 `source` 字串，驗證方式：確認下載任務能正確啟動且分類正確。",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "src/routes/+page.svelte",
+      "role": "cited",
+      "head": "<script lang=\"ts\">\n  import { invoke } from \"@tauri-apps/api/core\";\n  import { listen } from \"@tauri-apps/api/event\";\n  import Database from \"@tauri-apps/plugin-sql\";\n  import { downloadDir } from \"@tauri-apps/api/path\";\n  import { open } from \"@tauri-apps/plugin-dialog\";\n  import { check } from \"@tauri-apps/plugin-updater\";\n  import { onMount } from \"svelte\";\n  import { slide, fade, fly } from \"svelte/transition\";\n  import { flip } from \"svelte/animate\";\n\n  // --- Types ---\n  interface DownloadTask {\n    id: string;\n    url: string;\n    title: string;\n    status: 'pending' | 'fetching' | 'downloading' | 'completed' | 'failed';\n    progress: number;\n    speed: string;\n    source: 'Facebook' | 'Instagram' | 'Unknown';\n    dbId?: number;\n  }\n\n  interface TranscodeTask {\n    id: string;\n    inputPath: string;\n    fileName: string;\n    status: 'pending' | 'processing' | 'completed' | 'failed';\n    progress: number;\n    time: string;\n    outputPath?: string;\n  }\n\n  // --- App State ---\n  let activeTab = $state(\"download\"); // \"download\" | \"transcode\" | \"history\"\n  let db: any;\n  let urlInput = $state(\"\");\n\n  // Queue State\n  let downloadTasks = $state<DownloadTask[]>([]);\n  let transcodeTasks = $state<TranscodeTask[]>([]);\n  let showAdvanced = $state(false);\n  let history = $state<any[]>([]);\n\n\n  // Config\n  const MAX_CONCURRENT_DOWNLOADS = 2;\n  let globalOptions = $state({\n    preset: \"balanced\",\n    resolution: \"original\",\n    codec: \"h264\"\n  });\n\n  onMount(async () => {\n    console.log(\"onMount triggered, loading database...\");\n    try {\n      db = await Database.load(\"sqlite:vidbridge.db\");\n      console.log(\"Database loaded successfully:\", db);\n      await loadHistory();\n    } catch (e) {\n... [582 more lines]"
+    }
+  ]
+}

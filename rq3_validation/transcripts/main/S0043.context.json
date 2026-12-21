@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0043",
+  "repo_name": "dtg01100/vacation_calendar_updater",
+  "anchor_sha": "39e1f9bb5ec7da6a2377dd0ee200e58f70ec9ae7",
+  "tree_n": 102,
+  "code_path": "tests/integration/test_mode_transitions.py",
+  "task_text": "- [x] 7.1 Create `tests/integration/test_mode_transitions.py`",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "tests/integration/test_mode_transitions.py",
+      "role": "cited",
+      "head": "\"\"\"Integration tests for mode transitions.\n\nTests transitions between Create, Update, Delete, and Import modes\nto ensure proper UI state and data handling during transitions.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport datetime as dt\n\nimport pytest\n\nfrom app.services import EnhancedCreatedEvent\n\n\nclass TestModeTransitionsCreate:\n    \"\"\"Test transitions involving Create mode.\"\"\"\n\n    def test_create_to_update_transition(self, mock_api, qtbot):\n        \"\"\"Test transition from Create mode to Update mode.\"\"\"\n        from app.ui.main_window import MainWindow\n\n        with pytest.mock.patch(\"app.ui.main_window.StartupWorker\"):\n            window = MainWindow(api=mock_api, config=MagicMock())\n            qtbot.addWidget(window)\n\n        # Switch to create mode first\n        window._switch_mode(\"create\")\n        assert window.mode == \"create\"\n\n        # Switch to update mode\n        window._switch_mode(\"update\")\n        assert window.mode == \"update\"\n\n    def test_create_to_delete_transition(self, mock_api, qtbot):\n        \"\"\"Test transition from Create mode to Delete mode.\"\"\"\n        from app.ui.main_window import MainWindow\n\n        with pytest.mock.patch(\"app.ui.main_window.StartupWorker\"):\n            window = MainWindow(api=mock_api, config=MagicMock())\n            qtbot.addWidget(window)\n\n        window._switch_mode(\"create\")\n        window._switch_mode(\"delete\")\n        assert window.mode == \"delete\"\n\n    def test_create_to_import_transition(self, mock_api, qtbot):\n        \"\"\"Test transition from Create mode to Import mode.\"\"\"\n        from app.ui.main_window import MainWindow\n\n        with pytest.mock.patch(\"app.ui.main_window.StartupWorker\"):\n            window = MainWindow(api=mock_api, config=MagicMock())\n            qtbot.addWidget(window)\n\n        window._switch_mode(\"create\")\n        window._switch_mode(\"import\")\n        assert window.mode == \"import\"\n        assert window.import_controls_frame.isVisible()\n\n\n... [204 more lines]"
+    }
+  ]
+}

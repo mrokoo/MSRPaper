@@ -1,0 +1,15 @@
+{
+  "sample_id": "S0055",
+  "repo_name": "ghobs91/polaris-maps",
+  "anchor_sha": "a8a23dd2fa778e62e4626d5f443aea67b01ac06b",
+  "tree_n": 556,
+  "code_path": "osmFetcher.ts",
+  "task_text": "- [x] 1.4 Call `checkPoiExistsInOsm()` from `osmFetcher.ts` — skip if POI already exists in OSM",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 1,
+  "candidate_paths": [
+    "src/services/poi/osmFetcher.ts"
+  ],
+  "files": []
+}

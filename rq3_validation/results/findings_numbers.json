@@ -1,0 +1,79 @@
+{
+  "population": {
+    "done_all": 340914,
+    "done_checkable": 332049,
+    "ghost": 34227,
+    "exists": 297822,
+    "ghost_archived": 25165,
+    "ghost_proposed": 9062,
+    "archived_ghost_rate": 0.08959724852955837,
+    "proposed_ghost_rate": 0.17705789257732363,
+    "ghost_structural": {
+      "bare": 0.42565810617348876,
+      "tech": 0.09156513863324277,
+      "glob": 0.06006953574663278
+    }
+  },
+  "deletion_tasks": {
+    "n": 34227,
+    "delete_or_rename_share": 0.20945452420603616,
+    "by_archived": {
+      "False": 0.11344074155815494,
+      "True": 0.24402940592092193
+    }
+  },
+  "resolve_pilot": {
+    "n_refs": 39,
+    "n_repos": 10,
+    "status": {
+      "missing": 17,
+      "path_exists": 13,
+      "clone_failed": 9
+    },
+    "unverifiable": 9,
+    "unverifiable_share": 0.23076923076923078,
+    "ghost_exact_missing": 19,
+    "ghost_n": 19,
+    "exists_exact_present": 13,
+    "exists_n": 20,
+    "exists_exact_agree": 0.65,
+    "ghost_with_candidates": 1
+  },
+  "resolve_main": {
+    "n_refs": 415,
+    "n_repos": 118,
+    "status": {
+      "missing": 309,
+      "path_exists": 63,
+      "clone_failed": 41,
+      "anchor_missing": 2
+    },
+    "unverifiable": 43,
+    "unverifiable_share": 0.10361445783132531,
+    "ghost_exact_missing": 327,
+    "ghost_n": 327,
+    "exists_exact_present": 63,
+    "exists_n": 88,
+    "exists_exact_agree": 0.7159090909090909,
+    "ghost_with_candidates": 90
+  },
+  "pilot_scoring": {
+    "source": "ai",
+    "n_ghost": 19,
+    "ppv_weighted": 0.2914434570702296,
+    "ppv_unweighted": 0.6666666666666666,
+    "ppv_archived_unw": 0.25,
+    "ppv_proposed_unw": 0.8181818181818182,
+    "fn_unweighted": 0.0,
+    "fn_upper95_rule3": 0.2,
+    "corrected_rate_checkable": 0.03650934089741971,
+    "ghost_code_dist": {
+      "G1": 10,
+      "": 4,
+      "G8": 3,
+      "G5": 1,
+      "E1": 1
+    },
+    "evidence_rejected": 0
+  }
+}

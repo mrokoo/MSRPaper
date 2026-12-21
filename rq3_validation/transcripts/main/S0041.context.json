@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0041",
+  "repo_name": "dtg01100/vacation_calendar_updater",
+  "anchor_sha": "39e1f9bb5ec7da6a2377dd0ee200e58f70ec9ae7",
+  "tree_n": 102,
+  "code_path": "tests/fixtures/sample_data.py",
+  "task_text": "- [x] 2.2.1 Create `tests/fixtures/sample_data.py` module",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "tests/fixtures/sample_data.py",
+      "role": "cited",
+      "head": "\"\"\"Sample data fixtures for testing.\"\"\"\n\nfrom __future__ import annotations\n\nimport datetime as dt\nimport uuid\nfrom typing import Any\n\nimport pytest\n\nfrom app.services import EnhancedCreatedEvent\nfrom app.validation import ScheduleRequest\n\n\ndef make_event_id() -> str:\n    \"\"\"Generate a unique event ID.\"\"\"\n    return f\"evt_{uuid.uuid4().hex[:8]}\"\n\n\ndef make_batch_id() -> str:\n    \"\"\"Generate a unique batch ID.\"\"\"\n    return f\"batch_{uuid.uuid4().hex[:8]}\"\n\n\n@pytest.fixture\ndef sample_event() -> EnhancedCreatedEvent:\n    \"\"\"Create a single sample EnhancedCreatedEvent.\"\"\"\n    return EnhancedCreatedEvent(\n        event_id=make_event_id(),\n        calendar_id=\"cal_primary\",\n        event_name=\"Sample Vacation Day\",\n        start_time=dt.datetime(2024, 6, 15, 9, 0),\n        end_time=dt.datetime(2024, 6, 15, 17, 0),\n        created_at=dt.datetime.now(),\n        batch_id=make_batch_id(),\n        request_snapshot={\n            \"event_name\": \"Sample Vacation Day\",\n            \"notification_email\": \"[REDACTED]\",\n            \"calendar_name\": \"Primary\",\n            \"start_time\": \"09:00\",\n            \"day_length_hours\": 8.0,\n            \"weekdays\": {\n                \"monday\": True,\n                \"tuesday\": True,\n                \"wednesday\": True,\n                \"thursday\": True,\n                \"friday\": True,\n                \"saturday\": False,\n                \"sunday\": False,\n            },\n            \"send_email\": True,\n        },\n    )\n\n\n@pytest.fixture\ndef sample_batch() -> list[EnhancedCreatedEvent]:\n    \"\"\"Create a batch of 5 EnhancedCreatedEvents sharing a batch_id.\"\"\"\n    batch_id = make_batch_id()\n    start_date = dt.date(2024, 7, 1)\n... [104 more lines]"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0067",
+  "repo_name": "kadencartwright/tm",
+  "anchor_sha": "6908b632eb2f20fb794b458bdee4e845f5f53bc1",
+  "tree_n": 63,
+  "code_path": "internal/selector/selector_test.go",
+  "task_text": "- [x] 2.1 Update selector tests in `internal/selector/selector_test.go` to reflect new behavior",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "internal/selector/selector_test.go",
+      "role": "cited",
+      "head": "package selector\n\nimport (\n\t\"strings\"\n\t\"testing\"\n)\n\nfunc TestChoiceFilterValueIncludesTitleAndDescription(t *testing.T) {\n\tchoice := Choice{Label: \"alpha\", Details: \"/tmp/projects/alpha\"}\n\tvalue := choice.FilterValue()\n\tif !strings.Contains(value, \"alpha\") || !strings.Contains(value, \"/tmp/projects/alpha\") {\n\t\tt.Fatalf(\"unexpected filter value %q\", value)\n\t}\n}\n\nfunc TestRepoChoicesCreatesCorrectChoices(t *testing.T) {\n\t// Test data for RepoChoices function\n\t// Since RepoChoices takes discovery.Repo type from another package,\n\t// we test the basic structure and logic through Choice type tests\n\ttype Repo struct {\n\t\tName string\n\t\tPath string\n\t}\n\trepoList := []Repo{\n\t\t{Name: \"repo1\", Path: \"/code/repo1\"},\n\t\t{Name: \"repo2\", Path: \"/code/repo2\"},\n\t}\n\n\t// Since RepoChoices takes discovery.Repo, we can't directly test without importing\n\t// Just verify the structure is correct through integration\n\tif len(repoList) != 2 {\n\t\tt.Fatalf(\"expected 2 repos, got %d\", len(repoList))\n\t}\n}\n\nfunc TestTargetChoicesCreatesCorrectChoices(t *testing.T) {\n\ttype Target struct {\n\t\tName string\n\t\tPath string\n\t}\n\ttargets := []Target{\n\t\t{Name: \"target1\", Path: \"/code/target1\"},\n\t\t{Name: \"target2\", Path: \"/code/target2\"},\n\t}\n\n\tif len(targets) != 2 {\n\t\tt.Fatalf(\"expected 2 targets, got %d\", len(targets))\n\t}\n}\n\nfunc TestChoiceTitleReturnsLabel(t *testing.T) {\n\tchoice := Choice{Label: \"test-repo\", Details: \"/path/to/repo\", Value: \"/path/to/repo\"}\n\tif choice.Title() != \"test-repo\" {\n\t\tt.Errorf(\"expected Title to be 'test-repo', got %q\", choice.Title())\n\t}\n}\n\nfunc TestChoiceDescriptionReturnsDetails(t *testing.T) {\n\tchoice := Choice{Label: \"test-repo\", Details: \"/path/to/repo\", Value: \"/path/to/repo\"}\n\tif choice.Description() != \"/path/to/repo\" {\n... [13 more lines]"
+    }
+  ]
+}

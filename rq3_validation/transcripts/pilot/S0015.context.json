@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0015",
+  "repo_name": "drosales10/OpenSpec",
+  "anchor_sha": "7ced2a87916e7dd95d378d22f2356fb1321086fe",
+  "tree_n": 153,
+  "code_path": "test/commands/show.test.ts",
+  "task_text": "- [x] `test/commands/show.test.ts`",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "test/commands/show.test.ts",
+      "role": "cited",
+      "head": "import { describe, it, expect, beforeEach, afterEach, beforeAll } from 'vitest';\nimport { promises as fs } from 'fs';\nimport path from 'path';\nimport { execSync } from 'child_process';\n\ndescribe('top-level show command', () => {\n  const projectRoot = process.cwd();\n  const testDir = path.join(projectRoot, 'test-show-command-tmp');\n  const changesDir = path.join(testDir, 'openspec', 'changes');\n  const specsDir = path.join(testDir, 'openspec', 'specs');\n  const openspecBin = path.join(projectRoot, 'bin', 'openspec.js');\n\n  beforeAll(() => {\n    execSync('pnpm -s build', { stdio: 'pipe' });\n  });\n\n  beforeEach(async () => {\n    await fs.mkdir(changesDir, { recursive: true });\n    await fs.mkdir(specsDir, { recursive: true });\n\n    const changeContent = `# Change: Demo\\n\\n## Why\\nBecause reasons.\\n\\n## What Changes\\n- **auth:** Add requirement\\n`;\n    await fs.mkdir(path.join(changesDir, 'demo'), { recursive: true });\n    await fs.writeFile(path.join(changesDir, 'demo', 'proposal.md'), changeContent, 'utf-8');\n\n    const specContent = `## Purpose\\nAuth spec.\\n\\n## Requirements\\n\\n### Requirement: User Authentication\\nText\\n`;\n    await fs.mkdir(path.join(specsDir, 'auth'), { recursive: true });\n    await fs.writeFile(path.join(specsDir, 'auth', 'spec.md'), specContent, 'utf-8');\n  });\n\n  afterEach(async () => {\n    await fs.rm(testDir, { recursive: true, force: true });\n  });\n\n  it('prints hint and non-zero exit when no args and non-interactive', () => {\n    const originalCwd = process.cwd();\n    const originalEnv = { ...process.env };\n    try {\n      process.chdir(testDir);\n      process.env.OPEN_SPEC_INTERACTIVE = '0';\n      let err: any;\n      try {\n        execSync(`node ${openspecBin} show`, { encoding: 'utf-8' });\n      } catch (e) { err = e; }\n      expect(err).toBeDefined();\n      expect(err.status).not.toBe(0);\n      const stderr = err.stderr.toString();\n      expect(stderr).toContain('Nothing to show.');\n      expect(stderr).toContain('openspec show <item>');\n      expect(stderr).toContain('openspec change show');\n      expect(stderr).toContain('openspec spec show');\n    } finally {\n      process.chdir(originalCwd);\n      process.env = originalEnv;\n    }\n  });\n\n  it('auto-detects change id and supports --json', () => {\n    const originalCwd = process.cwd();\n    try {\n      process.chdir(testDir);\n... [66 more lines]"
+    }
+  ]
+}

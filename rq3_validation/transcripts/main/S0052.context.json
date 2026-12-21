@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0052",
+  "repo_name": "esroyo/web-cache-api-persistence",
+  "anchor_sha": "1613d9edff5d60988f291fb4c0e4b72edcb4263a",
+  "tree_n": 67,
+  "code_path": "src/deno-kv/mod.test.ts",
+  "task_text": "`git mv src/cache-persistence-deno-kv.test.ts src/deno-kv/mod.test.ts`. || - [x] 11.3 Append to `src/deno-kv/mod.test.ts` a `denoKv factory` section",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "src/deno-kv/mod.test.ts",
+      "role": "cited",
+      "head": "import { assert, assertEquals } from '@std/assert';\nimport { delay } from '@std/async/delay';\nimport { CachePersistenceDenoKv } from './mod.ts';\nimport { CacheStorage } from '../core/cache-storage.ts';\nimport type {\n    CacheLike,\n    CachePersistenceDenoKvOptions,\n} from '../core/types.ts';\n\n/**\n * Build a fresh `CacheStorage` whose backing persistence is a\n * `CachePersistenceDenoKv` configured per call.\n *\n * The behavioral tests below observe configuration solely through the\n * W3C-style `Cache` surface (`put` / `match` / `matchAll`) plus the\n * `x-cachestorage-stale` response header. They never read persistence\n * internals (`_dbPool`, `_evictionDelay`, …) and never spy on Deno KV's\n * `atomic` / `setBlob` boundary.\n *\n * Eviction in Deno KV is driven by the storage engine's own native\n * `expireIn`, which runs out-of-process and is lazy: an entry whose\n * `expireIn` has elapsed may continue to be returned by `kv.get` for some\n * unbounded time (until the engine sweeps it). For this reason these tests\n * do NOT attempt to assert \"entry is physically gone at\n * `maxPersistenceTtlMs`\". The contract this library can guarantee through\n * its public API is the in-process freshness/stale logic:\n *\n *  - under `evict`, HTTP-expired entries are filtered out by `get()` —\n *    `cache.match` returns `undefined`;\n *  - under `retain`, HTTP-expired entries are returned with the\n *    `x-cachestorage-stale: 1` marker.\n *\n * The storage-policy ceiling (`maxPersistenceTtlMs`) is observable only by\n * trusting the backend's `expireIn` primitive; its absolute timing is a\n * backend concern, not part of this library's surface.\n */\nfunction createStorage(\n    options?: Partial<CachePersistenceDenoKvOptions>,\n): CacheStorage {\n    return new CacheStorage({\n        create: async () =>\n            new CachePersistenceDenoKv({ max: 1, min: 1, ...options }),\n    });\n}\n\nlet cacheCounter = 0;\nfunction nextCacheName(): string {\n    return `kv-test-${++cacheCounter}`;\n}\n\n/**\n * Open a unique-named cache against a freshly-configured KV storage and\n * wrap its `Symbol.asyncDispose` to also call `storage.delete(name)` on\n * tear-down.\n *\n * Deno KV's default DB location (`Deno.openKv()` without a path) is\n * persistent both within and across test runs. The wrapped disposer\n * removes the cache name from the backing KV so the shared\n * `cache-storage.test.ts` suite (re-imported at the bottom of this file)\n * sees a clean view of `caches.keys()`. The cache name itself is drawn\n... [186 more lines]"
+    }
+  ]
+}

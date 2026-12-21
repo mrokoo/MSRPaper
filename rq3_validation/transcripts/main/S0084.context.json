@@ -1,0 +1,21 @@
+{
+  "sample_id": "S0084",
+  "repo_name": "rnett/gradle-mcp",
+  "anchor_sha": "5c7ac7572bfc4f5a1ad47f3319f6c136d06e2b9a",
+  "tree_n": 492,
+  "code_path": "GradleExecutionTools.kt",
+  "task_text": "- [x] 3.1 Activate `mcp_authoring` and audit `GradleExecutionTools.kt` — rewrite tool description to 1-2 sentence opening + essential \"how to\" only; cap `@Description` annotations to under 100 characters",
+  "exact_path_exists": false,
+  "added_after_anchor": false,
+  "n_candidates": 1,
+  "candidate_paths": [
+    "src/main/kotlin/dev/rnett/gradle/mcp/tools/GradleExecutionTools.kt"
+  ],
+  "files": [
+    {
+      "path": "src/main/kotlin/dev/rnett/gradle/mcp/tools/GradleExecutionTools.kt",
+      "role": "basename",
+      "head": "package dev.rnett.gradle.mcp.tools\n\nimport dev.rnett.gradle.mcp.gradle.BuildId\nimport dev.rnett.gradle.mcp.gradle.GradleInvocationArguments\nimport dev.rnett.gradle.mcp.gradle.GradleProvider\nimport dev.rnett.gradle.mcp.gradle.build.BuildOutcome\nimport dev.rnett.gradle.mcp.gradle.build.RunningBuild\nimport dev.rnett.gradle.mcp.mcp.McpServerComponent\nimport io.github.smiley4.schemakenerator.core.annotations.Description\nimport kotlinx.serialization.Serializable\nimport kotlin.time.ExperimentalTime\n\nclass GradleExecutionTools(\n    val gradleProvider: GradleProvider\n) : McpServerComponent(\"Execution Tools\", \"Tools for executing Gradle tasks and running tests.\") {\n    companion object {\n        private const val TASK_OUTPUT_MAX_LINES = 100\n    }\n\n    @Serializable\n    data class GradleExecuteArgs(\n        val projectRoot: GradleProjectRootInput = GradleProjectRootInput.DEFAULT,\n        @Description(\"Gradle CLI args. ':task' (root), 'task' (all projects), ':app:task'. Required if not stopping.\")\n        val commandLine: List<String>? = null,\n        @Description(\"Start build in background; returns BuildId. Use only for servers or parallel work.\")\n        val background: Boolean = false,\n        @Description(\"Stop an active background build by BuildId; all other args are ignored.\")\n        val stopBuildId: BuildId? = null,\n        @Description(\"Isolated output for a specific task path. DO NOT use for tests; use inspect_build with testName.\")\n        val captureTaskOutput: String? = null,\n        @Description(\"Additional advanced invocation arguments for the Gradle process.\")\n        val invocationArguments: GradleInvocationArguments = GradleInvocationArguments.DEFAULT\n    )\n\n    @OptIn(ExperimentalTime::class)\n    val gradle by tool<GradleExecuteArgs, String>(\n        ToolNames.GRADLE,\n        \"\"\"\n            |Executes Gradle builds and tasks with background orchestration, task output capturing, and progressive feedback; ALWAYS use instead of raw shell `./gradlew`.\n            |\n            |### Task Execution\n            |- **Foreground** (default): STRONGLY PREFERRED; provides progressive output.\n            |- **Background** (`background=true`): Use only for persistent tasks (servers) or parallel work.\n            |- **Task Output Capturing** (`captureTaskOutput=\":path:to:task\"`): Returns clean task-specific output.\n            |   - **DO NOT use Task Output Capturing for tests**: Use `${ToolNames.INSPECT_BUILD}` with `testName` and `mode=\"details\"`.\n            |\n            |After starting a build, use `${ToolNames.INSPECT_BUILD}` with the returned `BuildId` to monitor progress or diagnose failures.\n            |Note: Prefer `--rerun` (single task) over `--rerun-tasks` (all tasks, even included builds). Use `invocationArguments: { envSource: \"SHELL\" }` if env vars (e.g., JDKs) aren't found.\n        \"\"\".trimMargin()\n    ) {\n        if (it.stopBuildId != null) {\n            val build = gradleProvider.buildManager.getBuild(it.stopBuildId) as? RunningBuild\n                ?: throw IllegalArgumentException(\"Build ${it.stopBuildId} is not running or not found\")\n            build.stop()\n            return@tool \"Build ${it.stopBuildId} stopped\"\n        }\n\n        val commandLine = it.commandLine\n            ?: throw IllegalArgumentException(\"commandLine is required when not stopping a build.\")\n\n... [53 more lines]"
+    }
+  ]
+}

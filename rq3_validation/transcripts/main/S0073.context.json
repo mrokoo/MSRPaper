@@ -1,0 +1,19 @@
+{
+  "sample_id": "S0073",
+  "repo_name": "ogre0403/slurmtack",
+  "anchor_sha": "f2c6a5dd8eede3c510e13fb55f20dcfe1577cb5d",
+  "tree_n": 331,
+  "code_path": "internal/slurm/restclient.go",
+  "task_text": "- [x] 3.1 Update the Slurm placeholder submit request model and `internal/slurm/restclient.go` to include `job.account` when requested and to derive `current_working_directory`, `standard_output`, and `standard_error` from `/home/<workload-user>`.",
+  "exact_path_exists": true,
+  "added_after_anchor": false,
+  "n_candidates": 0,
+  "candidate_paths": [],
+  "files": [
+    {
+      "path": "internal/slurm/restclient.go",
+      "role": "cited",
+      "head": "package slurm\n\nimport (\n\t\"bytes\"\n\t\"context\"\n\t\"encoding/json\"\n\t\"fmt\"\n\t\"io\"\n\t\"log/slog\"\n\t\"net/http\"\n\t\"path/filepath\"\n\t\"strconv\"\n\t\"strings\"\n\t\"time\"\n\n\t\"github.com/slurmtack/slurmtack/internal/trace\"\n)\n\ntype Option func(*RestClient)\n\nfunc WithHTTPClient(c *http.Client) Option {\n\treturn func(rc *RestClient) { rc.httpClient = c }\n}\n\nfunc WithTimeout(d time.Duration) Option {\n\treturn func(rc *RestClient) { rc.httpClient.Timeout = d }\n}\n\nfunc WithAMQPURL(url string) Option {\n\treturn func(rc *RestClient) { rc.amqpURL = url }\n}\n\nfunc WithPlaceholderSIFPath(path string) Option {\n\treturn func(rc *RestClient) { rc.placeholderSIFPath = path }\n}\n\nfunc WithSlurmUser(user string) Option {\n\treturn func(rc *RestClient) { rc.slurmUser = user }\n}\n\nfunc WithAdminCredentials(user, token string) Option {\n\treturn func(rc *RestClient) {\n\t\trc.adminUser = user\n\t\trc.adminToken = token\n\t}\n}\n\nfunc WithLogger(logger *slog.Logger) Option {\n\treturn func(rc *RestClient) {\n\t\trc.logger = trace.OrDefault(logger).With(\"component\", \"slurmrestd_client\")\n\t}\n}\n\ntype RestClient struct {\n\tbaseURL            string\n\tjwtToken           string\n\tslurmUser          string\n\tadminUser          string\n\tadminToken         string\n\tlogger             *slog.Logger\n... [410 more lines]"
+    }
+  ]
+}
